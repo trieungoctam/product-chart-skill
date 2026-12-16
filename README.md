@@ -5,8 +5,8 @@
 **Agent skills that teach any AI coding agent to draw clean product-analytics charts and dashboards.**
 
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2f6feb"></a>
-<img alt="11 skills" src="https://img.shields.io/badge/skills-11-2f6feb">
-<img alt="53 charts" src="https://img.shields.io/badge/charts-53-2f6feb">
+<img alt="12 skills" src="https://img.shields.io/badge/skills-12-2f6feb">
+<img alt="54 charts" src="https://img.shields.io/badge/charts-54-2f6feb">
 <img alt="Runtime dependencies: 0" src="https://img.shields.io/badge/runtime%20dependencies-0-2f9e5b">
 <img alt="Output: HTML and React" src="https://img.shields.io/badge/output-HTML%20%7C%20React-6e7781">
 <img alt="Labels: English and Vietnamese" src="https://img.shields.io/badge/labels-EN%20%7C%20VI-6e7781">
@@ -38,8 +38,6 @@ the question, guessed numbers, layouts that break on a phone. This pack gives th
   color-blind-safe palette, on phone, tablet and desktop.
 - **Works where the agent works.** A single self-contained HTML file, or React components, from the same spec.
 
-<a id="install"></a>
-
 ## Quick start
 
 **1. Install.** Paste this prompt into your agent (Claude Code, Codex, Cursor, Gemini CLI or another).
@@ -54,8 +52,9 @@ Install the product-chart-skill agent skills for me from https://github.com/trie
    - Claude Code: copy every folder inside `skills/` into `~/.claude/skills/` so the skills work in all my projects. If I said I only want them in this project, use `.claude/skills/` in this project instead.
    - Any other agent (Codex, Cursor, Gemini CLI, Copilot and others): copy the `skills/` folder into the root of this project, then add this line to `AGENTS.md` (or your own rules file), creating it if needed:
      For charts and dashboards, follow skills/product-charts/SKILL.md.
+     To explain why a metric changed, follow skills/metric-insights/SKILL.md.
    Keep all skill folders side by side, because the topic skills link to `../product-charts`. If a folder with the same name already exists and didn't come from this repo, ask me before you replace it.
-3. Check the install: list the installed skill folders (there should be 11, including `product-charts`). Then build one test chart: write a `spec.json` containing `{"title": "Install check", "charts": [{"chart": "funnel", "span": 12, "data": <the contents of product-charts/references/samples/funnel.json>}]}` and run `python3 <skills folder>/product-charts/scripts/build_html.py spec.json install-check.html`. It needs only Python 3.
+3. Check the install: list the installed skill folders (there should be 12, including `product-charts` and `metric-insights`). Then build one test chart: write a `spec.json` containing `{"title": "Install check", "charts": [{"chart": "funnel", "span": 12, "data": <the contents of product-charts/references/samples/funnel.json>}]}` and run `python3 <skills folder>/product-charts/scripts/build_html.py spec.json install-check.html`. It needs only Python 3.
 4. Delete the temporary clone and `spec.json`. Then tell me where you installed the skills, list them, and give me the path to `install-check.html` so I can open it.
 5. Read `product-charts/SKILL.md` so you know how to draw charts with these skills from now on.
 ```
@@ -80,6 +79,7 @@ side: the topic skills point to `../product-charts`.
 
 ```text
 For charts and dashboards, follow skills/product-charts/SKILL.md.
+To explain why a metric changed, follow skills/metric-insights/SKILL.md.
 ```
 
 </details>
@@ -92,8 +92,9 @@ For charts and dashboards, follow skills/product-charts/SKILL.md.
 
 | | |
 |---|---|
-| **53 charts in 10 groups** | KPI cards, trends, tables, funnels, MECE funnels, retention, flows, KPI and metric trees, distributions, goals, A/B tests, anomalies, forecasts |
-| **11 skills** | One core skill (`product-charts`) and 10 topic skills that tell the agent which chart answers which question |
+| **54 charts in 11 groups** | KPI cards, trends, tables, funnels, MECE funnels, retention, flows, KPI and metric trees, distributions, goals, A/B tests, anomalies, forecasts, insights |
+| **12 skills** | One core skill (`product-charts`), 10 topic skills that tell the agent which chart answers which question, and `metric-insights` |
+| **Explains the numbers** | `metric-insights` finds unusual days and big changes, then follows the metric tree down to the child metric that caused them |
 | **Two outputs, one runtime** | A single HTML file with no build step and no network, or `ProductChart` / `ProductChartGrid` React components with TypeScript types |
 | **JSON spec in, page out** | Every chart has a JSON sample; the agent copies its shape, so data and charts stay in sync |
 | **Responsive** | 12-column grid that reflows for phone, tablet and desktop; wide charts scroll inside their card |
@@ -169,6 +170,13 @@ For charts and dashboards, follow skills/product-charts/SKILL.md.
       <br><sub>anomaly, forecast, calendar-heatmap, small-multiples, pareto, treemap, engagement-matrix, behavior-threshold, ltv-curves, attribution, dumbbell</sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="skills/metric-insights/SKILL.md"><img src="docs/images/catalog/insights.jpg" alt="Metric insights: what changed and why" width="100%"></a>
+      <br><b>Metric insights: what changed and why</b> · <code>metric-insights</code>
+      <br><sub>insights, plus scripts/analyze.py</sub>
+    </td>
+  </tr>
 </table>
 
 Every chart, its data shape and when to use it: [chart-catalog.md](skills/product-charts/references/chart-catalog.md).
@@ -195,7 +203,7 @@ To see them all, open [`demo/index.html`](demo/index.html) in a browser.
 |---|---|---|
 | Claude Code | `~/.claude/skills/` (all projects) or `.claude/skills/` (one project) | Loads each `SKILL.md` by its name and description |
 | Claude apps with custom skills | Upload each skill folder as a zip | Same as above |
-| Codex, Cursor, Gemini CLI, GitHub Copilot and others | `skills/` in your repo | One line in `AGENTS.md` or your rules file points to `skills/product-charts/SKILL.md` |
+| Codex, Cursor, Gemini CLI, GitHub Copilot and others | `skills/` in your repo | Two lines in `AGENTS.md` or your rules file point to `skills/product-charts/SKILL.md` and `skills/metric-insights/SKILL.md` |
 
 ## Usage
 
@@ -238,6 +246,24 @@ import { ProductChart, ProductChartGrid } from './product-charts/react/ProductCh
 
 A full example: [`examples/weekly-review`](examples/weekly-review/spec.json) (spec) and [`examples/react`](examples/react/App.tsx).
 
+### Explain what changed
+
+Ask the agent "why did study hours drop this week?" and it runs `metric-insights` on the same spec:
+
+```bash
+python3 skills/metric-insights/scripts/analyze.py spec.json --md                          # findings as a list
+python3 skills/metric-insights/scripts/analyze.py spec.json --spec-out spec.insights.json # add an insights card
+python3 skills/product-charts/scripts/build_html.py spec.insights.json dashboard.html
+```
+
+It flags days far outside the same weekday in the 4 weeks before, and changes against the previous period.
+For a `metric-tree` with `+` or `×` formulas it splits each move between the child metrics and follows the
+biggest share down to the cause. In React, pass the output to `<ProductChart chart="insights" data={insights} />`.
+
+<img src="docs/images/insights.jpg" alt="What changed and why: unusual days and big changes with the path down the metric tree" width="100%">
+
+Example with planted problems: [`examples/metric-insights`](examples/metric-insights/spec.json).
+
 ## Repository layout
 
 ```text
@@ -247,10 +273,12 @@ skills/
 │   ├── assets/                product-charts.js (EN), product-charts.vi.js (VI), product-charts.css, product-charts.d.ts, react/ProductChart.tsx
 │   ├── references/            chart-catalog.md, style-guide.md, html and react notes, samples/<chart>.json
 │   └── scripts/build_html.py  spec.json → one HTML file (Python standard library only)
+├── metric-insights/                finds unusual days and big changes, explains them through the metric tree
+│   └── scripts/analyze.py     spec.json → findings (insights chart data), Python standard library only
 └── analytics-dashboard/ … advanced-analysis/   10 topic skills, each lists its charts and points to product-charts
 demo/                          gallery of every chart (index.html EN, index.vi.html VI)
-examples/                      weekly-review (spec + built HTML), react (App.tsx)
-tests/                         smoke and interaction tests in a headless browser
+examples/                      weekly-review and metric-insights (spec + built HTML), react (App.tsx)
+tests/                         smoke and interaction tests in a headless browser, insight tests on planted data
 tools/                         build scripts: runtime, catalog, docs, translations
 ```
 
@@ -258,8 +286,8 @@ tools/                         build scripts: runtime, catalog, docs, translatio
 
 ```bash
 npm install     # puppeteer, for the tests
-npm run build   # runtime (EN + VI), samples, catalog, topic skills, example
-npm test        # renders all 53 charts at 375px and 1280px, then hovers and clicks everything
+npm run build   # runtime (EN + VI), samples, catalog, topic skills, examples
+npm test        # renders all 54 charts at 375px and 1280px, hovers and clicks everything, then checks the insights on planted data
 ```
 
 The Vietnamese gallery `demo/index.vi.html` is the source of every renderer. `tools/build_runtime.py`
@@ -277,6 +305,10 @@ makes the English gallery with `tools/i18n/en.json` and builds both runtimes fro
 ## Roadmap
 
 - [x] 53 charts, HTML and React outputs, English and Vietnamese labels
+- [x] `metric-insights`: unusual days, big changes and their driver in the metric tree (`insights` chart)
+- [ ] Versioned spec with a JSON Schema checked in CI
+- [ ] Self-hosted dashboards that refresh on a schedule (GitHub Actions or Cloudflare, on your own account)
+- [ ] Community dashboard templates by industry, with shared tests
 - [ ] Shared query bar (event, filters, breakdown, date range) as a runtime component
 - [ ] `kpi-tree` with automatic layout for any tree
 - [ ] Guides for shaping PostHog, GA4, SQL and CSV results into specs

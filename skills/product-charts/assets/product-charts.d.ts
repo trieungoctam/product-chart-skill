@@ -1,5 +1,5 @@
 // Types for the product-charts runtime (product-charts.js sets window.ProductCharts).
-export type ChartName = string; // see references/chart-index.json for the 53 names
+export type ChartName = string; // see references/chart-index.json for the 54 names
 
 export interface MountOptions {
   /** Chart name, for example "line", "funnel", "retention-grid". */

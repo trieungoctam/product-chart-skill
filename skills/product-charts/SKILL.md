@@ -5,7 +5,7 @@ description: Draw clean, product-analytics charts and dashboards (KPI cards, tre
 
 # product-charts
 
-53 ready-made product-analytics charts. You never write chart code: you pick a chart,
+54 ready-made product-analytics charts. You never write chart code: you pick a chart,
 shape the data like its sample, and mount it. The runtime draws SVG with no dependencies,
 handles tooltips, responsive layout (phone, tablet, desktop), light and dark mode, and a
 color-blind-safe palette.
@@ -20,6 +20,9 @@ Files in this skill:
 - `scripts/build_html.py`: spec JSON to one HTML file (Python 3 standard library only).
 - `assets/product-charts.js`, `assets/product-charts.vi.js` (Vietnamese labels), `assets/product-charts.css`: the runtime.
 - `assets/react/ProductChart.tsx`: React wrapper. `assets/product-charts.d.ts`: TypeScript types.
+
+To explain why a metric moved (unusual days, big changes, the child metric behind them), use the
+`metric-insights` skill next to this one: it reads the same spec and adds an `insights` chart.
 
 ## Workflow
 

@@ -6,8 +6,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "python3 tools/build_runtime.py && node tools/gen_catalog.mjs && python3 tools/gen_docs.py && python3 tools/gen_skills.py && python3 skills/product-charts/scripts/build_html.py examples/weekly-review/spec.json examples/weekly-review/index.html",
-    "test": "node tests/smoke.mjs && node tests/interact.mjs",
+    "build": "python3 tools/gen_insight_fixtures.py && python3 tools/build_runtime.py && node tools/gen_catalog.mjs && python3 tools/gen_docs.py && python3 tools/gen_skills.py && python3 skills/product-charts/scripts/build_html.py examples/weekly-review/spec.json examples/weekly-review/index.html && python3 skills/metric-insights/scripts/analyze.py examples/metric-insights/spec.json --spec-out examples/metric-insights/spec.insights.json && python3 skills/product-charts/scripts/build_html.py examples/metric-insights/spec.insights.json examples/metric-insights/index.html",
+    "test": "node tests/smoke.mjs && node tests/interact.mjs && python3 tests/test_insights.py",
+    "test:insights": "python3 tests/test_insights.py",
     "test:smoke": "node tests/smoke.mjs",
     "test:interact": "node tests/interact.mjs"
   },

@@ -40,6 +40,7 @@ ALIASES = {
     "anomaly": "a-anom", "forecast": "a-fc", "calendar-heatmap": "a-cal", "small-multiples": "a-small",
     "pareto": "a-pareto", "treemap": "a-tree", "engagement-matrix": "a-eng", "behavior-threshold": "a-comp",
     "ltv-curves": "a-ltv", "attribution": "a-attr", "dumbbell": "a-dumb",
+    "insights": "a-ins",
 }
 
 

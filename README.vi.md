@@ -5,8 +5,8 @@
 **Bộ agent skill giúp mọi AI agent vẽ chart và dashboard phân tích sản phẩm đẹp, nhất quán.**
 
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2f6feb"></a>
-<img alt="11 skills" src="https://img.shields.io/badge/skills-11-2f6feb">
-<img alt="53 charts" src="https://img.shields.io/badge/charts-53-2f6feb">
+<img alt="12 skills" src="https://img.shields.io/badge/skills-12-2f6feb">
+<img alt="54 charts" src="https://img.shields.io/badge/charts-54-2f6feb">
 <img alt="Runtime dependencies: 0" src="https://img.shields.io/badge/runtime%20dependencies-0-2f9e5b">
 <img alt="Output: HTML and React" src="https://img.shields.io/badge/output-HTML%20%7C%20React-6e7781">
 <img alt="Labels: English and Vietnamese" src="https://img.shields.io/badge/labels-EN%20%7C%20VI-6e7781">
@@ -38,8 +38,6 @@ số liệu đoán mò, bố cục vỡ trên điện thoại. Bộ skill này c
   biệt cho người mù màu, hiển thị tốt trên điện thoại, máy tính bảng và máy tính.
 - **Chạy ở nơi agent làm việc.** Một file HTML độc lập, hoặc component React, từ cùng một spec.
 
-<a id="install"></a>
-
 ## Bắt đầu nhanh
 
 **1. Cài đặt.** Dán prompt này vào agent (Claude Code, Codex, Cursor, Gemini CLI...). Agent sẽ tự tải
@@ -53,8 +51,9 @@ Cài giúp tôi bộ agent skill product-chart-skill từ https://github.com/tri
    - Claude Code: chép mọi thư mục bên trong `skills/` vào `~/.claude/skills/` để dùng được ở mọi dự án. Nếu tôi đã nói chỉ cài cho dự án này, chép vào `.claude/skills/` của dự án này.
    - Agent khác (Codex, Cursor, Gemini CLI, Copilot...): chép thư mục `skills/` vào thư mục gốc của dự án này, rồi thêm dòng sau vào `AGENTS.md` (hoặc file rules của bạn), tạo file nếu chưa có:
      For charts and dashboards, follow skills/product-charts/SKILL.md.
+     To explain why a metric changed, follow skills/metric-insights/SKILL.md.
    Để các thư mục skill nằm cạnh nhau, vì các skill theo chủ đề trỏ tới `../product-charts`. Nếu đã có thư mục trùng tên mà không phải từ repo này, hỏi tôi trước khi thay.
-3. Kiểm tra: liệt kê các thư mục skill đã cài (phải có 11, trong đó có `product-charts`). Sau đó dựng thử một chart: tạo `spec.json` với nội dung `{"title": "Install check", "lang": "vi", "charts": [{"chart": "funnel", "span": 12, "data": <nội dung file product-charts/references/samples/funnel.json>}]}` rồi chạy `python3 <thư mục skills>/product-charts/scripts/build_html.py spec.json install-check.html`. Chỉ cần Python 3.
+3. Kiểm tra: liệt kê các thư mục skill đã cài (phải có 12, trong đó có `product-charts` và `metric-insights`). Sau đó dựng thử một chart: tạo `spec.json` với nội dung `{"title": "Install check", "lang": "vi", "charts": [{"chart": "funnel", "span": 12, "data": <nội dung file product-charts/references/samples/funnel.json>}]}` rồi chạy `python3 <thư mục skills>/product-charts/scripts/build_html.py spec.json install-check.html`. Chỉ cần Python 3.
 4. Xoá thư mục clone tạm và `spec.json`. Báo lại cho tôi đã cài skill vào đâu, danh sách skill, và đường dẫn tới `install-check.html` để tôi mở xem.
 5. Đọc `product-charts/SKILL.md` để từ giờ biết cách vẽ chart bằng bộ skill này.
 ```
@@ -79,6 +78,7 @@ skill theo chủ đề trỏ tới `../product-charts`.
 
 ```text
 For charts and dashboards, follow skills/product-charts/SKILL.md.
+To explain why a metric changed, follow skills/metric-insights/SKILL.md.
 ```
 
 </details>
@@ -91,8 +91,9 @@ For charts and dashboards, follow skills/product-charts/SKILL.md.
 
 | | |
 |---|---|
-| **53 chart trong 10 nhóm** | Thẻ KPI, xu hướng, bảng, funnel, funnel MECE, retention, luồng người dùng, cây KPI và cây chỉ số, phân bố, mục tiêu, A/B test, ngày bất thường, dự báo |
-| **11 skill** | Một skill lõi (`product-charts`) và 10 skill theo chủ đề, chỉ cho agent chart nào trả lời câu hỏi nào |
+| **54 chart trong 11 nhóm** | Thẻ KPI, xu hướng, bảng, funnel, funnel MECE, retention, luồng người dùng, cây KPI và cây chỉ số, phân bố, mục tiêu, A/B test, ngày bất thường, dự báo, giải thích số liệu |
+| **12 skill** | Một skill lõi (`product-charts`), 10 skill theo chủ đề chỉ cho agent chart nào trả lời câu hỏi nào, và `metric-insights` |
+| **Giải thích số liệu** | `metric-insights` tìm ngày bất thường và thay đổi lớn, rồi lần theo cây chỉ số tới chỉ số con gây ra chúng |
 | **Hai đầu ra, một bộ vẽ** | Một file HTML không cần build, không cần mạng, hoặc component React `ProductChart` / `ProductChartGrid` kèm kiểu TypeScript |
 | **Spec JSON vào, trang ra** | Mỗi chart có một file mẫu JSON; agent làm theo đúng dạng đó nên dữ liệu và chart luôn khớp |
 | **Co giãn theo màn hình** | Lưới 12 cột tự xếp lại cho điện thoại, máy tính bảng và máy tính; chart rộng cuộn trong thẻ |
@@ -168,6 +169,13 @@ For charts and dashboards, follow skills/product-charts/SKILL.md.
       <br><sub>anomaly, forecast, calendar-heatmap, small-multiples, pareto, treemap, engagement-matrix, behavior-threshold, ltv-curves, attribution, dumbbell</sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="skills/metric-insights/SKILL.md"><img src="docs/images/catalog/insights.jpg" alt="Giải thích số liệu: điều gì thay đổi và vì sao" width="100%"></a>
+      <br><b>Giải thích số liệu: điều gì thay đổi và vì sao</b> · <code>metric-insights</code>
+      <br><sub>insights, plus scripts/analyze.py</sub>
+    </td>
+  </tr>
 </table>
 
 Danh sách đầy đủ, dạng dữ liệu và khi nào dùng từng chart: [chart-catalog.md](skills/product-charts/references/chart-catalog.md).
@@ -196,7 +204,7 @@ Xem tất cả: mở [`demo/index.vi.html`](demo/index.vi.html) trong trình duy
 |---|---|---|
 | Claude Code | `~/.claude/skills/` (mọi dự án) hoặc `.claude/skills/` (một dự án) | Tự nạp từng `SKILL.md` theo tên và mô tả |
 | Ứng dụng Claude có skill tuỳ chỉnh | Tải lên từng thư mục skill dạng zip | Như trên |
-| Codex, Cursor, Gemini CLI, GitHub Copilot và các agent khác | `skills/` trong repo | Một dòng trong `AGENTS.md` hoặc file rules trỏ tới `skills/product-charts/SKILL.md` |
+| Codex, Cursor, Gemini CLI, GitHub Copilot và các agent khác | `skills/` trong repo | Hai dòng trong `AGENTS.md` hoặc file rules trỏ tới `skills/product-charts/SKILL.md` và `skills/metric-insights/SKILL.md` |
 
 ## Cách dùng
 
@@ -241,6 +249,25 @@ import { ProductChart, ProductChartGrid } from './product-charts/react/ProductCh
 
 Ví dụ đầy đủ: [`examples/weekly-review`](examples/weekly-review/spec.json) (spec) và [`examples/react`](examples/react/App.tsx).
 
+### Giải thích điều gì thay đổi
+
+Hỏi agent "vì sao giờ học tuần này giảm?", agent sẽ chạy `metric-insights` trên chính spec đó:
+
+```bash
+python3 skills/metric-insights/scripts/analyze.py spec.json --md                          # danh sách phát hiện
+python3 skills/metric-insights/scripts/analyze.py spec.json --spec-out spec.insights.json # thêm thẻ insights
+python3 skills/product-charts/scripts/build_html.py spec.insights.json dashboard.html
+```
+
+Script đánh dấu những ngày lệch xa so với cùng thứ trong 4 tuần trước, và những thay đổi lớn so với kỳ trước.
+Với `metric-tree` có công thức `+` hoặc `×`, script chia mức thay đổi cho các chỉ số con rồi lần theo phần lớn
+nhất xuống tới nguyên nhân. Trong React, truyền kết quả vào `<ProductChart chart="insights" data={insights} />`.
+Thêm `--lang vi` để có câu giải thích tiếng Việt.
+
+<img src="docs/images/insights.jpg" alt="Điều gì thay đổi và vì sao: ngày bất thường, thay đổi lớn và đường lần theo cây chỉ số" width="100%">
+
+Ví dụ có cài sẵn vấn đề: [`examples/metric-insights`](examples/metric-insights/spec.json).
+
 ## Cấu trúc repo
 
 ```text
@@ -250,10 +277,12 @@ skills/
 │   ├── assets/                product-charts.js (EN), product-charts.vi.js (VI), product-charts.css, product-charts.d.ts, react/ProductChart.tsx
 │   ├── references/            chart-catalog.md, style-guide.md, ghi chú HTML và React, samples/<chart>.json
 │   └── scripts/build_html.py  spec.json → một file HTML (chỉ cần Python 3)
+├── metric-insights/                tìm ngày bất thường và thay đổi lớn, giải thích qua cây chỉ số
+│   └── scripts/analyze.py     spec.json → các phát hiện (dữ liệu cho chart insights), chỉ cần Python 3
 └── analytics-dashboard/ … advanced-analysis/   10 skill theo chủ đề, mỗi skill liệt kê chart và trỏ về product-charts
 demo/                          gallery mọi chart (index.html tiếng Anh, index.vi.html tiếng Việt)
-examples/                      weekly-review (spec và HTML đã dựng), react (App.tsx)
-tests/                         kiểm thử vẽ và tương tác trên trình duyệt chạy ẩn
+examples/                      weekly-review và metric-insights (spec và HTML đã dựng), react (App.tsx)
+tests/                         kiểm thử vẽ và tương tác trên trình duyệt chạy ẩn, kiểm thử phần giải thích trên dữ liệu cài sẵn lỗi
 tools/                         script build: bộ vẽ, danh mục, tài liệu, bản dịch
 ```
 
@@ -261,8 +290,8 @@ tools/                         script build: bộ vẽ, danh mục, tài liệu,
 
 ```bash
 npm install     # puppeteer, để chạy kiểm thử
-npm run build   # bộ vẽ (EN + VI), dữ liệu mẫu, danh mục, skill theo chủ đề, ví dụ
-npm test        # vẽ cả 53 chart ở 375px và 1280px, rồi rê chuột và bấm thử mọi thứ
+npm run build   # bộ vẽ (EN + VI), dữ liệu mẫu, danh mục, skill theo chủ đề, các ví dụ
+npm test        # vẽ cả 54 chart ở 375px và 1280px, rê chuột và bấm thử mọi thứ, rồi kiểm tra phần giải thích trên dữ liệu cài sẵn lỗi
 ```
 
 Gallery tiếng Việt `demo/index.vi.html` là mã nguồn của mọi chart. `tools/build_runtime.py` dịch sang
@@ -280,6 +309,10 @@ gallery tiếng Anh bằng `tools/i18n/en.json` và dựng hai bộ vẽ từ đ
 ## Lộ trình
 
 - [x] 53 chart, đầu ra HTML và React, nhãn tiếng Anh và tiếng Việt
+- [x] `metric-insights`: ngày bất thường, thay đổi lớn và chỉ số con gây ra trên cây chỉ số (chart `insights`)
+- [ ] Spec có phiên bản và JSON Schema, kiểm tra trong CI
+- [ ] Dashboard tự cập nhật theo lịch, chạy trên tài khoản của bạn (GitHub Actions hoặc Cloudflare)
+- [ ] Mẫu dashboard theo ngành từ cộng đồng, kèm bộ kiểm thử chung
 - [ ] Thanh truy vấn dùng chung (sự kiện, bộ lọc, chia theo, khoảng ngày) trong bộ vẽ
 - [ ] `kpi-tree` tự xếp bố cục cho cây bất kỳ
 - [ ] Hướng dẫn đưa kết quả từ PostHog, GA4, SQL, CSV về spec

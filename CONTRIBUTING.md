@@ -14,6 +14,9 @@ Thanks for helping. The pack stays small and dependency-free, so a few rules:
 - `tools/api.js` is the public `ProductCharts` API. `tools/extra.css` holds the grid and card styles that
   are not in the gallery.
 - `tools/catalog_meta.json` holds the English "use it to show" line and topic skill for each chart.
+- `skills/metric-insights/scripts/analyze.py` is the insight analyzer (Python standard library only).
+  `tools/gen_insight_fixtures.py` writes the test data with planted problems, the example spec, and the
+  `insights` sample in the gallery (with its English text). `skills/metric-insights/SKILL.md` is written by hand.
 
 ## Adding a chart
 
@@ -27,6 +30,11 @@ Thanks for helping. The pack stays small and dependency-free, so a few rules:
 `npm test` renders every chart with its sample and again from plain JSON at 375px and 1280px, then
 hovers and clicks every element in both languages. It fails on script errors, empty charts, error
 messages in a card or horizontal overflow. Please also look at the gallery at phone and desktop widths.
+
+`tests/test_insights.py` (also part of `npm test`) checks that the analyzer finds every anomaly planted in
+`tests/fixtures/insights/`, names the child metric that caused it, and stays quiet on the metrics that were
+left alone. If you change the analyzer, keep these passing; if you change the planted data, update
+`expected.json` through `tools/gen_insight_fixtures.py`.
 
 ## Style
 

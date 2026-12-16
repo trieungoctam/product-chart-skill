@@ -1,6 +1,6 @@
 # Chart catalog
 
-53 charts. Every chart takes one JSON object; the exact shape is the sample file next to it
+54 charts. Every chart takes one JSON object; the exact shape is the sample file next to it
 (`references/samples/<name>.json`). Copy the sample, keep the keys, replace the values.
 
 ## Dashboard
@@ -132,3 +132,11 @@ Skill: `advanced-analysis`
 | `ltv-curves` | Cumulative revenue per user by cohort vs acquisition cost. | [LtvData](samples/ltv-curves.json) |
 | `attribution` | Credit per channel under first-touch, last-touch and linear models. | [AttributionData](samples/attribution.json) |
 | `dumbbell` | Before vs after per segment. | [DumbbellData](samples/dumbbell.json) |
+
+## Metric insights
+
+Skill: `metric-insights`
+
+| Chart | Use it to show | Data shape |
+|---|---|---|
+| `insights` | What changed and why: unusual days, big period changes, and the path down the metric tree to the child metric that caused them. Fill it with the metric-insights skill (`scripts/analyze.py`). | [InsightsData](samples/insights.json) |

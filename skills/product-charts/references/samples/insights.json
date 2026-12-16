@@ -1,0 +1,233 @@
+{
+ "checked": 5,
+ "findings": [
+  {
+   "kind": "anomaly",
+   "severity": "high",
+   "metric": "Study hours",
+   "source": "Study hours metric tree",
+   "start": "2026-11-21",
+   "end": "2026-11-21",
+   "days": 1,
+   "value": 2398.96,
+   "expected": 1741.51,
+   "change": 0.38,
+   "z": 18.2,
+   "title": "Study hours up 38% on Nov 21",
+   "detail": "Expected about 1,742, actual 2,399. The normal range comes from the same weekday in the 4 weeks before. Most of it comes from Minutes per lesson (+35%), which explains 98% of the move.",
+   "path": [
+    {
+     "id": "hrs",
+     "name": "Study hours",
+     "change": 0.38
+    },
+    {
+     "id": "mins",
+     "name": "Minutes per lesson",
+     "change": 0.35,
+     "share": 0.98
+    }
+   ],
+   "metricId": "hrs",
+   "driver": "mins"
+  },
+  {
+   "kind": "funnel",
+   "severity": "high",
+   "metric": "Sign up to purchase",
+   "source": "Sign up to purchase",
+   "step": "Start Checkout",
+   "change": -0.31,
+   "value": 0.25,
+   "previous": 0.36,
+   "title": "Conversion from Complete Lesson to Start Checkout down 31%",
+   "detail": "25% of people moved on, against 36% in the previous period. Overall conversion down 29%.",
+   "path": [
+    {
+     "name": "Complete Lesson",
+     "change": null
+    },
+    {
+     "name": "Start Checkout",
+     "change": -0.31
+    }
+   ]
+  },
+  {
+   "kind": "anomaly",
+   "severity": "high",
+   "metric": "Study hours",
+   "source": "Study hours metric tree",
+   "start": "2026-12-07",
+   "end": "2026-12-13",
+   "days": 7,
+   "value": 1704.29,
+   "expected": 2099.57,
+   "change": -0.19,
+   "z": -6.5,
+   "title": "Study hours down 19% from Dec 7 to Dec 13",
+   "detail": "Expected about 2,100, actual 1,704. The normal range comes from the same weekday in the 4 weeks before. Most of it comes from Returning learners (−23%), which explains 99% of the move.",
+   "path": [
+    {
+     "id": "hrs",
+     "name": "Study hours",
+     "change": -0.19
+    },
+    {
+     "id": "dau",
+     "name": "Active learners",
+     "change": -0.18,
+     "share": 0.99
+    },
+    {
+     "id": "ret",
+     "name": "Returning learners",
+     "change": -0.23,
+     "share": 1
+    }
+   ],
+   "metricId": "hrs",
+   "driver": "ret"
+  },
+  {
+   "kind": "anomaly",
+   "severity": "high",
+   "metric": "30-day retention",
+   "source": "Company KPI tree",
+   "start": 23,
+   "end": 29,
+   "days": 7,
+   "value": 26.32,
+   "expected": 31,
+   "change": -0.15,
+   "z": -20.6,
+   "title": "30-day retention down 15% in the last 7 days",
+   "detail": "Expected about 31, actual 26.3. The normal range comes from the same weekday in the 4 weeks before.",
+   "path": [],
+   "metricId": "ret30"
+  },
+  {
+   "kind": "anomaly",
+   "severity": "high",
+   "metric": "Increase engagement",
+   "source": "Company KPI tree",
+   "start": 23,
+   "end": 26,
+   "days": 4,
+   "value": 3.05,
+   "expected": 3.31,
+   "change": -0.08,
+   "z": -9.5,
+   "title": "Increase engagement down 8% 3 to 6 days ago",
+   "detail": "Expected about 3.31, actual 3.05. The normal range comes from the same weekday in the 4 weeks before. The most likely driver in the KPI tree is 30-day retention (−15%, medium link). Links are not formulas, so check it.",
+   "path": [
+    {
+     "id": "eng",
+     "name": "Increase engagement",
+     "change": -0.08
+    },
+    {
+     "id": "ret30",
+     "name": "30-day retention",
+     "change": -0.15,
+     "strength": "Medium"
+    }
+   ],
+   "metricId": "eng",
+   "driver": "ret30"
+  },
+  {
+   "kind": "anomaly",
+   "severity": "medium",
+   "metric": "Study hours",
+   "source": "Study hours metric tree",
+   "start": "2026-11-28",
+   "end": "2026-11-28",
+   "days": 1,
+   "value": 1586.53,
+   "expected": 1790.87,
+   "change": -0.11,
+   "z": -5.7,
+   "title": "Study hours down 11% on Nov 28",
+   "detail": "Expected about 1,791, actual 1,587. The normal range comes from the same weekday in the 4 weeks before. Most of it comes from Activation rate (−55%), which explains 63% of the move. Lessons per learner adds 26%.",
+   "path": [
+    {
+     "id": "hrs",
+     "name": "Study hours",
+     "change": -0.11
+    },
+    {
+     "id": "dau",
+     "name": "Active learners",
+     "change": -0.08,
+     "share": 0.72
+    },
+    {
+     "id": "newu",
+     "name": "New active learners",
+     "change": -0.55,
+     "share": 0.87
+    },
+    {
+     "id": "actr",
+     "name": "Activation rate",
+     "change": -0.55,
+     "share": 1
+    }
+   ],
+   "metricId": "hrs",
+   "driver": "actr"
+  },
+  {
+   "kind": "segment",
+   "severity": "medium",
+   "metric": "Plan purchases",
+   "source": "Plan purchases by platform",
+   "segment": "Android",
+   "change": -0.09,
+   "value": 9820,
+   "previous": 10800,
+   "share": 1.12,
+   "title": "Plan purchases down 9.1%, mostly from Android",
+   "detail": "Android is down 27% and explains 100% of the change.",
+   "path": [
+    {
+     "name": "Plan purchases",
+     "change": -0.09
+    },
+    {
+     "name": "Android",
+     "change": -0.27,
+     "share": 1.12
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "severity": "low",
+   "metric": "Increase engagement",
+   "metricId": "eng",
+   "source": "Company KPI tree",
+   "change": -0.07,
+   "title": "Increase engagement down 7.5% against the previous period",
+   "detail": "3.06 now, 3.3 before. The most likely driver in the KPI tree is 30-day retention (−15%, medium link). Links are not formulas, so check it.",
+   "path": [
+    {
+     "id": "eng",
+     "name": "Increase engagement",
+     "change": -0.07
+    },
+    {
+     "id": "ret30",
+     "name": "30-day retention",
+     "change": -0.15,
+     "strength": "Medium"
+    }
+   ],
+   "value": 3.06,
+   "previous": 3.3,
+   "driver": "ret30"
+  }
+ ],
+ "empty": "Nothing moved far enough to report."
+}

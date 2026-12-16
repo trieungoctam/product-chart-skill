@@ -62,5 +62,7 @@
  "behavior-threshold":"Which early-behaviour threshold best predicts retention.",
  "ltv-curves":"Cumulative revenue per user by cohort vs acquisition cost.",
  "attribution":"Credit per channel under first-touch, last-touch and linear models.",
- "dumbbell":"Before vs after per segment."}}
+ "dumbbell":"Before vs after per segment."}},
+"Metric insights": {"skill":"metric-insights","charts":{
+ "insights":"What changed and why: unusual days, big period changes, and the path down the metric tree to the child metric that caused them. Fill it with the metric-insights skill (`scripts/analyze.py`)."}}
 }

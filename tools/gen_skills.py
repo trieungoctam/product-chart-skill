@@ -31,6 +31,9 @@ ABOUT = {
                           "These charts show results you computed (expected ranges, forecasts, attribution). Compute them first, then chart them."),
 }
 
+# Skills with their own scripts keep a SKILL.md written by hand.
+HANDWRITTEN = {"metric-insights"}
+
 RAW = "https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/docs/images/"
 IMAGES = {
     "analytics-dashboard": [("Weekly product review dashboard", "weekly-review.jpg")],
@@ -47,6 +50,8 @@ def main():
     for group, info in META.items():
         groups.setdefault(info["skill"], []).append((group, info["charts"]))
     for skill, parts in groups.items():
+        if skill in HANDWRITTEN:
+            continue
         desc, tip = ABOUT[skill]
         rows = []
         for group, charts in parts:
@@ -75,7 +80,7 @@ or use `../product-charts/assets/react/ProductChart.tsx` in a React app.
         d = ROOT / "skills" / skill
         d.mkdir(parents=True, exist_ok=True)
         (d / "SKILL.md").write_text(body, encoding="utf-8")
-    print(f"wrote {len(groups)} topic skills")
+    print(f"wrote {len([s for s in groups if s not in HANDWRITTEN])} topic skills")
 
 
 if __name__ == "__main__":

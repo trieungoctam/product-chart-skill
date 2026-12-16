@@ -366,5 +366,12 @@
     "question": "After the learning path launch, which groups grew and which stayed flat?",
     "shape": "DumbbellData",
     "kind": "Dumbbell"
+  },
+  {
+    "name": "insights",
+    "title": "What changed and why",
+    "question": "The agent reads the data behind the charts, points out unusual days and big moves, then follows the metric tree down to the child metric that caused them.",
+    "shape": "InsightsData",
+    "kind": "Metric insights"
   }
 ]

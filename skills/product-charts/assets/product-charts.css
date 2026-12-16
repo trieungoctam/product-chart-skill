@@ -272,6 +272,20 @@ body.lock{overflow:hidden}
 .mc-bar i[style*="--neutral"] b,.mc-bar i[style*="--s4"] b{color:#0b0b0b}
 .mc-sum{font-size:13px;text-align:right;font-weight:600}
 @media (max-width:599px){.mc-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.mc-bar{grid-column:1/-1;grid-row:2}.mc-sum{grid-row:1;grid-column:2}}
+.ins{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ins-i{border:1px solid var(--line);border-left:4px solid var(--axis);border-radius:10px;padding:12px 14px;background:var(--panel);min-width:0}
+.ins-i.sev-high{border-left-color:var(--down)}
+.ins-i.sev-medium{border-left-color:var(--s2)}
+.ins-m{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--ink2);margin-bottom:6px}
+.ins-m span{padding:2px 8px;border-radius:999px;background:var(--panel2)}
+.ins-i.sev-high .ins-sev{background:var(--accbg);color:var(--ink)}
+.ins-i h4{margin:0 0 4px;font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.ins-i p{margin:0;font-size:14px;color:var(--ink2);line-height:1.5;overflow-wrap:anywhere}
+.ins-path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:13px}
+.ins-step{padding:3px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line)}
+.ins-step:last-child{background:var(--accbg);border-color:transparent;font-weight:600}
+.ins-arr{color:var(--ink2)}
+.ins-sum{margin:0 0 10px;font-size:14px;color:var(--ink2)}
 /* ---- product-charts additions (tools/extra.css) ---- */
 .pchart,.tip,.pop{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 .pchart,.pchart *,.tip,.pop,.pop *{box-sizing:border-box;min-width:0}

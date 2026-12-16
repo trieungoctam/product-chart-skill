@@ -1,0 +1,21 @@
+{
+ "event": "Plan purchases",
+ "dim": "Platform",
+ "rows": [
+  {
+   "segment": "iOS",
+   "value": 5300,
+   "previous": 5200
+  },
+  {
+   "segment": "Android",
+   "value": 3000,
+   "previous": 4100
+  },
+  {
+   "segment": "Web",
+   "value": 1520,
+   "previous": 1500
+  }
+ ]
+}
