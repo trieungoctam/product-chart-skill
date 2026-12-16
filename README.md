@@ -1,44 +1,50 @@
+<div align="center">
+
 # product-chart-skill
 
-Agent skills that let any AI coding agent draw clean product-analytics charts and dashboards for PMs:
-KPI cards, trends, funnels, MECE funnels, cohort retention, flows, KPI and metric trees, distributions,
-goals, A/B tests, anomalies, forecasts and more. **53 charts, one dependency-free runtime, two outputs**:
-a single self-contained HTML file, or React components.
+**Agent skills that teach any AI coding agent to draw clean product-analytics charts and dashboards.**
 
-The agent never writes chart code. It picks a chart from the catalog, shapes the data like the
-chart's JSON sample, and builds the page. Charts come out consistent, responsive (phone, tablet,
-desktop), with light and dark mode and a color-blind-safe palette.
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2f6feb"></a>
+<img alt="11 skills" src="https://img.shields.io/badge/skills-11-2f6feb">
+<img alt="53 charts" src="https://img.shields.io/badge/charts-53-2f6feb">
+<img alt="Runtime dependencies: 0" src="https://img.shields.io/badge/runtime%20dependencies-0-2f9e5b">
+<img alt="Output: HTML and React" src="https://img.shields.io/badge/output-HTML%20%7C%20React-6e7781">
+<img alt="Labels: English and Vietnamese" src="https://img.shields.io/badge/labels-EN%20%7C%20VI-6e7781">
 
-![Weekly product review built from a JSON spec](docs/images/weekly-review.jpg)
+**English** · [Tiếng Việt](README.vi.md)
 
-![Company KPI tree: goal, drivers, strategies and input metrics on one canvas](docs/images/kpi-tree.jpg)
+<img src="docs/images/weekly-review.jpg" alt="Weekly product review dashboard built from one JSON spec" width="860">
 
-## What's inside
+</div>
 
-```
-skills/
-  pm-charts/              core skill: workflow, runtime, catalog, samples, HTML builder, React wrapper
-    SKILL.md
-    assets/pm-charts.js   runtime with English labels (pm-charts.vi.js: Vietnamese)
-    assets/pm-charts.css
-    assets/react/PmChart.tsx
-    references/           chart-catalog.md, style-guide.md, samples/<chart>.json, html/react notes
-    scripts/build_html.py spec.json -> one HTML file (Python standard library only)
-  analytics-dashboard/    topic skills: each lists its charts and points to pm-charts
-  trend-insights/  breakdown-table/  funnel/  retention/  flows/
-  metric-tree/  distribution/  goals-experiments/  advanced-analysis/
-demo/index.html           gallery of every chart with sample data (demo/index.vi.html: Vietnamese)
-examples/                 weekly-review (spec + built HTML), react (App.tsx)
-tests/                    smoke and interaction tests in a headless browser
-tools/                    build scripts (runtime, catalog, docs, translations)
-```
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#chart-catalog">Chart catalog</a> ·
+  <a href="#supported-agents">Supported agents</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#development">Development</a> ·
+  <a href="#roadmap">Roadmap</a>
+</p>
 
-Open `demo/index.html` in a browser to see every chart. No build step, no network.
+## Why
 
-## Install
+PMs ask agents for dashboards every week, and the charts come out different every time: wrong chart for
+the question, guessed numbers, layouts that break on a phone. This pack gives the agent a fixed toolkit.
 
-Paste this prompt into your agent (Claude Code, Codex, Cursor, Gemini CLI or another). The agent
-downloads the repo, puts the skills where it reads them, builds one test chart and tells you what it did.
+- **The agent never writes chart code.** It picks a chart from the catalog, shapes the data like the
+  chart's JSON sample, and builds the page.
+- **Consistent results.** One runtime draws every chart, with the same style, light and dark mode and a
+  color-blind-safe palette, on phone, tablet and desktop.
+- **Works where the agent works.** A single self-contained HTML file, or React components, from the same spec.
+
+<a id="install"></a>
+
+## Quick start
+
+**1. Install.** Paste this prompt into your agent (Claude Code, Codex, Cursor, Gemini CLI or another).
+The agent downloads the repo, puts the skills where it reads them, builds one test chart and tells you
+what it did.
 
 ```text
 Install the product-chart-skill agent skills for me from https://github.com/trieungoctam/product-chart-skill (MIT license).
@@ -55,7 +61,9 @@ Install the product-chart-skill agent skills for me from https://github.com/trie
 ```
 
 <details>
-<summary>Manual install</summary>
+<summary><b>Manual install</b></summary>
+
+<br>
 
 **Claude Code** (personal skills, available in every project):
 
@@ -65,34 +73,137 @@ mkdir -p ~/.claude/skills
 cp -r product-chart-skill/skills/* ~/.claude/skills/
 ```
 
-For one project only, copy into `.claude/skills/` inside that project instead. Keep the folders side
-by side: the topic skills point to `../pm-charts`.
+For one project only, copy into `.claude/skills/` inside that project instead. Keep the folders side by
+side: the topic skills point to `../pm-charts`.
 
-**Claude apps with custom skills**: zip `skills/pm-charts` (and any topic skills you want) and upload
-each folder as a skill.
+**Other agents**: copy `skills/` into your repo and add one line to `AGENTS.md` or your rules file:
 
-**Other agents** (Codex, Cursor, Gemini CLI, Copilot and others): copy `skills/` into your repo and add
-one line to your `AGENTS.md` or rules file:
-
-```
+```text
 For charts and dashboards, follow skills/pm-charts/SKILL.md.
 ```
 
 </details>
 
-## Quick start
-
-Ask your agent, for example:
+**2. Ask for a dashboard.** For example:
 
 > Build a weekly review dashboard from `events.csv`: DAU, signups, signup to paid funnel and weekly retention.
 
-Or do it yourself:
+## Features
+
+| | |
+|---|---|
+| **53 charts in 10 groups** | KPI cards, trends, tables, funnels, MECE funnels, retention, flows, KPI and metric trees, distributions, goals, A/B tests, anomalies, forecasts |
+| **11 skills** | One core skill (`pm-charts`) and 10 topic skills that tell the agent which chart answers which question |
+| **Two outputs, one runtime** | A single HTML file with no build step and no network, or `PmChart` / `PmGrid` React components with TypeScript types |
+| **JSON spec in, page out** | Every chart has a JSON sample; the agent copies its shape, so data and charts stay in sync |
+| **Responsive** | 12-column grid that reflows for phone, tablet and desktop; wide charts scroll inside their card |
+| **Light and dark mode** | CSS variables for theme and brand colors |
+| **Interactive** | Tooltips, series toggles, expandable trees, a pannable KPI tree canvas |
+| **English and Vietnamese** | Labels, numbers and dates follow the chosen language (`"lang": "vi"`) |
+| **Tested** | Every chart is rendered at 375px and 1280px and every control is clicked in a headless browser |
+
+## Chart catalog
+
+<img src="docs/images/kpi-tree.jpg" alt="Company KPI tree: goal, drivers, strategies and input metrics on one canvas" width="100%">
+
+<p align="center"><sub>Company KPI tree (<code>kpi-tree</code>): goal, drivers, strategies and input metrics on one canvas.</sub></p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="skills/analytics-dashboard/SKILL.md"><img src="docs/images/catalog/dashboard.jpg" alt="Dashboard" width="100%"></a>
+      <br><b>Dashboard</b> · <code>analytics-dashboard</code>
+      <br><sub>kpi-card, trend-line, funnel-compact, donut, retention-compact</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="skills/trend-insights/SKILL.md"><img src="docs/images/catalog/trends.jpg" alt="Trends" width="100%"></a>
+      <br><b>Trends</b> · <code>trend-insights</code>
+      <br><sub>line, stacked-area, column, stacked-column, bar, pie, big-number, percent-stacked, cumulative-vs-target, frequency, lifecycle</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="skills/breakdown-table/SKILL.md"><img src="docs/images/catalog/tables.jpg" alt="Tables" width="100%"></a>
+      <br><b>Tables</b> · <code>breakdown-table</code>
+      <br><sub>breakdown-table, region-table, metric-list</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="skills/funnel/SKILL.md"><img src="docs/images/catalog/funnels.jpg" alt="Funnels" width="100%"></a>
+      <br><b>Funnels</b> · <code>funnel</code>
+      <br><sub>funnel, mece-funnel, mece-funnel-tree, conversion-trend, time-to-convert</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="skills/retention/SKILL.md"><img src="docs/images/catalog/retention.jpg" alt="Retention" width="100%"></a>
+      <br><b>Retention</b> · <code>retention</code>
+      <br><sub>retention-grid, retention-curve, retention-compare</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="skills/flows/SKILL.md"><img src="docs/images/catalog/flows.jpg" alt="Flows" width="100%"></a>
+      <br><b>Flows</b> · <code>flows</code>
+      <br><sub>sankey, user-timeline</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="skills/metric-tree/SKILL.md"><img src="docs/images/catalog/trees.jpg" alt="KPI and metric trees" width="100%"></a>
+      <br><b>KPI and metric trees</b> · <code>metric-tree</code>
+      <br><sub>kpi-tree, metric-tree</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="skills/distribution/SKILL.md"><img src="docs/images/catalog/distribution.jpg" alt="Distribution" width="100%"></a>
+      <br><b>Distribution</b> · <code>distribution</code>
+      <br><sub>heatmap, histogram, bubble, box-plot, signals</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="skills/goals-experiments/SKILL.md"><img src="docs/images/catalog/experiments.jpg" alt="Goals and experiments" width="100%"></a>
+      <br><b>Goals and experiments</b> · <code>goals-experiments</code>
+      <br><sub>goal-progress, bullet, gauge, waterfall, before-after, experiment</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="skills/advanced-analysis/SKILL.md"><img src="docs/images/catalog/advanced.jpg" alt="Advanced analysis" width="100%"></a>
+      <br><b>Advanced analysis</b> · <code>advanced-analysis</code>
+      <br><sub>anomaly, forecast, calendar-heatmap, small-multiples, pareto, treemap, engagement-matrix, behavior-threshold, ltv-curves, attribution, dumbbell</sub>
+    </td>
+  </tr>
+</table>
+
+Every chart, its data shape and when to use it: [chart-catalog.md](skills/pm-charts/references/chart-catalog.md).
+To see them all, open [`demo/index.html`](demo/index.html) in a browser.
+
+<details>
+<summary><b>More screenshots</b></summary>
+
+<br>
+
+![North Star metric tree](docs/images/metric-tree.jpg)
+
+![Step funnel and MECE funnel](docs/images/funnels.jpg)
+
+![Cohort retention grid and flow after sign up](docs/images/retention-flows.jpg)
+
+![Advanced analysis charts](docs/images/advanced.jpg)
+
+</details>
+
+## Supported agents
+
+| Agent | Where the skills go | How the agent finds them |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` (all projects) or `.claude/skills/` (one project) | Loads each `SKILL.md` by its name and description |
+| Claude apps with custom skills | Upload each skill folder as a zip | Same as above |
+| Codex, Cursor, Gemini CLI, GitHub Copilot and others | `skills/` in your repo | One line in `AGENTS.md` or your rules file points to `skills/pm-charts/SKILL.md` |
+
+## Usage
+
+A spec is a list of charts with their data. Build it into one HTML file:
 
 ```bash
-python3 skills/pm-charts/scripts/build_html.py examples/weekly-review/spec.json dashboard.html
+python3 skills/pm-charts/scripts/build_html.py spec.json dashboard.html
 ```
-
-A spec is a list of charts with their data:
 
 ```json
 {
@@ -125,126 +236,57 @@ import { PmChart, PmGrid } from './pm-charts/react/PmChart';
 </PmGrid>
 ```
 
-## Charts
+A full example: [`examples/weekly-review`](examples/weekly-review/spec.json) (spec) and [`examples/react`](examples/react/App.tsx).
 
-| Group | Charts |
-|---|---|
-| Dashboard | kpi-card, trend-line, funnel-compact, donut, retention-compact |
-| Trends | line, stacked-area, column, stacked-column, bar, pie, big-number, percent-stacked, cumulative-vs-target, frequency, lifecycle |
-| Tables | breakdown-table, region-table, metric-list |
-| Funnels | funnel, mece-funnel, mece-funnel-tree, conversion-trend, time-to-convert |
-| Retention | retention-grid, retention-curve, retention-compare |
-| Flows | sankey, user-timeline |
-| Trees | kpi-tree, metric-tree |
-| Distribution | heatmap, histogram, bubble, box-plot, signals |
-| Goals and experiments | goal-progress, bullet, gauge, waterfall, before-after, experiment |
-| Advanced | anomaly, forecast, calendar-heatmap, small-multiples, pareto, treemap, engagement-matrix, behavior-threshold, ltv-curves, attribution, dumbbell |
+## Repository layout
 
-Details and data shapes: [skills/pm-charts/references/chart-catalog.md](skills/pm-charts/references/chart-catalog.md).
-
-**Metric tree**: a North Star metric split into child metrics by + and × formulas, with each child's share of the change.
-
-![North Star metric tree](docs/images/metric-tree.jpg)
-
-**Funnels**: step funnel with drop-off and time between steps, and a MECE funnel where every step adds up to 100%.
-
-![Step funnel and MECE funnel](docs/images/funnels.jpg)
-
-**Retention and flows**: cohort retention grid and a flow of what users do after sign up.
-
-![Cohort retention grid and flow after sign up](docs/images/retention-flows.jpg)
-
-**Advanced analysis**: anomaly band, forecast, calendar heatmap, Pareto, treemap and more.
-
-![Advanced analysis charts](docs/images/advanced.jpg)
+```text
+skills/
+├── pm-charts/                 core skill: workflow, runtime, catalog, samples, HTML builder, React wrapper
+│   ├── SKILL.md
+│   ├── assets/                pm-charts.js (EN), pm-charts.vi.js (VI), pm-charts.css, pm-charts.d.ts, react/PmChart.tsx
+│   ├── references/            chart-catalog.md, style-guide.md, html and react notes, samples/<chart>.json
+│   └── scripts/build_html.py  spec.json → one HTML file (Python standard library only)
+└── analytics-dashboard/ … advanced-analysis/   10 topic skills, each lists its charts and points to pm-charts
+demo/                          gallery of every chart (index.html EN, index.vi.html VI)
+examples/                      weekly-review (spec + built HTML), react (App.tsx)
+tests/                         smoke and interaction tests in a headless browser
+tools/                         build scripts: runtime, catalog, docs, translations
+```
 
 ## Development
 
 ```bash
-npm install            # puppeteer, for the tests
-npm run build          # runtime (en + vi), samples, catalog, topic skills, example
-npm test               # renders all 53 charts at 375px and 1280px, then hovers and clicks everything
+npm install     # puppeteer, for the tests
+npm run build   # runtime (EN + VI), samples, catalog, topic skills, example
+npm test        # renders all 53 charts at 375px and 1280px, then hovers and clicks everything
 ```
 
 The Vietnamese gallery `demo/index.vi.html` is the source of every renderer. `tools/build_runtime.py`
-makes the English gallery with `tools/i18n/en.json` and builds both runtimes from them. See
-[CONTRIBUTING.md](CONTRIBUTING.md).
+makes the English gallery with `tools/i18n/en.json` and builds both runtimes from them.
 
-## Design and data notes
+## Design principles
 
-- Original look. The pack covers the same kinds of charts PMs know from analytics tools, drawn in its
-  own style. It does not copy any vendor's branding, icons, colors or screens.
-- Sample data is generated for a fictional learning app. Replace it with yours; never ship sample numbers.
-- No telemetry, no network requests, no external fonts.
+- **Original look.** The pack covers the kinds of charts PMs know from analytics tools, drawn in its own
+  style. It does not copy any vendor's branding, icons, colors or screens.
+- **No made-up numbers.** Sample data is generated for a fictional learning app. Replace it with yours,
+  and only pass a previous period when you have one.
+- **Private by default.** The runtime makes no network requests and sends no telemetry. The demo
+  galleries load one web font.
 
 ## Roadmap
 
-- Shared query bar (event, filters, breakdown, date range) as a runtime component
-- `kpi-tree` with automatic layout for any tree
-- More locales; contributions welcome through `tools/i18n/`
+- [x] 53 charts, HTML and React outputs, English and Vietnamese labels
+- [ ] Shared query bar (event, filters, breakdown, date range) as a runtime component
+- [ ] `kpi-tree` with automatic layout for any tree
+- [ ] Guides for shaping PostHog, GA4, SQL and CSV results into specs
+- [ ] More languages, through `tools/i18n/`
+
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for how the code is
+organized, how to add a chart, and the checks to run.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
-
----
-
-## Tiếng Việt
-
-**product-chart-skill** là bộ Agent Skill giúp agent AI (Claude Code, Codex, Cursor...) vẽ chart phân tích
-sản phẩm đẹp và nhất quán cho PM: thẻ KPI, xu hướng, funnel, funnel MECE, retention theo cohort, luồng
-người dùng, cây KPI và cây chỉ số, phân bố, mục tiêu, thử nghiệm A/B, ngày bất thường, dự báo... Tổng
-cộng 53 chart, xuất ra một file HTML chạy độc lập hoặc component React.
-
-Agent không phải tự viết code vẽ chart: chọn chart trong danh mục, đưa dữ liệu theo đúng dạng file mẫu
-JSON của chart đó, rồi dựng trang. Chart tự co giãn theo điện thoại, máy tính bảng, máy tính, có chế độ
-tối và bảng màu dễ phân biệt cho người mù màu.
-
-![Bản điện thoại, chế độ tối](docs/images/weekly-review-phone.jpg)
-
-![Cây KPI của công ty](docs/images/kpi-tree.jpg)
-
-**Cài đặt**: dán prompt này vào agent (Claude Code, Codex, Cursor, Gemini CLI...). Agent sẽ tự tải repo,
-đặt skill đúng chỗ, dựng thử một chart và báo lại đã làm gì.
-
-```text
-Cài giúp tôi bộ agent skill product-chart-skill từ https://github.com/trieungoctam/product-chart-skill (giấy phép MIT).
-
-1. Lấy repo: chạy `git clone --depth 1 https://github.com/trieungoctam/product-chart-skill.git` trong một thư mục tạm. Nếu máy không có git, tải https://github.com/trieungoctam/product-chart-skill/archive/refs/heads/main.zip rồi giải nén.
-2. Cài skill theo đúng loại agent của bạn:
-   - Claude Code: chép mọi thư mục bên trong `skills/` vào `~/.claude/skills/` để dùng được ở mọi dự án. Nếu tôi đã nói chỉ cài cho dự án này, chép vào `.claude/skills/` của dự án này.
-   - Agent khác (Codex, Cursor, Gemini CLI, Copilot...): chép thư mục `skills/` vào thư mục gốc của dự án này, rồi thêm dòng sau vào `AGENTS.md` (hoặc file rules của bạn), tạo file nếu chưa có:
-     For charts and dashboards, follow skills/pm-charts/SKILL.md.
-   Để các thư mục skill nằm cạnh nhau, vì các skill theo chủ đề trỏ tới `../pm-charts`. Nếu đã có thư mục trùng tên mà không phải từ repo này, hỏi tôi trước khi thay.
-3. Kiểm tra: liệt kê các thư mục skill đã cài (phải có 11, trong đó có `pm-charts`). Sau đó dựng thử một chart: tạo `spec.json` với nội dung `{"title": "Install check", "lang": "vi", "charts": [{"chart": "funnel", "span": 12, "data": <nội dung file pm-charts/references/samples/funnel.json>}]}` rồi chạy `python3 <thư mục skills>/pm-charts/scripts/build_html.py spec.json install-check.html`. Chỉ cần Python 3.
-4. Xoá thư mục clone tạm và `spec.json`. Báo lại cho tôi đã cài skill vào đâu, danh sách skill, và đường dẫn tới `install-check.html` để tôi mở xem.
-5. Đọc `pm-charts/SKILL.md` để từ giờ biết cách vẽ chart bằng bộ skill này.
-```
-
-<details>
-<summary>Cài tay</summary>
-
-**Cài cho Claude Code**
-
-```bash
-git clone https://github.com/trieungoctam/product-chart-skill.git
-mkdir -p ~/.claude/skills
-cp -r product-chart-skill/skills/* ~/.claude/skills/
-```
-
-**Agent khác**: chép thư mục `skills/` vào repo và thêm vào `AGENTS.md` một dòng
-`For charts and dashboards, follow skills/pm-charts/SKILL.md.`
-
-</details>
-
-**Nhãn tiếng Việt**: đặt `"lang": "vi"` trong spec của `build_html.py`, hoặc dùng `assets/pm-charts.vi.js`
-thay cho `pm-charts.js`. Số và ngày sẽ theo kiểu Việt Nam.
-
-**Xem toàn bộ chart**: mở `demo/index.vi.html` (tiếng Việt) hoặc `demo/index.html` (tiếng Anh).
-
-**Ví dụ câu lệnh cho agent**
-
-> Dựng dashboard review tuần từ file `events.csv`: DAU, số đăng ký, funnel đăng ký đến trả phí và retention theo tuần, nhãn tiếng Việt.
-
-Nguyên tắc: không bịa số, chỉ thêm `previous` khi thật sự có số kỳ trước, mỗi chart trả lời một câu hỏi.
-Giấy phép MIT.
+[MIT](LICENSE)
