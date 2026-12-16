@@ -8,6 +8,8 @@ description: "Chart conversion funnels: step funnel with drop-off and time betwe
 This topic skill uses the shared chart runtime in `../pm-charts`. Read `../pm-charts/SKILL.md`
 for the workflow (pick, shape data, build HTML or React, check) and follow it.
 
+![Step funnel and MECE funnel](https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/docs/images/funnels.jpg)
+
 | Chart | Use it to show | Data shape |
 |---|---|---|
 | `funnel` | Where users drop between steps, with time between steps. | [sample](../pm-charts/references/samples/funnel.json) |

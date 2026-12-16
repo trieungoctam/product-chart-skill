@@ -31,6 +31,16 @@ ABOUT = {
                           "These charts show results you computed (expected ranges, forecasts, attribution). Compute them first, then chart them."),
 }
 
+RAW = "https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/docs/images/"
+IMAGES = {
+    "analytics-dashboard": [("Weekly product review dashboard", "weekly-review.jpg")],
+    "metric-tree": [("Company KPI tree (kpi-tree)", "kpi-tree.jpg"), ("North Star metric tree (metric-tree)", "metric-tree.jpg")],
+    "funnel": [("Step funnel and MECE funnel", "funnels.jpg")],
+    "retention": [("Cohort retention grid, with a flow chart below", "retention-flows.jpg")],
+    "flows": [("Flow after sign up (below the retention grid)", "retention-flows.jpg")],
+    "advanced-analysis": [("Advanced analysis charts", "advanced.jpg")],
+}
+
 
 def main():
     groups = {}
@@ -42,6 +52,7 @@ def main():
         for group, charts in parts:
             for name, what in charts.items():
                 rows.append(f"| `{name}` | {what} | [sample](../pm-charts/references/samples/{name}.json) |")
+        pics = "".join(f"![{alt}]({RAW}{img})\n\n" for alt, img in IMAGES.get(skill, []))
         body = f"""---
 name: {skill}
 description: {json.dumps(desc)}
@@ -52,7 +63,7 @@ description: {json.dumps(desc)}
 This topic skill uses the shared chart runtime in `../pm-charts`. Read `../pm-charts/SKILL.md`
 for the workflow (pick, shape data, build HTML or React, check) and follow it.
 
-| Chart | Use it to show | Data shape |
+{pics}| Chart | Use it to show | Data shape |
 |---|---|---|
 {chr(10).join(rows)}
 

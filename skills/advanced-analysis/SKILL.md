@@ -8,6 +8,8 @@ description: "Chart advanced product analyses: anomaly detection band, forecast 
 This topic skill uses the shared chart runtime in `../pm-charts`. Read `../pm-charts/SKILL.md`
 for the workflow (pick, shape data, build HTML or React, check) and follow it.
 
+![Advanced analysis charts](https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/docs/images/advanced.jpg)
+
 | Chart | Use it to show | Data shape |
 |---|---|---|
 | `anomaly` | Days that fall outside the expected range. | [sample](../pm-charts/references/samples/anomaly.json) |

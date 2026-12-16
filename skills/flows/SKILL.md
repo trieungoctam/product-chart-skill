@@ -8,6 +8,8 @@ description: "Chart user paths: a Sankey flow of what users do after an event, w
 This topic skill uses the shared chart runtime in `../pm-charts`. Read `../pm-charts/SKILL.md`
 for the workflow (pick, shape data, build HTML or React, check) and follow it.
 
+![Flow after sign up (below the retention grid)](https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/docs/images/retention-flows.jpg)
+
 | Chart | Use it to show | Data shape |
 |---|---|---|
 | `sankey` | What users do after an event, with drop-offs (Sankey flow). | [sample](../pm-charts/references/samples/sankey.json) |

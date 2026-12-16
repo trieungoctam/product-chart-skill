@@ -8,6 +8,8 @@ description: "Chart user retention: cohort retention grid, retention curves by s
 This topic skill uses the shared chart runtime in `../pm-charts`. Read `../pm-charts/SKILL.md`
 for the workflow (pick, shape data, build HTML or React, check) and follow it.
 
+![Cohort retention grid, with a flow chart below](https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/docs/images/retention-flows.jpg)
+
 | Chart | Use it to show | Data shape |
 |---|---|---|
 | `retention-grid` | Cohort table: of each signup cohort, how many came back each week. | [sample](../pm-charts/references/samples/retention-grid.json) |

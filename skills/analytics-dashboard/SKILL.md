@@ -8,6 +8,8 @@ description: "Build a product analytics dashboard: KPI cards, trend, compact fun
 This topic skill uses the shared chart runtime in `../pm-charts`. Read `../pm-charts/SKILL.md`
 for the workflow (pick, shape data, build HTML or React, check) and follow it.
 
+![Weekly product review dashboard](https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/docs/images/weekly-review.jpg)
+
 | Chart | Use it to show | Data shape |
 |---|---|---|
 | `kpi-card` | One headline number with change vs previous period and a sparkline. | [sample](../pm-charts/references/samples/kpi-card.json) |

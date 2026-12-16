@@ -8,6 +8,10 @@ description: "Draw metric trees: a North Star metric broken into child metrics b
 This topic skill uses the shared chart runtime in `../pm-charts`. Read `../pm-charts/SKILL.md`
 for the workflow (pick, shape data, build HTML or React, check) and follow it.
 
+![Company KPI tree (kpi-tree)](https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/docs/images/kpi-tree.jpg)
+
+![North Star metric tree (metric-tree)](https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/docs/images/metric-tree.jpg)
+
 | Chart | Use it to show | Data shape |
 |---|---|---|
 | `kpi-tree` | Company goals, their drivers and the strategies behind them, as a pannable canvas. The layout is tuned to the sample tree (7 metrics, 3 levels). | [sample](../pm-charts/references/samples/kpi-tree.json) |

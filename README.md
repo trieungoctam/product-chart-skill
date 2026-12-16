@@ -11,6 +11,8 @@ desktop), with light and dark mode and a color-blind-safe palette.
 
 ![Weekly product review built from a JSON spec](docs/images/weekly-review.jpg)
 
+![Company KPI tree: goal, drivers, strategies and input metrics on one canvas](docs/images/kpi-tree.jpg)
+
 ## What's inside
 
 ```
@@ -118,6 +120,20 @@ import { PmChart, PmGrid } from './pm-charts/react/PmChart';
 
 Details and data shapes: [skills/pm-charts/references/chart-catalog.md](skills/pm-charts/references/chart-catalog.md).
 
+**Metric tree**: a North Star metric split into child metrics by + and × formulas, with each child's share of the change.
+
+![North Star metric tree](docs/images/metric-tree.jpg)
+
+**Funnels**: step funnel with drop-off and time between steps, and a MECE funnel where every step adds up to 100%.
+
+![Step funnel and MECE funnel](docs/images/funnels.jpg)
+
+**Retention and flows**: cohort retention grid and a flow of what users do after sign up.
+
+![Cohort retention grid and flow after sign up](docs/images/retention-flows.jpg)
+
+**Advanced analysis**: anomaly band, forecast, calendar heatmap, Pareto, treemap and more.
+
 ![Advanced analysis charts](docs/images/advanced.jpg)
 
 ## Development
@@ -163,6 +179,8 @@ JSON của chart đó, rồi dựng trang. Chart tự co giãn theo điện tho�
 tối và bảng màu dễ phân biệt cho người mù màu.
 
 ![Bản điện thoại, chế độ tối](docs/images/weekly-review-phone.jpg)
+
+![Cây KPI của công ty](docs/images/kpi-tree.jpg)
 
 **Cài cho Claude Code**
 
