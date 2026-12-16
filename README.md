@@ -37,6 +37,26 @@ Open `demo/index.html` in a browser to see every chart. No build step, no networ
 
 ## Install
 
+Paste this prompt into your agent (Claude Code, Codex, Cursor, Gemini CLI or another). The agent
+downloads the repo, puts the skills where it reads them, builds one test chart and tells you what it did.
+
+```text
+Install the product-chart-skill agent skills for me from https://github.com/trieungoctam/product-chart-skill (MIT license).
+
+1. Get the repo: run `git clone --depth 1 https://github.com/trieungoctam/product-chart-skill.git` in a temporary folder. If git isn't available, download https://github.com/trieungoctam/product-chart-skill/archive/refs/heads/main.zip and unzip it.
+2. Install the skills for the agent you are:
+   - Claude Code: copy every folder inside `skills/` into `~/.claude/skills/` so the skills work in all my projects. If I said I only want them in this project, use `.claude/skills/` in this project instead.
+   - Any other agent (Codex, Cursor, Gemini CLI, Copilot and others): copy the `skills/` folder into the root of this project, then add this line to `AGENTS.md` (or your own rules file), creating it if needed:
+     For charts and dashboards, follow skills/pm-charts/SKILL.md.
+   Keep all skill folders side by side, because the topic skills link to `../pm-charts`. If a folder with the same name already exists and didn't come from this repo, ask me before you replace it.
+3. Check the install: list the installed skill folders (there should be 11, including `pm-charts`). Then build one test chart: write a `spec.json` containing `{"title": "Install check", "charts": [{"chart": "funnel", "span": 12, "data": <the contents of pm-charts/references/samples/funnel.json>}]}` and run `python3 <skills folder>/pm-charts/scripts/build_html.py spec.json install-check.html`. It needs only Python 3.
+4. Delete the temporary clone and `spec.json`. Then tell me where you installed the skills, list them, and give me the path to `install-check.html` so I can open it.
+5. Read `pm-charts/SKILL.md` so you know how to draw charts with these skills from now on.
+```
+
+<details>
+<summary>Manual install</summary>
+
 **Claude Code** (personal skills, available in every project):
 
 ```bash
@@ -57,6 +77,8 @@ one line to your `AGENTS.md` or rules file:
 ```
 For charts and dashboards, follow skills/pm-charts/SKILL.md.
 ```
+
+</details>
 
 ## Quick start
 
@@ -182,6 +204,26 @@ tối và bảng màu dễ phân biệt cho người mù màu.
 
 ![Cây KPI của công ty](docs/images/kpi-tree.jpg)
 
+**Cài đặt**: dán prompt này vào agent (Claude Code, Codex, Cursor, Gemini CLI...). Agent sẽ tự tải repo,
+đặt skill đúng chỗ, dựng thử một chart và báo lại đã làm gì.
+
+```text
+Cài giúp tôi bộ agent skill product-chart-skill từ https://github.com/trieungoctam/product-chart-skill (giấy phép MIT).
+
+1. Lấy repo: chạy `git clone --depth 1 https://github.com/trieungoctam/product-chart-skill.git` trong một thư mục tạm. Nếu máy không có git, tải https://github.com/trieungoctam/product-chart-skill/archive/refs/heads/main.zip rồi giải nén.
+2. Cài skill theo đúng loại agent của bạn:
+   - Claude Code: chép mọi thư mục bên trong `skills/` vào `~/.claude/skills/` để dùng được ở mọi dự án. Nếu tôi đã nói chỉ cài cho dự án này, chép vào `.claude/skills/` của dự án này.
+   - Agent khác (Codex, Cursor, Gemini CLI, Copilot...): chép thư mục `skills/` vào thư mục gốc của dự án này, rồi thêm dòng sau vào `AGENTS.md` (hoặc file rules của bạn), tạo file nếu chưa có:
+     For charts and dashboards, follow skills/pm-charts/SKILL.md.
+   Để các thư mục skill nằm cạnh nhau, vì các skill theo chủ đề trỏ tới `../pm-charts`. Nếu đã có thư mục trùng tên mà không phải từ repo này, hỏi tôi trước khi thay.
+3. Kiểm tra: liệt kê các thư mục skill đã cài (phải có 11, trong đó có `pm-charts`). Sau đó dựng thử một chart: tạo `spec.json` với nội dung `{"title": "Install check", "lang": "vi", "charts": [{"chart": "funnel", "span": 12, "data": <nội dung file pm-charts/references/samples/funnel.json>}]}` rồi chạy `python3 <thư mục skills>/pm-charts/scripts/build_html.py spec.json install-check.html`. Chỉ cần Python 3.
+4. Xoá thư mục clone tạm và `spec.json`. Báo lại cho tôi đã cài skill vào đâu, danh sách skill, và đường dẫn tới `install-check.html` để tôi mở xem.
+5. Đọc `pm-charts/SKILL.md` để từ giờ biết cách vẽ chart bằng bộ skill này.
+```
+
+<details>
+<summary>Cài tay</summary>
+
 **Cài cho Claude Code**
 
 ```bash
@@ -192,6 +234,8 @@ cp -r product-chart-skill/skills/* ~/.claude/skills/
 
 **Agent khác**: chép thư mục `skills/` vào repo và thêm vào `AGENTS.md` một dòng
 `For charts and dashboards, follow skills/pm-charts/SKILL.md.`
+
+</details>
 
 **Nhãn tiếng Việt**: đặt `"lang": "vi"` trong spec của `build_html.py`, hoặc dùng `assets/pm-charts.vi.js`
 thay cho `pm-charts.js`. Số và ngày sẽ theo kiểu Việt Nam.
