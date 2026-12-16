@@ -1,0 +1,61 @@
+{
+ "$schema": "https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/spec/v1/product-chart-spec.schema.json",
+ "specVersion": "1.0",
+ "title": "Product dashboard",
+ "subtitle": "Last 7 days against the 7 days before, sample data until the data step is connected",
+ "lang": "en",
+ "charts": [
+  {
+   "chart": "kpi-card",
+   "span": 3,
+   "title": "Active users",
+   "data_file": "data/kpi-active.json"
+  },
+  {
+   "chart": "kpi-card",
+   "span": 3,
+   "title": "Sign ups",
+   "data_file": "data/kpi-signups.json"
+  },
+  {
+   "chart": "kpi-card",
+   "span": 3,
+   "title": "Buyers",
+   "data_file": "data/kpi-buyers.json"
+  },
+  {
+   "chart": "kpi-card",
+   "span": 3,
+   "title": "Revenue",
+   "data_file": "data/kpi-revenue.json"
+  },
+  {
+   "chart": "line",
+   "span": 12,
+   "title": "Active users by platform",
+   "question": "Is usage growing on every platform?",
+   "data_file": "data/active-by-platform.json"
+  },
+  {
+   "chart": "funnel",
+   "span": 7,
+   "title": "From visit to purchase",
+   "question": "Where do people stop?",
+   "data_file": "data/funnel.json"
+  },
+  {
+   "chart": "breakdown-table",
+   "span": 5,
+   "title": "Revenue by platform",
+   "question": "Which platform moved revenue?",
+   "data_file": "data/revenue-by-platform.json"
+  },
+  {
+   "chart": "metric-tree",
+   "span": 12,
+   "title": "What drives revenue",
+   "question": "Revenue is buyers times revenue per buyer. Which part moved?",
+   "data_file": "data/revenue-tree.json"
+  }
+ ]
+}

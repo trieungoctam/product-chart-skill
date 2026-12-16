@@ -114,7 +114,7 @@ def metric_tree_def(sample):
         "properties": {
             "id": {"type": "string", "description": "Unique id of the metric."},
             "name": {"type": "string"},
-            "unit": {"type": "string", "description": "Short unit shown after the number, for example \"%\", \"h\", \"n\"."},
+            "unit": {"type": "string", "description": "How the number is shown: \"n\" count, \"%\" share (0.42 = 42%), \"h\" hours, \"m\" minutes, \"x\" ratio. Any other text is written after the number, for example \"USD\"."},
             "op": {"enum": ["+", "×"], "description": "How the children make this metric: \"+\" adds them, \"×\" multiplies them."},
             "formula": {"type": "string", "description": "The right-hand side of the formula, shown under the name."},
             "value": {"type": "number"},

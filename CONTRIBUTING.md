@@ -17,6 +17,11 @@ Thanks for helping. The pack stays small and dependency-free, so a few rules:
 - `skills/metric-insights/scripts/analyze.py` is the insight analyzer (Python standard library only).
   `tools/gen_insight_fixtures.py` writes the test data with planted problems, the example spec, and the
   `insights` sample in the gallery (with its English text). `skills/metric-insights/SKILL.md` is written by hand.
+- `skills/scheduled-dashboard/` is the auto-updating dashboard: `scripts/init.py` writes the starter files,
+  `scripts/refresh.py` is the build step, `templates/` holds the workflows, data step and starter specs.
+  `examples/scheduled-dashboard/` and `.github/workflows/examples-scheduled-dashboard.yml` must stay equal to
+  what `init.py --dir examples/scheduled-dashboard --tz UTC` writes (`tests/test_scheduled.py` checks it):
+  after changing a template, run that command with `--force`.
 
 - `spec/` is the open spec (Product chart spec 1.0). `tools/schema/gen_schema.py` writes the schema
   (`spec/v1/product-chart-spec.schema.json`, copied to `skills/product-charts/references/spec.schema.json`),
@@ -55,7 +60,13 @@ in `tests/fixtures/spec/invalid/` is rejected with the message in its `x-expect`
 `jsonschema` package installed (CI installs it), the same checks run through it too. The browser check in
 `tests/smoke.mjs` makes sure `ProductCharts.validate` agrees.
 
+`tests/test_scheduled.py` writes the scheduled-dashboard starter files into a temporary folder, runs the data
+step and the build step, and checks the stale-data stop, the weekly summary and the workflow files (parsed
+with PyYAML when it is installed).
+
 GitHub Actions (`.github/workflows/ci.yml`) runs all of this on every push and pull request.
+`.github/workflows/examples-scheduled-dashboard.yml` builds `examples/scheduled-dashboard` every day, the
+same way a user's repository does, and publishes it when GitHub Pages is turned on for this repository.
 
 ## Style
 

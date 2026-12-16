@@ -17,14 +17,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install jsonschema (cross-checks our validator)
-        run: python -m pip install jsonschema
+      - name: Install jsonschema and PyYAML (cross-check the validator, parse the workflow templates)
+        run: python -m pip install jsonschema pyyaml
       - name: Generated schema files are up to date
         run: python3 tools/schema/gen_schema.py --check
       - name: Spec tests
         run: python3 tests/test_spec.py
       - name: Insight tests
         run: python3 tests/test_insights.py
+      - name: Scheduled dashboard tests
+        run: python3 tests/test_scheduled.py
       - name: Example specs are valid
         run: |
           python3 skills/product-charts/scripts/validate_spec.py examples/weekly-review/spec.json

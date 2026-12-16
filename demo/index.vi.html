@@ -148,7 +148,7 @@ td.n,th.n{text-align:right}
 .rowg.sig{grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.4em}.rowg.imp{grid-template-columns:3.4em minmax(0,1fr) 4.2em}
 @media(max-width:520px){.rowg:not(.imp),.rowg.sig{grid-template-columns:minmax(0,1fr) auto}.rowg:not(.imp)>:nth-child(2){grid-column:1/-1;grid-row:2}}
 footer{padding:40px 0 60px;color:var(--ink2);font-size:14px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2);text-align:start}.stack td[style*=width]{width:auto!important}.stack td:empty{display:none}}
 :root{--dot:#d5d1ca;--note:#fbf3dc;--noteln:#ecd9a4}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--dot:#3a3631;--note:#3b3424;--noteln:#5a4d30}}
 :root[data-theme=dark]{--dot:#3a3631;--note:#3b3424;--noteln:#5a4d30}
@@ -665,6 +665,7 @@ const TREE={id:'hrs',name:'Giờ học mỗi tuần (North Star)',unit:'h',op:'�
  {id:'mins',name:'Phút học mỗi bài',unit:'m'}]};
 const TREE_OPEN=new Set(['hrs','wau','lpu']);
 const UNIT={h:v=>fmtC(v)+' giờ',n:v=>fmtC(v),'%':v=>fmtP(v*100),x:v=>nf1.format(v),m:v=>nf1.format(v)+' phút'};
+const fmtU=(u,v)=>(UNIT[u]||(x=>fmtC(x)+(u?' '+u:'')))(v);
 function treeVals(){const f=factorExcept(null);const su=totalWin('Sign Up');const wk=7/win().len;
  const L={signup:{cur:su.cur*wk,prev:su.prev*wk},act:{cur:.62,prev:.58},ret:{cur:9800*f,prev:9520*f},res:{cur:1340*f,prev:1250*f},lstart:{cur:4.1,prev:3.95},lrate:{cur:.632,prev:.611},mins:{cur:11.5,prev:11.9}};
  const mul=(a,b)=>({cur:a.cur*b.cur,prev:a.prev*b.prev});const newu=mul(L.signup,L.act);
@@ -680,12 +681,12 @@ function metricTree(c,root){const narrow=c.plot.clientWidth<700;const nw=narrow?
   for(const k of p.n.children){const q=pos.get(k.id),cy=q.y+nh/2;e+=`<path d="M${px},${py}H${mx}V${cy}H${X(q.d)}" fill="none" stroke="var(--axis)" stroke-width="1.5"/>`}
   ops+=`<circle cx="${mx}" cy="${py}" r="13" style="fill:var(--panel)" stroke="var(--axis)" stroke-width="1.5"/><text x="${mx}" y="${py+5}" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">${p.n.op}</text>`}
  const nodes=P.map(p=>{const n=p.n,sh=p.par?contrib(p.par,n):null,kids=n.children?n.children.length:0;
-  return `<div class="mt-node${p.par?'':' root'}" data-id="${n.id}" style="left:${X(p.d)}px;top:${p.y}px;width:${nw}px;height:${nh}px"><div class="mt-name">${esc(n.name)}</div><div class="mt-val">${UNIT[n.unit](n.value)}</div><div class="mt-d">${st.cmp?delta(n.value,n.previous)+(sh!=null?`<span class="sh">góp ${fmtP(sh*100)}</span>`:''):''}</div>${kids?`<button class="mt-tg" data-t="${n.id}" aria-expanded="${p.open}" aria-label="${p.open?'Thu gọn':'Mở'} ${esc(n.name)}">${p.open?'−':'+'+kids}</button>`:''}</div>`}).join('');
+  return `<div class="mt-node${p.par?'':' root'}" data-id="${n.id}" style="left:${X(p.d)}px;top:${p.y}px;width:${nw}px;height:${nh}px"><div class="mt-name">${esc(n.name)}</div><div class="mt-val">${fmtU(n.unit,n.value)}</div><div class="mt-d">${st.cmp?delta(n.value,n.previous)+(sh!=null?`<span class="sh">góp ${fmtP(sh*100)}</span>`:''):''}</div>${kids?`<button class="mt-tg" data-t="${n.id}" aria-expanded="${p.open}" aria-label="${p.open?'Thu gọn':'Mở'} ${esc(n.name)}">${p.open?'−':'+'+kids}</button>`:''}</div>`}).join('');
  const forms=[];const walk=n=>{if(n.formula)forms.push(`<li><b>${esc(n.name.replace(' (North Star)',''))}</b> = ${esc(n.formula)}</li>`);(n.children||[]).forEach(walk)};walk(root);
  c.plot.innerHTML=`<div class="mt-tools"><button class="ctl" data-all="1">Mở hết</button><button class="ctl" data-all="0">Thu gọn hết</button></div><div class="scroll"><div class="mt-wrap" style="width:${W}px;height:${H}px"><svg viewBox="0 0 ${W} ${H}" style="position:absolute;inset:0;width:${W}px;height:${H}px" aria-hidden="true">${e}${ops}</svg>${nodes}</div></div><ul class="mt-f">${forms.join('')}</ul><p class="q" style="margin-top:8px">"Góp" là phần của nút đó trong mức thay đổi của nút cha. Với phép nhân, phần góp tính theo log nên các nút con cộng lại đúng 100%.</p>`;
  c.plot.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const id=b.dataset.t;TREE_OPEN.has(id)?TREE_OPEN.delete(id):TREE_OPEN.add(id);draw(c);const nb=c.plot.querySelector(`[data-t="${id}"]`);nb&&nb.focus()});
  c.plot.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const all=b.dataset.all==='1';const ids=[];const w=n=>{if(n.kids){ids.push(n.id);n.kids.forEach(w)}};w(TREE);TREE_OPEN.clear();(all?ids:['hrs']).forEach(i=>TREE_OPEN.add(i));draw(c)});
- c.plot.querySelectorAll('.mt-node').forEach(el=>{el.onpointermove=ev=>{if(ev.target.closest('button'))return hideTip();const p=pos.get(el.dataset.id),n=p.n;showTip(ev,`<div class="h">${esc(n.name)}</div>`+tRow(S(0),UNIT[n.unit](n.value),'kỳ này')+tRow(S(0),UNIT[n.unit](n.previous),'kỳ trước',1)+(n.formula?`<div class="h" style="margin:6px 0 0;max-width:260px">= ${esc(n.formula)}</div>`:''))};el.onpointerleave=hideTip})}
+ c.plot.querySelectorAll('.mt-node').forEach(el=>{el.onpointermove=ev=>{if(ev.target.closest('button'))return hideTip();const p=pos.get(el.dataset.id),n=p.n;showTip(ev,`<div class="h">${esc(n.name)}</div>`+tRow(S(0),fmtU(n.unit,n.value),'kỳ này')+tRow(S(0),fmtU(n.unit,n.previous),'kỳ trước',1)+(n.formula?`<div class="h" style="margin:6px 0 0;max-width:260px">= ${esc(n.formula)}</div>`:''))};el.onpointerleave=hideTip})}
 
 // ---------- heatmap ----------
 const HOUR=[.15,.08,.05,.04,.05,.12,.35,.72,.8,.55,.48,.52,.7,.62,.5,.48,.52,.6,.7,.88,1,.95,.7,.38];

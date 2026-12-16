@@ -32,7 +32,7 @@ ABOUT = {
 }
 
 # Skills with their own scripts keep a SKILL.md written by hand.
-HANDWRITTEN = {"metric-insights"}
+HANDWRITTEN = {"metric-insights", "scheduled-dashboard"}
 
 RAW = "https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/docs/images/"
 IMAGES = {

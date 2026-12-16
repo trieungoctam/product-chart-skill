@@ -12,6 +12,9 @@ function __plain(v){return JSON.parse(JSON.stringify(v,function(k,x){const r=thi
 function __note(c,note){if(note===undefined)return;const ps=[...c.plot.querySelectorAll('p.q')];if(note===false){ps.forEach(p=>p.remove());return}
  if(ps.length)ps[ps.length-1].textContent=note;else{const p=document.createElement('p');p.className='q';p.style.marginTop='8px';p.textContent=note;c.plot.appendChild(p)}}
 function __warn(n,d){const e=validate(n,d);if(e.length&&typeof console!=='undefined')console.warn('ProductCharts: data for "'+n+'" does not match spec 1.0 (the chart may draw wrong):\n - '+e.join('\n - '))}
+// Stacked tables (class "stack") show each cell's column name on phones; fill it from the header row.
+function __lab(root){for(const c of root.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan||1;const t=c.closest('table'),hr=t&&t.rows[0];c.dataset.l=(hr&&hr.cells[i]&&hr!==c.parentElement)?hr.cells[i].textContent:''}}
+let __lo=null;function __labWatch(){if(__lo||typeof MutationObserver==='undefined')return;__lo=new MutationObserver(()=>__lab(document));__lo.observe(document.documentElement,{childList:true,subtree:true})}
 function mount(target,opts){opts=opts||{};const host=typeof target==='string'?document.querySelector(target):target;if(!host)throw new Error('ProductCharts.mount: target not found');
  const spec=__spec(opts.chart);if(!spec)throw new Error('ProductCharts.mount: unknown chart "'+opts.chart+'". Known: '+__names().join(', '));
  let custom=opts.data!==undefined;let data=custom?__revive(opts.data):null;if(custom&&opts.validate!==false)__warn(opts.chart,opts.data);
@@ -21,7 +24,7 @@ function mount(target,opts){opts=opts||{};const host=typeof target==='string'?do
  if(opts.append!==true)host.innerHTML='';host.appendChild(card);
  const c={...spec,el:card,plot:card.querySelector('.plot'),leg:card.querySelector('.legend'),pre:null,h:opts.height||spec.h,title:title||spec.title};
  c.data=()=>custom?data:spec.data();const note=opts.note!==undefined?opts.note:(custom?false:undefined);
- const run=()=>{const keep=st.cmp;st.cmp=opts.compare!==undefined?!!opts.compare:(custom?__hasPrev(data,0):true);try{draw(c)}finally{st.cmp=keep}__note(c,note);if(opts.onRender)opts.onRender(card)};
+ const run=()=>{const keep=st.cmp;st.cmp=opts.compare!==undefined?!!opts.compare:(custom?__hasPrev(data,0):true);try{draw(c)}finally{st.cmp=keep}__note(c,note);__lab(card);__labWatch();if(opts.onRender)opts.onRender(card)};
  let raf=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(run)});ro.observe(c.plot);run();
  const h={el:card,update(d){if(opts.validate!==false)__warn(opts.chart,d);data=__revive(d);custom=true;run()},redraw:run,destroy(){ro.disconnect();__mounts.delete(h);card.remove()}};__mounts.add(h);return h}
 function mountAll(root){root=root||document;const out=[];root.querySelectorAll('[data-pchart]').forEach(el=>{if(el.__pchart)return;let data;const s=el.querySelector('script[type="application/json"]');

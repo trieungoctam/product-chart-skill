@@ -1,0 +1,105 @@
+# Auto-updating dashboard, made with product-chart-skill (MIT):
+# https://github.com/trieungoctam/product-chart-skill/tree/main/skills/scheduled-dashboard
+#
+# On a schedule this workflow runs your data step (@@DIR@@/fetch.py), rebuilds @@DIR@@/spec.json
+# into one HTML page and uploads it to Cloudflare Pages (project "@@PROJECT@@") in your own
+# Cloudflare account. The schedule runs on GitHub Actions; Cloudflare only serves the page.
+#
+# Before the first run, add two repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   a token with the "Cloudflare Pages: Edit" permission
+#   CLOUDFLARE_ACCOUNT_ID  your account ID (Cloudflare dashboard, Workers & Pages overview)
+# Without them every run still builds the page and keeps it as a download on the run's page.
+#
+# To keep the page private, put the Pages project behind Cloudflare Access (Zero Trust), which
+# asks visitors to sign in before they see it.
+name: Dashboard
+
+on:
+  schedule:
+    - cron: "@@CRON@@" # UTC. GitHub can start scheduled runs some minutes late.
+  workflow_dispatch: # "Run workflow" button on the Actions tab
+  push:
+    branches: [@@BRANCH@@]
+    paths: ["@@DIR@@/**", ".github/workflows/@@FILE@@"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dashboard-@@DIR@@
+  cancel-in-progress: false
+
+env:
+  DASHBOARD_DIR: "@@DIR@@"
+  DASHBOARD_TZ: "@@TZ@@"
+  # Version of product-chart-skill to use. Put a commit SHA here to keep the look fixed.
+  PCS_REF: "@@REF@@"
+  CF_PAGES_PROJECT: "@@PROJECT@@"
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get product-chart-skill
+        uses: actions/checkout@v4
+        with:
+          repository: trieungoctam/product-chart-skill
+          ref: ${{ env.PCS_REF }}
+          path: .product-chart-skill
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Add `pip install ...` here if your data step needs a database driver or an SDK.
+
+      - name: Fetch data
+        working-directory: ${{ env.DASHBOARD_DIR }}
+        env:
+          # Give the data step the secrets it needs (Settings > Secrets and variables > Actions), for example:
+          # DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          # ANALYTICS_API_TOKEN: ${{ secrets.ANALYTICS_API_TOKEN }}
+          DASHBOARD_TZ: ${{ env.DASHBOARD_TZ }}
+        run: python fetch.py
+
+      - name: Build the page
+        id: refresh
+        run: >-
+          python .product-chart-skill/skills/scheduled-dashboard/scripts/refresh.py
+          "$DASHBOARD_DIR/spec.json" --out _site --tz "$DASHBOARD_TZ" @@REFRESH_ARGS@@
+
+      - name: Keep the page with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard
+          path: _site
+          retention-days: 7
+
+      - name: Are the Cloudflare secrets set?
+        id: cf
+        run: |
+          if [ "${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}" = "true" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Page built, not published::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets to publish it. The page is attached to this run as the dashboard artifact."
+          fi
+
+      - name: Publish to Cloudflare Pages
+        if: steps.cf.outputs.ready == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # The first run creates the Pages project; later runs find it there already.
+          npx --yes wrangler@4 pages project create "$CF_PAGES_PROJECT" --production-branch main >/dev/null 2>&1 || true
+          npx --yes wrangler@4 pages deploy _site --project-name "$CF_PAGES_PROJECT" --branch main --commit-dirty=true
+
+      # Weekly summary as an issue: uncomment, and add `permissions: issues: write` to this job.
+      # - name: Post the weekly summary
+      #   if: steps.refresh.outputs.summary == 'true'
+      #   env:
+      #     GH_TOKEN: ${{ github.token }}
+      #   run: gh issue create --title "Dashboard summary $(date -u +%F)" --body-file _site/summary.md

@@ -33,6 +33,12 @@ for(const n of ProductCharts.names()){
     }catch(e){window.__fail.push(n+' '+mode+': '+e.message)}
   }
 }
+// A metric tree whose unit is free text (not n, %, h, m or x) writes the unit after the number.
+{const box=document.createElement('div');box.className='pchart span-12';g.appendChild(box);
+ const d=JSON.parse(JSON.stringify(ProductCharts.sample('metric-tree')));d.unit='USD';d.name='Revenue (custom unit)';
+ try{ProductCharts.mount(box,{chart:'metric-tree',title:'metric-tree (unit USD)',data:d});
+   if(!/USD/.test(box.textContent))window.__fail.push('metric-tree unit USD: unit not shown')}
+ catch(e){window.__fail.push('metric-tree unit USD: '+e.message)}}
 <\/script></body></html>`;
 
 const browser = await puppeteer.launch(launch);

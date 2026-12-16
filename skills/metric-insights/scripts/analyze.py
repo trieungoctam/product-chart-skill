@@ -527,12 +527,15 @@ def analyze_rows(ctx, data, source):
              "path": [{"name": metric, "change": round(pct, 4)}, {"name": str(top[key]), "change": round(segpct, 4), "share": round(share, 3)}]}]
 
 
-def analyze_value(ctx, data, source):
+def analyze_value(ctx, data, source, named=False):
+    """A single number with its previous value. The chart title names the metric when there is one,
+    because a kpi-card label is usually a caption such as "Avg per day"."""
     v = data.get("value", data.get("cur"))
     p = data.get("previous", data.get("prev"))
     if not isinstance(v, (int, float)) or not isinstance(p, (int, float)):
         return []
-    f = change_finding(ctx, data.get("label") or data.get("event") or source, "", v, p, source)
+    name = source if named else (data.get("label") or data.get("event") or source)
+    f = change_finding(ctx, name, "", v, p, source)
     return [f] if f else []
 
 
@@ -572,7 +575,7 @@ def analyze_chart(ctx, chart, data, title=None):
     if shape == "rows":
         return analyze_rows(ctx, data, source)
     if shape == "value":
-        return analyze_value(ctx, data, source)
+        return analyze_value(ctx, data, source, named=bool(title))
     return []
 
 

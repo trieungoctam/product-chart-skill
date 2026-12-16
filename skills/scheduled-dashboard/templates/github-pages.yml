@@ -1,0 +1,114 @@
+# Auto-updating dashboard, made with product-chart-skill (MIT):
+# https://github.com/trieungoctam/product-chart-skill/tree/main/skills/scheduled-dashboard
+#
+# On a schedule this workflow runs your data step (@@DIR@@/fetch.py), rebuilds @@DIR@@/spec.json
+# into one HTML page and publishes it with GitHub Pages. It needs no server and no account other
+# than GitHub.
+#
+# One setting is needed before the page goes online: Settings > Pages > Build and deployment >
+# Source: GitHub Actions. Until then every run still builds the page and keeps it as a download
+# on the run's page, and the run says that Pages is off.
+#
+# GitHub Pages sites are public, even from a private repository on most plans. For numbers that
+# must stay private, use the Cloudflare template with Cloudflare Access instead.
+name: Dashboard
+
+on:
+  schedule:
+    - cron: "@@CRON@@" # UTC. GitHub can start scheduled runs some minutes late.
+  workflow_dispatch: # "Run workflow" button on the Actions tab
+  push:
+    branches: [@@BRANCH@@]
+    paths: ["@@DIR@@/**", ".github/workflows/@@FILE@@"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dashboard-@@DIR@@
+  cancel-in-progress: false
+
+env:
+  DASHBOARD_DIR: "@@DIR@@"
+  DASHBOARD_TZ: "@@TZ@@"
+  # Version of product-chart-skill to use. Put a commit SHA here to keep the look fixed.
+  PCS_REF: "@@REF@@"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get product-chart-skill
+        uses: actions/checkout@v4
+        with:
+          repository: trieungoctam/product-chart-skill
+          ref: ${{ env.PCS_REF }}
+          path: .product-chart-skill
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Add `pip install ...` here if your data step needs a database driver or an SDK.
+
+      - name: Fetch data
+        working-directory: ${{ env.DASHBOARD_DIR }}
+        env:
+          # Give the data step the secrets it needs (Settings > Secrets and variables > Actions), for example:
+          # DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          # ANALYTICS_API_TOKEN: ${{ secrets.ANALYTICS_API_TOKEN }}
+          DASHBOARD_TZ: ${{ env.DASHBOARD_TZ }}
+        run: python fetch.py
+
+      - name: Build the page
+        id: refresh
+        run: >-
+          python .product-chart-skill/skills/scheduled-dashboard/scripts/refresh.py
+          "$DASHBOARD_DIR/spec.json" --out _site --tz "$DASHBOARD_TZ" @@REFRESH_ARGS@@
+
+      - name: Keep the page with this run
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Is GitHub Pages on?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)"
+          if [ "$source" = "workflow" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Page built, not published::Turn on GitHub Pages with Source 'GitHub Actions' (Settings > Pages) to publish it. The page is attached to this run as the github-pages artifact."
+          fi
+
+      # Weekly summary as an issue: uncomment, and add `issues: write` under this job's permissions.
+      # - name: Post the weekly summary
+      #   if: steps.refresh.outputs.summary == 'true'
+      #   env:
+      #     GH_TOKEN: ${{ github.token }}
+      #   run: gh issue create --title "Dashboard summary $(date -u +%F)" --body-file _site/summary.md
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.pages == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

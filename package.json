@@ -7,15 +7,16 @@
   "type": "module",
   "scripts": {
     "build": "python3 tools/gen_insight_fixtures.py && python3 tools/build_runtime.py && node tools/gen_catalog.mjs && python3 tools/schema/gen_schema.py && python3 tools/gen_docs.py && python3 tools/gen_skills.py && python3 skills/product-charts/scripts/build_html.py examples/weekly-review/spec.json examples/weekly-review/index.html && python3 skills/metric-insights/scripts/analyze.py examples/metric-insights/spec.json --spec-out examples/metric-insights/spec.insights.json && python3 skills/product-charts/scripts/build_html.py examples/metric-insights/spec.insights.json examples/metric-insights/index.html",
-    "test": "python3 tools/schema/gen_schema.py --check && python3 tests/test_spec.py && node tests/smoke.mjs && node tests/interact.mjs && python3 tests/test_insights.py",
+    "test": "python3 tools/schema/gen_schema.py --check && python3 tests/test_spec.py && node tests/smoke.mjs && node tests/interact.mjs && python3 tests/test_insights.py && python3 tests/test_scheduled.py",
     "test:insights": "python3 tests/test_insights.py",
     "test:smoke": "node tests/smoke.mjs",
     "test:interact": "node tests/interact.mjs",
     "test:spec": "python3 tests/test_spec.py",
+    "test:scheduled": "python3 tests/test_scheduled.py",
     "probe": "node tools/schema/probe_required.mjs"
   },
   "devDependencies": {
     "puppeteer": "^24.0.0"
   },
-  "keywords": ["agent-skills", "claude-code", "charts", "dashboard", "product-analytics", "funnel", "retention", "svg", "json-schema"]
+  "keywords": ["agent-skills", "claude-code", "charts", "dashboard", "product-analytics", "funnel", "retention", "svg", "json-schema", "github-actions", "github-pages"]
 }

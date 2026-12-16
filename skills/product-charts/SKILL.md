@@ -26,6 +26,9 @@ Files in this skill:
 To explain why a metric moved (unusual days, big changes, the child metric behind them), use the
 `metric-insights` skill next to this one: it reads the same spec and adds an `insights` chart.
 
+To make the dashboard refresh itself every day on the user's own GitHub Actions and publish it on
+GitHub Pages or Cloudflare Pages, use the `scheduled-dashboard` skill.
+
 ## Workflow
 
 1. **Find the question.** Write down, in one line each, the questions the user wants answered
