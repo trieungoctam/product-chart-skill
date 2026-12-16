@@ -1,0 +1,19 @@
+{
+ "x-expect": [
+  "charts[0].data.findings[0].severity: got \"urgent\""
+ ],
+ "charts": [
+  {
+   "chart": "insights",
+   "data": {
+    "findings": [
+     {
+      "title": "Up 30%",
+      "severity": "urgent",
+      "kind": "change"
+     }
+    ]
+   }
+  }
+ ]
+}

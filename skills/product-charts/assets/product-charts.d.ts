@@ -18,6 +18,8 @@ export interface MountOptions {
   frame?: boolean;
   /** Show the previous period and deltas. Default: only when the data has "previous" or "prev". */
   compare?: boolean;
+  /** false skips the console warning when data does not match the spec schema. Default true. */
+  validate?: boolean;
   /** Add the card after existing content instead of replacing it. */
   append?: boolean;
   onRender?: (card: HTMLElement) => void;
@@ -34,12 +36,16 @@ export interface ChartInfo { name: string; title?: string; question?: string; sh
 
 export interface ProductChartsApi {
   version: string;
+  /** Product chart spec version this runtime follows, "1.0". */
+  specVersion: string;
   mount(target: string | HTMLElement, options: MountOptions): ChartHandle;
   mountAll(root?: ParentNode): ChartHandle[];
   list(): ChartInfo[];
   sample(name: ChartName): unknown;
   setTheme(theme: 'light' | 'dark' | 'auto'): void;
   names(): ChartName[];
+  /** Problems with one chart's data under spec 1.0; empty when it matches. */
+  validate(name: ChartName, data: unknown): string[];
 }
 
 declare global {

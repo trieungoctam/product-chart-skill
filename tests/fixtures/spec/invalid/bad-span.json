@@ -1,0 +1,11 @@
+{
+ "x-expect": [
+  "charts[0].span: got 9"
+ ],
+ "charts": [
+  {
+   "chart": "funnel",
+   "span": 9
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "x-expect": [
+  "charts[0].data_file: file not found"
+ ],
+ "charts": [
+  {
+   "chart": "funnel",
+   "data_file": "nope.json"
+  }
+ ]
+}

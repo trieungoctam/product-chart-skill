@@ -1,0 +1,15 @@
+{
+ "x-expect": [
+  "spec: unknown field \"chart\""
+ ],
+ "chart": [
+  {
+   "chart": "funnel"
+  }
+ ],
+ "charts": [
+  {
+   "chart": "line"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 // at phone and desktop widths, and fails on script errors, empty charts or horizontal overflow.
 // Usage: npm test            (uses the `puppeteer` package)
 //        PUPPETEER_EXECUTABLE_PATH=/path/to/chrome npm test
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -49,7 +49,7 @@ for (const width of [375, 1280]) {
     document.querySelectorAll('.pchart-card').forEach(card => {
       const plot = card.querySelector('.plot'), name = card.dataset.chart;
       if (!plot || !plot.children.length) bad.push(name + ': empty');
-      if (/Không vẽ được/.test(plot.textContent)) bad.push(name + ': ' + plot.textContent.slice(0, 120));
+      if (/Không vẽ được|Could not draw/.test(plot.textContent)) bad.push(name + ': ' + plot.textContent.slice(0, 120));
     });
     const over = document.documentElement.scrollWidth > W + 1;
     return { bad, over, count: document.querySelectorAll('.pchart-card').length };
@@ -60,6 +60,28 @@ for (const width of [375, 1280]) {
   failed += issues.length;
   await page.close();
 }
+// The browser validator (ProductCharts.validate) must agree with the spec fixtures:
+// every sample passes, and every broken chart data in tests/fixtures/spec/invalid is caught.
+{
+  const dir = path.join(root, 'tests/fixtures/spec/invalid');
+  const broken = readdirSync(dir).flatMap(f => (JSON.parse(readFileSync(path.join(dir, f), 'utf8')).charts || [])
+    .filter(c => c && c.data !== undefined && /data/.test(JSON.stringify(JSON.parse(readFileSync(path.join(dir, f), 'utf8'))['x-expect'])))
+    .map(c => ({ file: f, chart: c.chart, data: c.data })));
+  const page = await browser.newPage();
+  await page.setContent(html, { waitUntil: 'load' });
+  const r = await page.evaluate(broken => {
+    const out = { samples: [], missed: [] };
+    for (const n of ProductCharts.names()) { const e = ProductCharts.validate(n, ProductCharts.sample(n)); if (e.length) out.samples.push(n + ': ' + e[0]); }
+    for (const b of broken) if (!ProductCharts.validate(b.chart, b.data).length) out.missed.push(b.file);
+    return out;
+  }, broken);
+  console.log(`validator: ${ProductCharts_count(r)} problem(s), ${broken.length} broken fixtures checked`);
+  r.samples.forEach(x => console.log('  - sample rejected: ' + x));
+  r.missed.forEach(x => console.log('  - broken data not caught: ' + x));
+  failed += r.samples.length + r.missed.length;
+  await page.close();
+}
+function ProductCharts_count(r) { return r.samples.length + r.missed.length; }
 await browser.close();
 if (failed) { console.error(`FAILED with ${failed} problem(s)`); process.exit(1); }
 console.log('OK');

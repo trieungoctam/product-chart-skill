@@ -2,6 +2,8 @@
 
 54 charts. Every chart takes one JSON object; the exact shape is the sample file next to it
 (`references/samples/<name>.json`). Copy the sample, keep the keys, replace the values.
+`references/spec.schema.json` (Product chart spec 1.0) says which fields each chart requires;
+`scripts/validate_spec.py` and `build_html.py` check a spec against it.
 
 ## Dashboard
 
@@ -139,4 +141,4 @@ Skill: `metric-insights`
 
 | Chart | Use it to show | Data shape |
 |---|---|---|
-| `insights` | What changed and why: unusual days, big period changes, and the path down the metric tree to the child metric that caused them. Fill it with the metric-insights skill (`scripts/analyze.py`). | [InsightsData](samples/insights.json) |
+| `insights` | What changed and why: unusual days, big period changes, and the path down the metric tree to the child metric that caused them. Fill it with the metric-insights skill (`scripts/analyze.py`). | [FindingsData](samples/insights.json) |

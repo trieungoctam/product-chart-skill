@@ -1,0 +1,3699 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/spec/v1/product-chart-spec.schema.json",
+ "title": "Product chart spec 1.0",
+ "description": "A dashboard as JSON: page settings and a list of charts, each with its data. Read by product-chart-skill (single HTML file and React) and any tool that follows this schema.",
+ "type": "object",
+ "required": [
+  "charts"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "specVersion": {
+   "type": "string",
+   "pattern": "^1\\.[0-9]+$",
+   "description": "Version of this spec the file follows, for example \"1.0\"."
+  },
+  "title": {
+   "type": "string",
+   "description": "Page heading."
+  },
+  "subtitle": {
+   "type": "string",
+   "description": "Line under the heading."
+  },
+  "lang": {
+   "type": "string",
+   "pattern": "^(en|vi)([-_][A-Za-z]+)?$",
+   "default": "en",
+   "description": "Label language: \"en\" (default) or \"vi\". Also sets number and date formats."
+  },
+  "theme": {
+   "enum": [
+    "auto",
+    "light",
+    "dark"
+   ],
+   "default": "auto",
+   "description": "\"auto\" follows the reader's system setting."
+  },
+  "charts": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/chart"
+   },
+   "description": "Charts in reading order, placed on a 12-column grid."
+  }
+ },
+ "patternProperties": {
+  "^x-": {}
+ },
+ "additionalProperties": false,
+ "$defs": {
+  "chart": {
+   "type": "object",
+   "required": [
+    "chart"
+   ],
+   "properties": {
+    "chart": {
+     "enum": [
+      "kpi-card",
+      "trend-line",
+      "funnel-compact",
+      "donut",
+      "retention-compact",
+      "line",
+      "stacked-area",
+      "column",
+      "stacked-column",
+      "bar",
+      "pie",
+      "big-number",
+      "breakdown-table",
+      "percent-stacked",
+      "cumulative-vs-target",
+      "region-table",
+      "metric-list",
+      "funnel",
+      "mece-funnel",
+      "mece-funnel-tree",
+      "conversion-trend",
+      "time-to-convert",
+      "retention-grid",
+      "retention-curve",
+      "retention-compare",
+      "sankey",
+      "user-timeline",
+      "frequency",
+      "lifecycle",
+      "kpi-tree",
+      "metric-tree",
+      "heatmap",
+      "histogram",
+      "bubble",
+      "box-plot",
+      "signals",
+      "goal-progress",
+      "bullet",
+      "gauge",
+      "waterfall",
+      "before-after",
+      "experiment",
+      "anomaly",
+      "forecast",
+      "calendar-heatmap",
+      "small-multiples",
+      "pareto",
+      "treemap",
+      "engagement-matrix",
+      "behavior-threshold",
+      "ltv-curves",
+      "attribution",
+      "dumbbell",
+      "insights"
+     ],
+     "description": "Chart name. See references/chart-catalog.md."
+    },
+    "span": {
+     "enum": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      12
+     ],
+     "default": 6,
+     "description": "Columns of the 12-column grid. Tablets fold to 2 columns, phones to 1."
+    },
+    "title": {
+     "type": "string",
+     "description": "Card title."
+    },
+    "question": {
+     "type": "string",
+     "description": "One line under the title: the question the chart answers."
+    },
+    "data": {
+     "description": "The chart's data, in the shape of data-<chart>. Leave out to draw the built-in sample."
+    },
+    "data_file": {
+     "type": "string",
+     "description": "Path to a JSON file with the data, relative to the spec file. Use instead of data."
+    },
+    "height": {
+     "type": "number",
+     "minimum": 80,
+     "description": "Plot height in px for charts that have one."
+    },
+    "compare": {
+     "type": "boolean",
+     "description": "Force the previous-period overlay and deltas on or off. Default: on when the data has previous or prev values."
+    },
+    "note": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "const": false
+      }
+     ],
+     "description": "Footnote under the chart, or false to hide it."
+    }
+   },
+   "patternProperties": {
+    "^x-": {}
+   },
+   "additionalProperties": false,
+   "not": {
+    "required": [
+     "data",
+     "data_file"
+    ]
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "kpi-card"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-kpi-card"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "trend-line"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-trend-line"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "funnel-compact"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-funnel-compact"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "donut"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-donut"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "retention-compact"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-retention-compact"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "line"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-line"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "stacked-area"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-stacked-area"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "column"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-column"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "stacked-column"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-stacked-column"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "bar"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-bar"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "pie"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-pie"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "big-number"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-big-number"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "breakdown-table"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-breakdown-table"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "percent-stacked"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-percent-stacked"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "cumulative-vs-target"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-cumulative-vs-target"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "region-table"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-region-table"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "metric-list"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-metric-list"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "funnel"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-funnel"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "mece-funnel"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-mece-funnel"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "mece-funnel-tree"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-mece-funnel-tree"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "conversion-trend"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-conversion-trend"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "time-to-convert"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-time-to-convert"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "retention-grid"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-retention-grid"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "retention-curve"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-retention-curve"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "retention-compare"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-retention-compare"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "sankey"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-sankey"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "user-timeline"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-user-timeline"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "frequency"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-frequency"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "lifecycle"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-lifecycle"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "kpi-tree"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-kpi-tree"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "metric-tree"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-metric-tree"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "heatmap"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-heatmap"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "histogram"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-histogram"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "bubble"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-bubble"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "box-plot"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-box-plot"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "signals"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-signals"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "goal-progress"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-goal-progress"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "bullet"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-bullet"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "gauge"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-gauge"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "waterfall"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-waterfall"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "before-after"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-before-after"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "experiment"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-experiment"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "anomaly"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-anomaly"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "forecast"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-forecast"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "calendar-heatmap"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-calendar-heatmap"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "small-multiples"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-small-multiples"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "pareto"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-pareto"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "treemap"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-treemap"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "engagement-matrix"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-engagement-matrix"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "behavior-threshold"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-behavior-threshold"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "ltv-curves"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-ltv-curves"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "attribution"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-attribution"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "dumbbell"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-dumbbell"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "chart": {
+        "const": "insights"
+       }
+      },
+      "required": [
+       "chart"
+      ]
+     },
+     "then": {
+      "properties": {
+       "data": {
+        "$ref": "#/$defs/data-insights"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "data-kpi-card": {
+   "title": "Data for kpi-card (KpiData)",
+   "description": "One headline number with change vs previous period and a sparkline.",
+   "type": "object",
+   "properties": {
+    "label": {
+     "type": "string"
+    },
+    "display": {
+     "type": "string"
+    },
+    "cur": {
+     "type": "number"
+    },
+    "prev": {
+     "type": "number"
+    },
+    "spark": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "ci": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "display",
+    "cur"
+   ]
+  },
+  "data-trend-line": {
+   "title": "Data for trend-line (InsightsData)",
+   "description": "A metric over time, split by a property, with the previous period dashed.",
+   "type": "object",
+   "properties": {
+    "dates": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "previous": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "dates",
+    "series"
+   ]
+  },
+  "data-funnel-compact": {
+   "title": "Data for funnel-compact (FunnelData)",
+   "description": "A 3-step funnel small enough for a dashboard tile.",
+   "type": "object",
+   "properties": {
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "count": {
+        "type": "number"
+       },
+       "time": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "count"
+      ]
+     }
+    }
+   },
+   "required": [
+    "steps"
+   ]
+  },
+  "data-donut": {
+   "title": "Data for donut (BreakdownRow[])",
+   "description": "Share of a total across a few segments (5 or fewer).",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "ci": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "name",
+     "value"
+    ]
+   }
+  },
+  "data-retention-compact": {
+   "title": "Data for retention-compact (RetentionData)",
+   "description": "A small cohort retention table for a dashboard tile.",
+   "type": "object",
+   "properties": {
+    "unit": {
+     "type": "string"
+    },
+    "cohorts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cohort": {
+        "type": "string"
+       },
+       "size": {
+        "type": "number"
+       },
+       "retained": {
+        "type": "array",
+        "items": {
+         "type": [
+          "null",
+          "number"
+         ]
+        }
+       }
+      },
+      "required": [
+       "cohort",
+       "size",
+       "retained"
+      ]
+     }
+    }
+   },
+   "required": [
+    "cohorts"
+   ]
+  },
+  "data-line": {
+   "title": "Data for line (InsightsData)",
+   "description": "Trends over time for one or more series.",
+   "type": "object",
+   "properties": {
+    "dates": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "previous": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "dates",
+    "series"
+   ]
+  },
+  "data-stacked-area": {
+   "title": "Data for stacked-area (InsightsData)",
+   "description": "How the total over time is made up of segments.",
+   "type": "object",
+   "properties": {
+    "dates": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "previous": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "dates",
+    "series"
+   ]
+  },
+  "data-column": {
+   "title": "Data for column (InsightsData)",
+   "description": "Compare a value across periods or categories.",
+   "type": "object",
+   "properties": {
+    "dates": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "previous": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "dates",
+    "series"
+   ]
+  },
+  "data-stacked-column": {
+   "title": "Data for stacked-column (InsightsData)",
+   "description": "Totals per period with the segment mix inside each bar.",
+   "type": "object",
+   "properties": {
+    "dates": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "previous": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "dates",
+    "series"
+   ]
+  },
+  "data-bar": {
+   "title": "Data for bar (BreakdownRow[])",
+   "description": "Rank categories with long names (horizontal bars).",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "ci": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "name",
+     "value"
+    ]
+   }
+  },
+  "data-pie": {
+   "title": "Data for pie (BreakdownRow[])",
+   "description": "Share of a total when there are very few parts.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "ci": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "name",
+     "value"
+    ]
+   }
+  },
+  "data-big-number": {
+   "title": "Data for big-number (MetricData)",
+   "description": "One number that matters, with its change.",
+   "type": "object",
+   "properties": {
+    "event": {
+     "type": "string"
+    },
+    "value": {
+     "type": "number"
+    },
+    "previous": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "value"
+   ]
+  },
+  "data-breakdown-table": {
+   "title": "Data for breakdown-table (BreakdownTableData)",
+   "description": "Segments with value, previous value and change, sortable.",
+   "type": "object",
+   "properties": {
+    "event": {
+     "type": "string"
+    },
+    "dim": {
+     "type": "string"
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "segment": {
+        "type": "string"
+       },
+       "value": {
+        "type": "number"
+       },
+       "previous": {
+        "type": "number"
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "segment",
+       "value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "event",
+    "dim",
+    "rows"
+   ]
+  },
+  "data-percent-stacked": {
+   "title": "Data for percent-stacked (InsightsData)",
+   "description": "How the mix between segments shifts over time (each period = 100%).",
+   "type": "object",
+   "properties": {
+    "dates": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "previous": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "dates",
+    "series"
+   ]
+  },
+  "data-cumulative-vs-target": {
+   "title": "Data for cumulative-vs-target (InsightsData)",
+   "description": "Running total against a target line: are we on pace?",
+   "type": "object",
+   "properties": {
+    "dates": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "previous": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    },
+    "target": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "dates",
+    "series"
+   ]
+  },
+  "data-region-table": {
+   "title": "Data for region-table (RegionTableData)",
+   "description": "Countries or regions with inline bars.",
+   "type": "object",
+   "properties": {
+    "event": {
+     "type": "string"
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "region": {
+        "type": "string"
+       },
+       "value": {
+        "type": "number"
+       },
+       "previous": {
+        "type": "number"
+       },
+       "conversion": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "region",
+       "value",
+       "conversion"
+      ]
+     }
+    }
+   },
+   "required": [
+    "event",
+    "rows"
+   ]
+  },
+  "data-metric-list": {
+   "title": "Data for metric-list (MetricListData)",
+   "description": "A watch list of metrics with sparklines and change.",
+   "type": "object",
+   "properties": {
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "metric": {
+        "type": "string"
+       },
+       "value": {
+        "type": "number"
+       },
+       "previous": {
+        "type": "number"
+       },
+       "trend": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      },
+      "required": [
+       "metric",
+       "value",
+       "trend"
+      ]
+     }
+    }
+   },
+   "required": [
+    "rows"
+   ]
+  },
+  "data-funnel": {
+   "title": "Data for funnel (FunnelData)",
+   "description": "Where users drop between steps, with time between steps.",
+   "type": "object",
+   "properties": {
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "count": {
+        "type": "number"
+       },
+       "time": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "count"
+      ]
+     }
+    }
+   },
+   "required": [
+    "steps"
+   ]
+  },
+  "data-mece-funnel": {
+   "title": "Data for mece-funnel (MeceFunnelData)",
+   "description": "Each step's entrants split into exclusive groups that add to 100%: went on, still within the wait window, still active but stuck, gone.",
+   "type": "object",
+   "properties": {
+    "window": {
+     "type": "string"
+    },
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "next": {
+        "type": "string"
+       },
+       "entered": {
+        "type": "number"
+       },
+       "buckets": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "key": {
+           "enum": [
+            "next",
+            "wait",
+            "idle",
+            "gone",
+            "done"
+           ]
+          },
+          "name": {
+           "type": "string"
+          },
+          "count": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "key",
+          "count"
+         ]
+        }
+       }
+      },
+      "required": [
+       "name",
+       "entered",
+       "buckets"
+      ]
+     }
+    }
+   },
+   "required": [
+    "steps"
+   ]
+  },
+  "data-mece-funnel-tree": {
+   "title": "Data for mece-funnel-tree (MeceFunnelData)",
+   "description": "Everyone from the first to the last step as a partition tree; each child adds up to its parent.",
+   "type": "object",
+   "properties": {
+    "window": {
+     "type": "string"
+    },
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "next": {
+        "type": "string"
+       },
+       "entered": {
+        "type": "number"
+       },
+       "buckets": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "key": {
+           "enum": [
+            "next",
+            "wait",
+            "idle",
+            "gone",
+            "done"
+           ]
+          },
+          "name": {
+           "type": "string"
+          },
+          "count": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "key",
+          "name",
+          "count"
+         ]
+        }
+       }
+      },
+      "required": [
+       "name",
+       "entered",
+       "buckets"
+      ]
+     }
+    }
+   },
+   "required": [
+    "steps"
+   ]
+  },
+  "data-conversion-trend": {
+   "title": "Data for conversion-trend (InsightsData)",
+   "description": "Funnel conversion rate week by week.",
+   "type": "object",
+   "properties": {
+    "labels": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "labels",
+    "series"
+   ]
+  },
+  "data-time-to-convert": {
+   "title": "Data for time-to-convert (HistogramData)",
+   "description": "How long conversion takes (histogram of durations).",
+   "type": "object",
+   "properties": {
+    "labels": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "labels",
+    "series"
+   ]
+  },
+  "data-retention-grid": {
+   "title": "Data for retention-grid (RetentionData)",
+   "description": "Cohort table: of each signup cohort, how many came back each week.",
+   "type": "object",
+   "properties": {
+    "unit": {
+     "type": "string"
+    },
+    "cohorts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cohort": {
+        "type": "string"
+       },
+       "size": {
+        "type": "number"
+       },
+       "retained": {
+        "type": "array",
+        "items": {
+         "type": [
+          "null",
+          "number"
+         ]
+        }
+       }
+      },
+      "required": [
+       "cohort",
+       "size",
+       "retained"
+      ]
+     }
+    }
+   },
+   "required": [
+    "cohorts"
+   ]
+  },
+  "data-retention-curve": {
+   "title": "Data for retention-curve (InsightsData)",
+   "description": "Retention curves by segment.",
+   "type": "object",
+   "properties": {
+    "labels": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "labels",
+    "series"
+   ]
+  },
+  "data-retention-compare": {
+   "title": "Data for retention-compare (InsightsData)",
+   "description": "Two groups' retention side by side.",
+   "type": "object",
+   "properties": {
+    "labels": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "labels",
+    "series"
+   ]
+  },
+  "data-sankey": {
+   "title": "Data for sankey (FlowData)",
+   "description": "What users do after an event, with drop-offs (Sankey flow).",
+   "type": "object",
+   "properties": {
+    "nodes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "col": {
+        "type": "number"
+       },
+       "drop": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "col"
+      ]
+     }
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "source": {
+        "type": "string"
+       },
+       "target": {
+        "type": "string"
+       },
+       "value": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "source",
+       "target",
+       "value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "nodes",
+    "links"
+   ]
+  },
+  "data-user-timeline": {
+   "title": "Data for user-timeline (UserTimelineData)",
+   "description": "One user's event history in order.",
+   "type": "object",
+   "properties": {
+    "user": {
+     "type": "string"
+    },
+    "plan": {
+     "type": "string"
+    },
+    "platform": {
+     "type": "string"
+    },
+    "sessions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "start": {
+        "type": "string"
+       },
+       "duration": {
+        "type": "string"
+       },
+       "events": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "required": [
+       "start",
+       "duration",
+       "events"
+      ]
+     }
+    }
+   },
+   "required": [
+    "user",
+    "plan",
+    "platform",
+    "sessions"
+   ]
+  },
+  "data-frequency": {
+   "title": "Data for frequency (HistogramData)",
+   "description": "How many days per week people are active (stickiness).",
+   "type": "object",
+   "properties": {
+    "labels": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "labels",
+    "series"
+   ]
+  },
+  "data-lifecycle": {
+   "title": "Data for lifecycle (LifecycleData)",
+   "description": "New, returning, resurrected and dormant users per week (dormant drawn negative).",
+   "type": "object",
+   "properties": {
+    "labels": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "labels",
+    "series"
+   ]
+  },
+  "data-kpi-tree": {
+   "title": "Data for kpi-tree (KpiTreeData)",
+   "description": "Company goals, their drivers and the strategies behind them, as a pannable canvas. The layout is tuned to the sample tree (7 metrics, 3 levels).",
+   "type": "object",
+   "properties": {
+    "asOf": {
+     "type": "string"
+    },
+    "metrics": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "unit": {
+        "type": "string"
+       },
+       "value": {
+        "type": "number"
+       },
+       "previous": {
+        "type": "number"
+       },
+       "changes": {
+        "type": "object",
+        "properties": {
+         "WoW": {
+          "type": "number"
+         },
+         "MoM": {
+          "type": "number"
+         },
+         "YoY": {
+          "type": "number"
+         }
+        }
+       },
+       "target": {
+        "type": [
+         "null",
+         "object"
+        ],
+        "properties": {
+         "label": {
+          "type": "string"
+         },
+         "value": {
+          "type": "number"
+         }
+        }
+       },
+       "series": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "previousSeries": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "unit",
+       "value",
+       "changes",
+       "series",
+       "previousSeries"
+      ]
+     }
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       },
+       "strength": {
+        "enum": [
+         "Strong",
+         "Medium",
+         "Weak",
+         "Linear"
+        ]
+       }
+      }
+     }
+    },
+    "strategies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "notes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "asOf",
+    "metrics"
+   ]
+  },
+  "metric-tree-node": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "unit",
+    "value",
+    "previous"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Unique id of the metric."
+    },
+    "name": {
+     "type": "string"
+    },
+    "unit": {
+     "type": "string",
+     "description": "Short unit shown after the number, for example \"%\", \"h\", \"n\"."
+    },
+    "op": {
+     "enum": [
+      "+",
+      "×"
+     ],
+     "description": "How the children make this metric: \"+\" adds them, \"×\" multiplies them."
+    },
+    "formula": {
+     "type": "string",
+     "description": "The right-hand side of the formula, shown under the name."
+    },
+    "value": {
+     "type": "number"
+    },
+    "previous": {
+     "type": "number"
+    },
+    "children": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/metric-tree-node"
+     }
+    }
+   },
+   "if": {
+    "required": [
+     "children"
+    ]
+   },
+   "then": {
+    "required": [
+     "op"
+    ]
+   }
+  },
+  "data-metric-tree": {
+   "title": "Data for metric-tree (MetricTreeData)",
+   "description": "A North Star metric broken into child metrics by + or × formulas, with each child's share of the change.",
+   "$ref": "#/$defs/metric-tree-node"
+  },
+  "data-heatmap": {
+   "title": "Data for heatmap (HeatmapData)",
+   "description": "Activity by weekday and hour.",
+   "type": "object",
+   "properties": {
+    "event": {
+     "type": "string"
+    },
+    "days": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "values": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    }
+   },
+   "required": [
+    "days",
+    "values"
+   ]
+  },
+  "data-histogram": {
+   "title": "Data for histogram (HistogramData)",
+   "description": "How a value is spread (for example session length).",
+   "type": "object",
+   "properties": {
+    "labels": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "series": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "labels",
+    "series"
+   ]
+  },
+  "data-bubble": {
+   "title": "Data for bubble (ScatterData)",
+   "description": "Two measures per item with size as a third (scatter/bubble).",
+   "type": "object",
+   "properties": {
+    "groups": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "ci": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "points": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "g": {
+        "type": "number"
+       },
+       "x": {
+        "type": "number"
+       },
+       "y": {
+        "type": "number"
+       },
+       "revenue": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "name",
+       "g",
+       "x",
+       "y",
+       "revenue"
+      ]
+     }
+    }
+   },
+   "required": [
+    "groups",
+    "points"
+   ]
+  },
+  "data-box-plot": {
+   "title": "Data for box-plot (BoxPlotData)",
+   "description": "Spread and median of a value per group.",
+   "type": "object",
+   "properties": {
+    "dim": {
+     "type": "string"
+    },
+    "unit": {
+     "type": "string"
+    },
+    "groups": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "ci": {
+        "type": "number"
+       },
+       "min": {
+        "type": "number"
+       },
+       "q1": {
+        "type": "number"
+       },
+       "median": {
+        "type": "number"
+       },
+       "q3": {
+        "type": "number"
+       },
+       "max": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "name",
+       "min",
+       "q1",
+       "median",
+       "q3",
+       "max"
+      ]
+     }
+    }
+   },
+   "required": [
+    "groups"
+   ]
+  },
+  "data-signals": {
+   "title": "Data for signals (SignalData)",
+   "description": "Behaviours that go with users staying or leaving (diverging bars, correlation).",
+   "type": "object",
+   "properties": {
+    "outcome": {
+     "type": "string"
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "behavior": {
+        "type": "string"
+       },
+       "corr": {
+        "type": "number"
+       },
+       "ratio": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "behavior",
+       "corr"
+      ]
+     }
+    }
+   },
+   "required": [
+    "rows"
+   ]
+  },
+  "data-goal-progress": {
+   "title": "Data for goal-progress (GoalData)",
+   "description": "Progress toward quarterly goals against where you should be today.",
+   "type": "object",
+   "properties": {
+    "quarter": {
+     "type": "string"
+    },
+    "elapsed": {
+     "type": "number"
+    },
+    "goals": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "current": {
+        "type": "number"
+       },
+       "target": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "name",
+       "current",
+       "target"
+      ]
+     }
+    }
+   },
+   "required": [
+    "elapsed",
+    "goals"
+   ]
+  },
+  "data-bullet": {
+   "title": "Data for bullet (BulletData)",
+   "description": "Metric against poor / ok / good bands and a target.",
+   "type": "object",
+   "properties": {
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "value": {
+        "type": "number"
+       },
+       "target": {
+        "type": "number"
+       },
+       "bands": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      },
+      "required": [
+       "name",
+       "value",
+       "target",
+       "bands"
+      ]
+     }
+    }
+   },
+   "required": [
+    "rows"
+   ]
+  },
+  "data-gauge": {
+   "title": "Data for gauge (GaugeData)",
+   "description": "One score against a target on a dial.",
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "value": {
+     "type": "number"
+    },
+    "target": {
+     "type": "number"
+    },
+    "previous": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "value",
+    "target",
+    "previous"
+   ]
+  },
+  "data-waterfall": {
+   "title": "Data for waterfall (WaterfallData)",
+   "description": "What added and removed value between two periods.",
+   "type": "object",
+   "properties": {
+    "metric": {
+     "type": "string"
+    },
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "value": {
+        "type": "number"
+       },
+       "type": {
+        "enum": [
+         "total",
+         "delta"
+        ]
+       }
+      },
+      "required": [
+       "name",
+       "value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "steps"
+   ]
+  },
+  "data-before-after": {
+   "title": "Data for before-after (ImpactData)",
+   "description": "Metrics before and after a launch.",
+   "type": "object",
+   "properties": {
+    "change": {
+     "type": "string"
+    },
+    "date": {
+     "type": "string"
+    },
+    "window": {
+     "type": "string"
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "metric": {
+        "type": "string"
+       },
+       "before": {
+        "type": "number"
+       },
+       "after": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "metric",
+       "before",
+       "after"
+      ]
+     }
+    }
+   },
+   "required": [
+    "rows"
+   ]
+  },
+  "data-experiment": {
+   "title": "Data for experiment (ExperimentData)",
+   "description": "A/B test variants with lift and confidence interval.",
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "metric": {
+     "type": "string"
+    },
+    "confidence": {
+     "type": "number"
+    },
+    "variants": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "users": {
+        "type": "number"
+       },
+       "rate": {
+        "type": "number"
+       },
+       "control": {
+        "type": "boolean"
+       },
+       "lift": {
+        "type": "number"
+       },
+       "lo": {
+        "type": "number"
+       },
+       "hi": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "if": {
+       "not": {
+        "required": [
+         "control"
+        ],
+        "properties": {
+         "control": {
+          "const": true
+         }
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "lift",
+        "lo",
+        "hi"
+       ]
+      }
+     },
+     "contains": {
+      "required": [
+       "control"
+      ],
+      "properties": {
+       "control": {
+        "const": true
+       }
+      }
+     }
+    }
+   },
+   "required": [
+    "confidence",
+    "variants"
+   ]
+  },
+  "data-anomaly": {
+   "title": "Data for anomaly (AnomalyData)",
+   "description": "Days that fall outside the expected range.",
+   "type": "object",
+   "properties": {
+    "event": {
+     "type": "string"
+    },
+    "dates": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "values": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "expected": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "lower": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "upper": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "anomalies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "i": {
+        "type": "number"
+       },
+       "kind": {
+        "enum": [
+         "high",
+         "low"
+        ]
+       }
+      },
+      "required": [
+       "i"
+      ]
+     }
+    }
+   },
+   "required": [
+    "dates",
+    "values",
+    "expected",
+    "lower",
+    "upper",
+    "anomalies"
+   ]
+  },
+  "data-forecast": {
+   "title": "Data for forecast (ForecastData)",
+   "description": "Where a weekly metric is heading, with 80%/95% bands and the week it reaches a target.",
+   "type": "object",
+   "properties": {
+    "event": {
+     "type": "string"
+    },
+    "history": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "value": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "date",
+       "value"
+      ]
+     }
+    },
+    "forecast": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "value": {
+        "type": "number"
+       },
+       "lo80": {
+        "type": "number"
+       },
+       "hi80": {
+        "type": "number"
+       },
+       "lo95": {
+        "type": "number"
+       },
+       "hi95": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "date",
+       "value",
+       "lo95",
+       "hi95"
+      ]
+     }
+    },
+    "target": {
+     "type": "number"
+    },
+    "hitWeek": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "history",
+    "forecast",
+    "target"
+   ]
+  },
+  "data-calendar-heatmap": {
+   "title": "Data for calendar-heatmap (CalendarData)",
+   "description": "Daily activity over months, laid out like a calendar.",
+   "type": "object",
+   "properties": {
+    "event": {
+     "type": "string"
+    },
+    "days": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "value": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "date",
+       "value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "days"
+   ]
+  },
+  "data-small-multiples": {
+   "title": "Data for small-multiples (SmallMultiplesData)",
+   "description": "The same trend per segment in small panels, shared or own axis.",
+   "type": "object",
+   "properties": {
+    "event": {
+     "type": "string"
+    },
+    "dim": {
+     "type": "string"
+    },
+    "dates": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "panels": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "total": {
+        "type": "number"
+       },
+       "previous": {
+        "type": "number"
+       },
+       "ci": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "name",
+       "values",
+       "total"
+      ]
+     }
+    }
+   },
+   "required": [
+    "panels"
+   ]
+  },
+  "data-pareto": {
+   "title": "Data for pareto (ParetoData)",
+   "description": "The few causes behind most of the effect, with the 80% line.",
+   "type": "object",
+   "properties": {
+    "question": {
+     "type": "string"
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "count": {
+        "type": "number"
+       },
+       "cumulative": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "name",
+       "cumulative"
+      ]
+     }
+    }
+   },
+   "required": [
+    "rows"
+   ]
+  },
+  "data-treemap": {
+   "title": "Data for treemap (TreemapData)",
+   "description": "Where a total sits, nested two levels (for example plan > country).",
+   "type": "object",
+   "properties": {
+    "unit": {
+     "type": "string"
+    },
+    "groups": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "ci": {
+        "type": "number"
+       },
+       "children": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string"
+          },
+          "value": {
+           "type": "number"
+          },
+          "growth": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "name",
+          "value"
+         ]
+        }
+       }
+      },
+      "required": [
+       "name",
+       "children"
+      ]
+     }
+    }
+   },
+   "required": [
+    "groups"
+   ]
+  },
+  "data-engagement-matrix": {
+   "title": "Data for engagement-matrix (EngagementMatrixData)",
+   "description": "Features by reach vs frequency, in four quadrants.",
+   "type": "object",
+   "properties": {
+    "features": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "adoption": {
+        "type": "number"
+       },
+       "daysPerWeek": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "name",
+       "adoption",
+       "daysPerWeek"
+      ]
+     }
+    }
+   },
+   "required": [
+    "features"
+   ]
+  },
+  "data-behavior-threshold": {
+   "title": "Data for behavior-threshold (ThresholdData)",
+   "description": "Which early-behaviour threshold best predicts retention.",
+   "type": "object",
+   "properties": {
+    "behavior": {
+     "type": "string"
+    },
+    "outcome": {
+     "type": "string"
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "lessons": {
+        "type": "number"
+       },
+       "reachPct": {
+        "type": "number"
+       },
+       "retainedIfReached": {
+        "type": "number"
+       },
+       "retainedIfNot": {
+        "type": "number"
+       },
+       "gap": {
+        "type": "number"
+       },
+       "score": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "lessons",
+       "reachPct",
+       "gap"
+      ]
+     }
+    },
+    "best": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "rows",
+    "best"
+   ]
+  },
+  "data-ltv-curves": {
+   "title": "Data for ltv-curves (LtvData)",
+   "description": "Cumulative revenue per user by cohort vs acquisition cost.",
+   "type": "object",
+   "properties": {
+    "unit": {
+     "type": "string"
+    },
+    "cac": {
+     "type": "number"
+    },
+    "cohorts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "ci": {
+        "type": "number"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    }
+   },
+   "required": [
+    "cac",
+    "cohorts"
+   ]
+  },
+  "data-attribution": {
+   "title": "Data for attribution (AttributionData)",
+   "description": "Credit per channel under first-touch, last-touch and linear models.",
+   "type": "object",
+   "properties": {
+    "purchases": {
+     "type": "number"
+    },
+    "models": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "ci": {
+        "type": "number"
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      },
+      "required": [
+       "values"
+      ]
+     }
+    },
+    "channels": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "models",
+    "channels"
+   ]
+  },
+  "data-dumbbell": {
+   "title": "Data for dumbbell (DumbbellData)",
+   "description": "Before vs after per segment.",
+   "type": "object",
+   "properties": {
+    "metric": {
+     "type": "string"
+    },
+    "before": {
+     "type": "string"
+    },
+    "after": {
+     "type": "string"
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "segment": {
+        "type": "string"
+       },
+       "dimension": {
+        "type": "string"
+       },
+       "before": {
+        "type": "number"
+       },
+       "after": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "segment",
+       "before",
+       "after"
+      ]
+     }
+    }
+   },
+   "required": [
+    "rows"
+   ]
+  },
+  "data-insights": {
+   "title": "Data for insights (FindingsData)",
+   "description": "What changed and why: unusual days, big period changes, and the path down the metric tree to the child metric that caused them. Fill it with the metric-insights skill (`scripts/analyze.py`).",
+   "type": "object",
+   "properties": {
+    "checked": {
+     "type": "number"
+    },
+    "findings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "enum": [
+         "anomaly",
+         "change",
+         "funnel",
+         "segment"
+        ]
+       },
+       "severity": {
+        "enum": [
+         "high",
+         "medium",
+         "low"
+        ]
+       },
+       "metric": {
+        "type": "string"
+       },
+       "source": {
+        "type": "string"
+       },
+       "start": {
+        "type": [
+         "number",
+         "string"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "string"
+        ]
+       },
+       "days": {
+        "type": "number"
+       },
+       "value": {
+        "type": "number"
+       },
+       "expected": {
+        "type": "number"
+       },
+       "change": {
+        "type": "number"
+       },
+       "z": {
+        "type": "number"
+       },
+       "title": {
+        "type": "string"
+       },
+       "detail": {
+        "type": "string"
+       },
+       "path": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "change": {
+           "type": [
+            "null",
+            "number"
+           ]
+          },
+          "share": {
+           "type": "number"
+          },
+          "strength": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "name"
+         ]
+        }
+       },
+       "metricId": {
+        "type": "string"
+       },
+       "driver": {
+        "type": "string"
+       },
+       "step": {
+        "type": "string"
+       },
+       "previous": {
+        "type": "number"
+       },
+       "segment": {
+        "type": "string"
+       },
+       "share": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "title"
+      ]
+     }
+    },
+    "empty": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "findings"
+   ]
+  }
+ }
+}

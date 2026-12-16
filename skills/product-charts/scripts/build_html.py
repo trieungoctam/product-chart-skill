@@ -22,9 +22,15 @@ compare: true/false to force the previous-period overlay and deltas. By default 
 your data has "previous" (or "prev") values.
 note: string to replace the chart's footnote, or false to hide it. Charts with your own data hide the
 built-in sample footnote unless you pass a note.
+The spec is checked against references/spec.schema.json first (same as scripts/validate_spec.py);
+problems are listed and nothing is written. Add "specVersion": "1.0" and, for editor help,
+"$schema": "https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/spec/v1/product-chart-spec.schema.json".
 Only the Python standard library is used. The output has no external requests.
 """
 import html, json, pathlib, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from validate_spec import validate  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 ASSETS = HERE.parent / "assets"
@@ -36,6 +42,9 @@ def esc_json(obj):
 
 
 def build(spec, base):
+    problems = validate(spec, base)
+    if problems:
+        sys.exit("spec does not match the product chart spec (references/spec.schema.json):\n  - " + "\n  - ".join(problems))
     runtime = "product-charts.vi.js" if str(spec.get("lang", "en")).lower().startswith("vi") else "product-charts.js"
     js = (ASSETS / runtime).read_text(encoding="utf-8").replace("</script", "<\\/script")
     css = (ASSETS / "product-charts.css").read_text(encoding="utf-8")

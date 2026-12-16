@@ -1,4 +1,6 @@
 {
+ "$schema": "https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/spec/v1/product-chart-spec.schema.json",
+ "specVersion": "1.0",
  "title": "Weekly product review",
  "subtitle": "Learning app, 16 Nov to 13 Dec 2026 (example data)",
  "lang": "en",

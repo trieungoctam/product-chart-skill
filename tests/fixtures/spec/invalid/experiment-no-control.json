@@ -1,0 +1,23 @@
+{
+ "x-expect": [
+  "charts[0].data.variants: needs an item with control"
+ ],
+ "charts": [
+  {
+   "chart": "experiment",
+   "data": {
+    "confidence": 95,
+    "variants": [
+     {
+      "name": "A",
+      "users": 100,
+      "rate": 6,
+      "lift": 1,
+      "lo": 0,
+      "hi": 2
+     }
+    ]
+   }
+  }
+ ]
+}

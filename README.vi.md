@@ -7,6 +7,8 @@
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2f6feb"></a>
 <img alt="12 skills" src="https://img.shields.io/badge/skills-12-2f6feb">
 <img alt="54 charts" src="https://img.shields.io/badge/charts-54-2f6feb">
+<a href="spec/README.md"><img alt="Spec 1.0" src="https://img.shields.io/badge/spec-1.0-2f6feb"></a>
+<a href="https://github.com/trieungoctam/product-chart-skill/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/trieungoctam/product-chart-skill/actions/workflows/ci.yml/badge.svg"></a>
 <img alt="Runtime dependencies: 0" src="https://img.shields.io/badge/runtime%20dependencies-0-2f9e5b">
 <img alt="Output: HTML and React" src="https://img.shields.io/badge/output-HTML%20%7C%20React-6e7781">
 <img alt="Labels: English and Vietnamese" src="https://img.shields.io/badge/labels-EN%20%7C%20VI-6e7781">
@@ -95,6 +97,7 @@ To explain why a metric changed, follow skills/metric-insights/SKILL.md.
 | **12 skill** | Một skill lõi (`product-charts`), 10 skill theo chủ đề chỉ cho agent chart nào trả lời câu hỏi nào, và `metric-insights` |
 | **Giải thích số liệu** | `metric-insights` tìm ngày bất thường và thay đổi lớn, rồi lần theo cây chỉ số tới chỉ số con gây ra chúng |
 | **Hai đầu ra, một bộ vẽ** | Một file HTML không cần build, không cần mạng, hoặc component React `ProductChart` / `ProductChartGrid` kèm kiểu TypeScript |
+| **Spec mở** | Định dạng dashboard là một JSON Schema có phiên bản, công bố công khai ([Product chart spec 1.0](spec/README.vi.md)), công cụ khác đọc và ghi được; mọi spec được kiểm tra trước khi dựng |
 | **Spec JSON vào, trang ra** | Mỗi chart có một file mẫu JSON; agent làm theo đúng dạng đó nên dữ liệu và chart luôn khớp |
 | **Co giãn theo màn hình** | Lưới 12 cột tự xếp lại cho điện thoại, máy tính bảng và máy tính; chart rộng cuộn trong thẻ |
 | **Chế độ sáng và tối** | Đổi theme và màu thương hiệu bằng CSS variables |
@@ -208,7 +211,8 @@ Xem tất cả: mở [`demo/index.vi.html`](demo/index.vi.html) trong trình duy
 
 ## Cách dùng
 
-Spec là danh sách chart kèm dữ liệu. Dựng thành một file HTML:
+Spec là danh sách chart kèm dữ liệu, theo định dạng mở [Product chart spec 1.0](spec/README.vi.md).
+Dựng thành một file HTML (spec được kiểm tra trước, lỗi được liệt kê kèm trường bị sai):
 
 ```bash
 python3 skills/product-charts/scripts/build_html.py spec.json dashboard.html
@@ -216,6 +220,7 @@ python3 skills/product-charts/scripts/build_html.py spec.json dashboard.html
 
 ```json
 {
+  "specVersion": "1.0",
   "title": "Weekly product review",
   "charts": [
     {"chart": "kpi-card", "span": 3, "title": "Daily active users",
@@ -276,14 +281,17 @@ skills/
 │   ├── SKILL.md
 │   ├── assets/                product-charts.js (EN), product-charts.vi.js (VI), product-charts.css, product-charts.d.ts, react/ProductChart.tsx
 │   ├── references/            chart-catalog.md, style-guide.md, ghi chú HTML và React, samples/<chart>.json
-│   └── scripts/build_html.py  spec.json → một file HTML (chỉ cần Python 3)
+│   ├── references/spec.schema.json   schema của spec, đi kèm skill
+│   └── scripts/               build_html.py (spec.json → một file HTML), validate_spec.py (kiểm tra spec); chỉ cần Python 3
 ├── metric-insights/                tìm ngày bất thường và thay đổi lớn, giải thích qua cây chỉ số
 │   └── scripts/analyze.py     spec.json → các phát hiện (dữ liệu cho chart insights), chỉ cần Python 3
 └── analytics-dashboard/ … advanced-analysis/   10 skill theo chủ đề, mỗi skill liệt kê chart và trỏ về product-charts
+spec/                          Product chart spec 1.0: README, v1/product-chart-spec.schema.json, v1/charts.md
 demo/                          gallery mọi chart (index.html tiếng Anh, index.vi.html tiếng Việt)
 examples/                      weekly-review và metric-insights (spec và HTML đã dựng), react (App.tsx)
-tests/                         kiểm thử vẽ và tương tác trên trình duyệt chạy ẩn, kiểm thử phần giải thích trên dữ liệu cài sẵn lỗi
-tools/                         script build: bộ vẽ, danh mục, tài liệu, bản dịch
+tests/                         kiểm thử vẽ và tương tác trên trình duyệt chạy ẩn, kiểm thử spec, kiểm thử phần giải thích trên dữ liệu cài sẵn lỗi
+tools/                         script build: bộ vẽ, danh mục, tài liệu, bản dịch, schema (tools/schema/)
+.github/workflows/ci.yml       chạy mọi kiểm tra ở mỗi lần push và pull request
 ```
 
 ## Phát triển
@@ -291,7 +299,7 @@ tools/                         script build: bộ vẽ, danh mục, tài liệu,
 ```bash
 npm install     # puppeteer, để chạy kiểm thử
 npm run build   # bộ vẽ (EN + VI), dữ liệu mẫu, danh mục, skill theo chủ đề, các ví dụ
-npm test        # vẽ cả 54 chart ở 375px và 1280px, rê chuột và bấm thử mọi thứ, rồi kiểm tra phần giải thích trên dữ liệu cài sẵn lỗi
+npm test        # kiểm tra schema của spec, vẽ cả 54 chart ở 375px và 1280px, rê chuột và bấm thử mọi thứ, rồi kiểm tra phần giải thích trên dữ liệu cài sẵn lỗi
 ```
 
 Gallery tiếng Việt `demo/index.vi.html` là mã nguồn của mọi chart. `tools/build_runtime.py` dịch sang
@@ -308,9 +316,10 @@ gallery tiếng Anh bằng `tools/i18n/en.json` và dựng hai bộ vẽ từ đ
 
 ## Lộ trình
 
-- [x] 53 chart, đầu ra HTML và React, nhãn tiếng Anh và tiếng Việt
+- [x] 54 chart, đầu ra HTML và React, nhãn tiếng Anh và tiếng Việt
 - [x] `metric-insights`: ngày bất thường, thay đổi lớn và chỉ số con gây ra trên cây chỉ số (chart `insights`)
-- [ ] Spec có phiên bản và JSON Schema, kiểm tra trong CI
+- [x] [Product chart spec 1.0](spec/README.vi.md): JSON Schema có phiên bản, kiểm tra trong CI
+- [ ] Một công cụ ngoài repo đọc hoặc ghi spec
 - [ ] Dashboard tự cập nhật theo lịch, chạy trên tài khoản của bạn (GitHub Actions hoặc Cloudflare)
 - [ ] Mẫu dashboard theo ngành từ cộng đồng, kèm bộ kiểm thử chung
 - [ ] Thanh truy vấn dùng chung (sự kiện, bộ lọc, chia theo, khoảng ngày) trong bộ vẽ

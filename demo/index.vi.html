@@ -794,7 +794,7 @@ function signals(c,d){c.plot.innerHTML=`<div class="rows">${d.rows.map((r,i)=>{c
 
 // ---------- new cards ----------
 card('#g-tree',{id:'kpitree',span:'s12',title:'Cây KPI của công ty',q:'Mục tiêu nào đang chậm, vì động lực nào, và nhóm đang thử gì để kéo nó lên?',shape:'KpiTreeData',render:kpiTree,data:kpiTreeData});
-card('#g-tree',{id:'a-ins',span:'s12',title:'Điều gì thay đổi và vì sao',q:'Agent đọc dữ liệu của các chart, chỉ ra ngày bất thường và thay đổi lớn, rồi lần theo cây chỉ số tới chỉ số con gây ra chúng.',shape:'InsightsData',render:insights,data:insightsData});
+card('#g-tree',{id:'a-ins',span:'s12',title:'Điều gì thay đổi và vì sao',q:'Agent đọc dữ liệu của các chart, chỉ ra ngày bất thường và thay đổi lớn, rồi lần theo cây chỉ số tới chỉ số con gây ra chúng.',shape:'FindingsData',render:insights,data:insightsData});
 card('#g-ins',{id:'i-pct',title:'Tỉ trọng theo thời gian',q:'Phần của mỗi nhóm trong tổng thay đổi ra sao?',shape:'InsightsData',stacked:1,normalize:1,fmt:v=>nf.format(Math.round(v))+'%',yMax:100,render:lineChart,data:()=>seriesFor(ev(),bdDim())});
 card('#g-ins',{id:'i-cum',title:'Tổng lũy kế so với mục tiêu',q:'Đến hôm nay đã đạt bao nhiêu, có kịp mục tiêu của kỳ không?',shape:'InsightsData',cmpAware:1,target:d=>d.target,render:lineChart,data:()=>{const d=seriesFor(ev(),null);const cs=a=>{let s=0;return a.map(v=>s+=v)};const series=d.series.map(s=>({...s,name:'Lũy kế '+s.name,values:cs(s.values),previous:cs(s.previous)}));return {dates:d.dates,series,target:Math.round(series[0].previous[series[0].previous.length-1]*1.12/100)*100}}});
 card('#g-ins',{id:'i-geo',span:'s7',title:'Bảng theo quốc gia',q:'Thị trường nào lớn nhất, và nơi nào mua tốt nhất?',shape:'RegionTableData',render:geoTable,data:geoData});

@@ -1,0 +1,11 @@
+{
+ "x-expect": [
+  "charts[0].note: does not match any allowed form"
+ ],
+ "charts": [
+  {
+   "chart": "line",
+   "note": true
+  }
+ ]
+}

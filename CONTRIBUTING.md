@@ -18,12 +18,26 @@ Thanks for helping. The pack stays small and dependency-free, so a few rules:
   `tools/gen_insight_fixtures.py` writes the test data with planted problems, the example spec, and the
   `insights` sample in the gallery (with its English text). `skills/metric-insights/SKILL.md` is written by hand.
 
+- `spec/` is the open spec (Product chart spec 1.0). `tools/schema/gen_schema.py` writes the schema
+  (`spec/v1/product-chart-spec.schema.json`, copied to `skills/product-charts/references/spec.schema.json`),
+  the field list `spec/v1/charts.md`, and a compact copy inside the runtimes for `ProductCharts.validate`.
+  Enums and hand-made rules live at the top of that script. `tools/schema/required.json` says which data
+  fields each chart cannot draw without; `npm run probe` (`tools/schema/probe_required.mjs`) regenerates it.
+
 ## Adding a chart
 
 1. Add a renderer and a sample generator in `demo/index.vi.html`, registered with `card(...)`.
 2. Give it a friendly name in `ALIASES` (`tools/build_runtime.py`) and a line in `tools/catalog_meta.json`.
 3. Add its text to `tools/i18n/en.json`.
-4. `npm run build && npm test`.
+4. `npm run build`, then `npm run probe` and `npm run build` again so the schema knows the new chart's
+   required fields, then `npm test`.
+5. A new chart is a minor spec change (1.x): add it to the Changes list in `spec/README.md`.
+
+## Changing the spec
+
+A minor version (1.1, 1.2…) may only add charts, optional fields or allowed values. Removing or renaming a
+field, making one required or narrowing a type needs 2.0 in `spec/v2/`. `npm test` fails when the
+generated schema files are out of date.
 
 ## Checks
 
@@ -35,6 +49,13 @@ messages in a card or horizontal overflow. Please also look at the gallery at ph
 `tests/fixtures/insights/`, names the child metric that caused it, and stays quiet on the metrics that were
 left alone. If you change the analyzer, keep these passing; if you change the planted data, update
 `expected.json` through `tools/gen_insight_fixtures.py`.
+
+`tests/test_spec.py` checks the schema, that every sample and example is valid, and that each broken spec
+in `tests/fixtures/spec/invalid/` is rejected with the message in its `x-expect` field. With the
+`jsonschema` package installed (CI installs it), the same checks run through it too. The browser check in
+`tests/smoke.mjs` makes sure `ProductCharts.validate` agrees.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs all of this on every push and pull request.
 
 ## Style
 

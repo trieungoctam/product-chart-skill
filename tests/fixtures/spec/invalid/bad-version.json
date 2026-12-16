@@ -1,0 +1,11 @@
+{
+ "x-expect": [
+  "specVersion: \"2.0\" does not match"
+ ],
+ "specVersion": "2.0",
+ "charts": [
+  {
+   "chart": "line"
+  }
+ ]
+}

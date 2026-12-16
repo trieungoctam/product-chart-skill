@@ -1,0 +1,19 @@
+{
+ "x-expect": [
+  "charts[0].data[1]: missing \"value\""
+ ],
+ "charts": [
+  {
+   "chart": "donut",
+   "data": [
+    {
+     "name": "iOS",
+     "value": 3
+    },
+    {
+     "name": "Web"
+    }
+   ]
+  }
+ ]
+}

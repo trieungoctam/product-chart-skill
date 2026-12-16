@@ -1,0 +1,11 @@
+{
+ "x-expect": [
+  "unknown field \"titel\""
+ ],
+ "charts": [
+  {
+   "chart": "funnel",
+   "titel": "Signup"
+  }
+ ]
+}

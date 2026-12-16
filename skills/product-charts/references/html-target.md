@@ -40,4 +40,8 @@ chart.update(newData);          // redraw with new data
 ProductCharts.setTheme('dark');      // 'light' | 'dark' | 'auto'
 ProductCharts.list();                // names, titles and data shapes
 ProductCharts.sample('funnel');      // the sample data for a chart
+ProductCharts.validate('funnel', data); // [] when data matches spec 1.0, else a list of problems
 ```
+
+`mount()` and `update()` log a console warning when data does not match the spec. Pass
+`validate: false` to `mount()` to skip the check.

@@ -1,0 +1,11 @@
+{
+ "x-expect": [
+  "lang: \"fr\" does not match"
+ ],
+ "lang": "fr",
+ "charts": [
+  {
+   "chart": "line"
+  }
+ ]
+}

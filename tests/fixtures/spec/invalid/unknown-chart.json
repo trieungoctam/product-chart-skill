@@ -1,0 +1,10 @@
+{
+ "x-expect": [
+  "charts[0].chart: got \"funnels\" (did you mean \"funnel\"?)"
+ ],
+ "charts": [
+  {
+   "chart": "funnels"
+  }
+ ]
+}

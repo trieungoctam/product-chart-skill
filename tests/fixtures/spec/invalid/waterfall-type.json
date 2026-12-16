@@ -1,0 +1,24 @@
+{
+ "x-expect": [
+  "charts[0].data.steps[1].type: got \"plus\""
+ ],
+ "charts": [
+  {
+   "chart": "waterfall",
+   "data": {
+    "steps": [
+     {
+      "name": "Start",
+      "value": 100,
+      "type": "total"
+     },
+     {
+      "name": "New",
+      "value": 20,
+      "type": "plus"
+     }
+    ]
+   }
+  }
+ ]
+}

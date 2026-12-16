@@ -661,6 +661,7 @@ def main(argv=None):
         t = TEXT[lang]
         card = {"chart": "insights", "span": 12, "title": t["card_title"], "question": t["card_q"], "data": res}
         spec = dict(spec, charts=[card] + [c for c in spec["charts"] if c.get("chart") != "insights"])
+        spec.setdefault("specVersion", "1.0")
         pathlib.Path(a.spec_out).write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if a.md:
         print(to_markdown(res))

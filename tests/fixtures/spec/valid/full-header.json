@@ -1,0 +1,48 @@
+{
+ "$schema": "https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/spec/v1/product-chart-spec.schema.json",
+ "specVersion": "1.0",
+ "title": "Weekly review",
+ "subtitle": "Sample",
+ "lang": "vi",
+ "theme": "dark",
+ "x-source": "posthog",
+ "charts": [
+  {
+   "chart": "funnel",
+   "span": 12,
+   "title": "Signup",
+   "question": "Where do people drop?",
+   "height": 320,
+   "compare": false,
+   "note": false,
+   "x-query": "q1",
+   "data": {
+    "steps": [
+     {
+      "name": "Sign Up",
+      "count": 1000
+     },
+     {
+      "name": "Purchase",
+      "count": 120
+     }
+    ]
+   }
+  },
+  {
+   "chart": "donut",
+   "span": 4,
+   "note": "Last 30 days",
+   "data": [
+    {
+     "name": "iOS",
+     "value": 3
+    },
+    {
+     "name": "Web",
+     "value": 2
+    }
+   ]
+  }
+ ]
+}

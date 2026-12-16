@@ -1,4 +1,6 @@
 {
+ "$schema": "https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/spec/v1/product-chart-spec.schema.json",
+ "specVersion": "1.0",
  "title": "Báo cáo tuần có phần giải thích",
  "subtitle": "Tuần từ 7/12/2026, dữ liệu mẫu có cài sẵn vấn đề",
  "lang": "vi",

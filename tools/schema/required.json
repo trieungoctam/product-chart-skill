@@ -1,0 +1,723 @@
+{
+ "kpi-card": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "display",
+    "cur"
+   ]
+  }
+ },
+ "trend-line": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "dates",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "funnel-compact": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "steps"
+   ],
+   "steps": [
+    "name",
+    "count"
+   ]
+  }
+ },
+ "donut": {
+  "baseline": "ok",
+  "required": {
+   "[]": [
+    "name",
+    "value"
+   ]
+  }
+ },
+ "retention-compact": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "cohorts"
+   ],
+   "cohorts": [
+    "cohort",
+    "size",
+    "retained"
+   ]
+  }
+ },
+ "line": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "dates",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "stacked-area": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "dates",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "column": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "dates",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "stacked-column": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "dates",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "bar": {
+  "baseline": "ok",
+  "required": {
+   "[]": [
+    "name",
+    "value"
+   ]
+  }
+ },
+ "pie": {
+  "baseline": "ok",
+  "required": {
+   "[]": [
+    "name",
+    "value"
+   ]
+  }
+ },
+ "big-number": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "value"
+   ]
+  }
+ },
+ "breakdown-table": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "event",
+    "dim",
+    "rows"
+   ],
+   "rows": [
+    "segment",
+    "value"
+   ]
+  }
+ },
+ "percent-stacked": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "dates",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "cumulative-vs-target": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "dates",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "region-table": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "event",
+    "rows"
+   ],
+   "rows": [
+    "region",
+    "value",
+    "conversion"
+   ]
+  }
+ },
+ "metric-list": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "rows"
+   ],
+   "rows": [
+    "metric",
+    "value",
+    "trend"
+   ]
+  }
+ },
+ "funnel": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "steps"
+   ],
+   "steps": [
+    "name",
+    "count"
+   ]
+  }
+ },
+ "mece-funnel": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "steps"
+   ],
+   "steps": [
+    "name",
+    "next",
+    "entered",
+    "buckets"
+   ],
+   "steps.buckets": [
+    "key",
+    "count"
+   ]
+  }
+ },
+ "mece-funnel-tree": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "steps"
+   ],
+   "steps": [
+    "name",
+    "entered",
+    "buckets"
+   ],
+   "steps.buckets": [
+    "key",
+    "name",
+    "count"
+   ]
+  }
+ },
+ "conversion-trend": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "labels",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "time-to-convert": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "labels",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "retention-grid": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "cohorts"
+   ],
+   "cohorts": [
+    "cohort",
+    "size",
+    "retained"
+   ]
+  }
+ },
+ "retention-curve": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "labels",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "retention-compare": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "labels",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "sankey": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "nodes",
+    "links"
+   ],
+   "nodes": [
+    "id",
+    "name",
+    "col"
+   ],
+   "links": [
+    "source",
+    "target",
+    "value"
+   ]
+  }
+ },
+ "user-timeline": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "user",
+    "plan",
+    "platform",
+    "sessions"
+   ],
+   "sessions": [
+    "start",
+    "duration",
+    "events"
+   ]
+  }
+ },
+ "frequency": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "labels",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "lifecycle": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "labels",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "kpi-tree": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "asOf",
+    "metrics"
+   ],
+   "metrics": [
+    "id",
+    "name",
+    "unit",
+    "value",
+    "changes",
+    "series",
+    "previousSeries"
+   ],
+   "links": [],
+   "strategies": []
+  }
+ },
+ "metric-tree": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "id",
+    "name",
+    "unit",
+    "op",
+    "value",
+    "previous"
+   ],
+   "children": [
+    "id",
+    "name",
+    "unit",
+    "op",
+    "value",
+    "previous"
+   ],
+   "children.children": [
+    "id",
+    "name",
+    "unit",
+    "value",
+    "previous"
+   ]
+  }
+ },
+ "heatmap": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "days",
+    "values"
+   ]
+  }
+ },
+ "histogram": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "labels",
+    "series"
+   ],
+   "series": [
+    "values"
+   ]
+  }
+ },
+ "bubble": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "groups",
+    "points"
+   ],
+   "groups": [],
+   "points": [
+    "name",
+    "g",
+    "x",
+    "y",
+    "revenue"
+   ]
+  }
+ },
+ "box-plot": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "groups"
+   ],
+   "groups": [
+    "name",
+    "min",
+    "q1",
+    "median",
+    "q3",
+    "max"
+   ]
+  }
+ },
+ "signals": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "rows"
+   ],
+   "rows": [
+    "behavior",
+    "corr"
+   ]
+  }
+ },
+ "goal-progress": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "elapsed",
+    "goals"
+   ],
+   "goals": [
+    "name",
+    "current",
+    "target"
+   ]
+  }
+ },
+ "bullet": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "rows"
+   ],
+   "rows": [
+    "name",
+    "value",
+    "target",
+    "bands"
+   ]
+  }
+ },
+ "gauge": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "value",
+    "target",
+    "previous"
+   ]
+  }
+ },
+ "waterfall": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "steps"
+   ],
+   "steps": [
+    "name",
+    "value"
+   ]
+  }
+ },
+ "before-after": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "rows"
+   ],
+   "rows": [
+    "metric",
+    "before",
+    "after"
+   ]
+  }
+ },
+ "experiment": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "confidence",
+    "variants"
+   ],
+   "variants": [
+    "name",
+    "control",
+    "lift",
+    "lo",
+    "hi"
+   ]
+  }
+ },
+ "anomaly": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "dates",
+    "values",
+    "expected",
+    "lower",
+    "upper",
+    "anomalies"
+   ],
+   "anomalies": [
+    "i"
+   ]
+  }
+ },
+ "forecast": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "history",
+    "forecast",
+    "target"
+   ],
+   "history": [
+    "date",
+    "value"
+   ],
+   "forecast": [
+    "date",
+    "value",
+    "lo95",
+    "hi95"
+   ]
+  }
+ },
+ "calendar-heatmap": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "days"
+   ],
+   "days": [
+    "date",
+    "value"
+   ]
+  }
+ },
+ "small-multiples": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "panels"
+   ],
+   "panels": [
+    "name",
+    "values",
+    "total"
+   ]
+  }
+ },
+ "pareto": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "rows"
+   ],
+   "rows": [
+    "name",
+    "cumulative"
+   ]
+  }
+ },
+ "treemap": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "groups"
+   ],
+   "groups": [
+    "name",
+    "children"
+   ],
+   "groups.children": [
+    "name"
+   ]
+  }
+ },
+ "engagement-matrix": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "features"
+   ],
+   "features": [
+    "name",
+    "adoption",
+    "daysPerWeek"
+   ]
+  }
+ },
+ "behavior-threshold": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "rows",
+    "best"
+   ],
+   "rows": [
+    "lessons",
+    "reachPct",
+    "gap"
+   ]
+  }
+ },
+ "ltv-curves": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "cac",
+    "cohorts"
+   ],
+   "cohorts": [
+    "values"
+   ]
+  }
+ },
+ "attribution": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "models",
+    "channels"
+   ],
+   "models": [
+    "values"
+   ]
+  }
+ },
+ "dumbbell": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "rows"
+   ],
+   "rows": [
+    "segment",
+    "before",
+    "after"
+   ]
+  }
+ },
+ "insights": {
+  "baseline": "ok",
+  "required": {
+   ".": [
+    "findings"
+   ],
+   "findings": [
+    "title"
+   ],
+   "findings.path": [
+    "name"
+   ]
+  }
+ }
+}

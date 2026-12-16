@@ -1,0 +1,6 @@
+{
+ "x-expect": [
+  "charts: needs at least 1 item"
+ ],
+ "charts": []
+}

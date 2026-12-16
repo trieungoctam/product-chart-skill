@@ -1,0 +1,21 @@
+{
+ "x-expect": [
+  "charts[0].data.steps[1]: missing \"count\""
+ ],
+ "charts": [
+  {
+   "chart": "funnel",
+   "data": {
+    "steps": [
+     {
+      "name": "Sign Up",
+      "count": 1000
+     },
+     {
+      "name": "Purchase"
+     }
+    ]
+   }
+  }
+ ]
+}

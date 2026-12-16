@@ -1,0 +1,23 @@
+{
+ "x-expect": [
+  "charts[0]: cannot have both"
+ ],
+ "charts": [
+  {
+   "chart": "funnel",
+   "data": {
+    "steps": [
+     {
+      "name": "Sign Up",
+      "count": 1000
+     },
+     {
+      "name": "Purchase",
+      "count": 120
+     }
+    ]
+   },
+   "data_file": "funnel.json"
+  }
+ ]
+}

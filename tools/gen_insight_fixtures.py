@@ -159,7 +159,8 @@ def spec(lang):
     n = NAMES[lang]
     tree, dates = daily_tree(lang)
     line = {"dates": dates, "series": [{"name": n["hrs"], "values": tree["series"]}]}
-    return {"title": n["title"], "subtitle": n["subtitle"], "lang": lang, "charts": [
+    return {"$schema": "https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/spec/v1/product-chart-spec.schema.json", "specVersion": "1.0",
+            "title": n["title"], "subtitle": n["subtitle"], "lang": lang, "charts": [
         {"chart": "line", "span": 12, "title": n["c_line"], "question": n["c_line_q"], "data": line},
         {"chart": "metric-tree", "span": 12, "title": n["c_tree"], "question": n["c_tree_q"], "data": tree},
         {"chart": "kpi-tree", "span": 12, "title": n["c_kpi"], "data": kpi_tree(lang)},

@@ -18,6 +18,8 @@ Files in this skill:
 - `references/style-guide.md`: how to choose a chart and lay out a dashboard. Follow it.
 - `references/html-target.md` and `references/react-target.md`: output details.
 - `scripts/build_html.py`: spec JSON to one HTML file (Python 3 standard library only).
+- `references/spec.schema.json` and `scripts/validate_spec.py`: the open spec format (Product chart spec 1.0)
+  as JSON Schema, and a checker that lists every problem in a spec.
 - `assets/product-charts.js`, `assets/product-charts.vi.js` (Vietnamese labels), `assets/product-charts.css`: the runtime.
 - `assets/react/ProductChart.tsx`: React wrapper. `assets/product-charts.d.ts`: TypeScript types.
 
@@ -40,7 +42,9 @@ To explain why a metric moved (unusual days, big changes, the child metric behin
    - Never make up numbers. If data for a chart is missing, leave that chart out or ask.
 4. **Build the output.**
    - Single HTML (default when the user did not ask for React): write a spec and run
-     `python3 scripts/build_html.py spec.json dashboard.html`. See `references/html-target.md`.
+     `python3 scripts/build_html.py spec.json dashboard.html`. It checks the spec first and lists
+     problems such as a missing required field or a misspelled chart name; fix them and run again.
+     See `references/html-target.md`.
    - React: copy `assets/` into the app and use `<ProductChartGrid>` and `<ProductChart>`. See `references/react-target.md`.
 5. **Check before you hand it over.** Open the HTML (or the app) in a browser if you can, at a phone
    width (375px) and a desktop width (1280px). Look for empty cards, "Could not draw this chart"
@@ -48,8 +52,14 @@ To explain why a metric moved (unusual days, big changes, the child metric behin
 
 ## Spec for build_html.py
 
+The spec is the open Product chart spec 1.0 (`references/spec.schema.json`). Other tools can read
+and write the same file, so keep to the schema: unknown fields are errors, except your own fields
+that start with `x-`. `python3 scripts/validate_spec.py spec.json` checks a spec without building.
+
 ```json
 {
+  "$schema": "https://raw.githubusercontent.com/trieungoctam/product-chart-skill/main/spec/v1/product-chart-spec.schema.json",
+  "specVersion": "1.0",
   "title": "Weekly product review",
   "subtitle": "Dec 8 to Dec 14, 2026",
   "lang": "en",

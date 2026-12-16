@@ -1,0 +1,22 @@
+{
+ "x-expect": [
+  "charts[0].data.steps[0].count: expected number, got string"
+ ],
+ "charts": [
+  {
+   "chart": "funnel",
+   "data": {
+    "steps": [
+     {
+      "name": "Sign Up",
+      "count": "1000"
+     },
+     {
+      "name": "Purchase",
+      "count": 120
+     }
+    ]
+   }
+  }
+ ]
+}

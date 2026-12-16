@@ -1,0 +1,36 @@
+{
+ "x-expect": [
+  "charts[0].data.children[0]: missing \"op\""
+ ],
+ "charts": [
+  {
+   "chart": "metric-tree",
+   "data": {
+    "id": "a",
+    "name": "A",
+    "unit": "n",
+    "op": "+",
+    "value": 3,
+    "previous": 2,
+    "children": [
+     {
+      "id": "b",
+      "name": "B",
+      "unit": "n",
+      "value": 2,
+      "previous": 1,
+      "children": [
+       {
+        "id": "c",
+        "name": "C",
+        "unit": "n",
+        "value": 2,
+        "previous": 1
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

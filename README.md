@@ -7,6 +7,8 @@
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2f6feb"></a>
 <img alt="12 skills" src="https://img.shields.io/badge/skills-12-2f6feb">
 <img alt="54 charts" src="https://img.shields.io/badge/charts-54-2f6feb">
+<a href="spec/README.md"><img alt="Spec 1.0" src="https://img.shields.io/badge/spec-1.0-2f6feb"></a>
+<a href="https://github.com/trieungoctam/product-chart-skill/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/trieungoctam/product-chart-skill/actions/workflows/ci.yml/badge.svg"></a>
 <img alt="Runtime dependencies: 0" src="https://img.shields.io/badge/runtime%20dependencies-0-2f9e5b">
 <img alt="Output: HTML and React" src="https://img.shields.io/badge/output-HTML%20%7C%20React-6e7781">
 <img alt="Labels: English and Vietnamese" src="https://img.shields.io/badge/labels-EN%20%7C%20VI-6e7781">
@@ -96,6 +98,7 @@ To explain why a metric changed, follow skills/metric-insights/SKILL.md.
 | **12 skills** | One core skill (`product-charts`), 10 topic skills that tell the agent which chart answers which question, and `metric-insights` |
 | **Explains the numbers** | `metric-insights` finds unusual days and big changes, then follows the metric tree down to the child metric that caused them |
 | **Two outputs, one runtime** | A single HTML file with no build step and no network, or `ProductChart` / `ProductChartGrid` React components with TypeScript types |
+| **Open spec** | The dashboard format is a published, versioned JSON Schema ([Product chart spec 1.0](spec/README.md)) that other tools can read and write; every spec is checked before it is built |
 | **JSON spec in, page out** | Every chart has a JSON sample; the agent copies its shape, so data and charts stay in sync |
 | **Responsive** | 12-column grid that reflows for phone, tablet and desktop; wide charts scroll inside their card |
 | **Light and dark mode** | CSS variables for theme and brand colors |
@@ -207,7 +210,8 @@ To see them all, open [`demo/index.html`](demo/index.html) in a browser.
 
 ## Usage
 
-A spec is a list of charts with their data. Build it into one HTML file:
+A spec is a list of charts with their data, in the open [Product chart spec 1.0](spec/README.md) format.
+Build it into one HTML file (the spec is checked first, and problems are listed with the field that is wrong):
 
 ```bash
 python3 skills/product-charts/scripts/build_html.py spec.json dashboard.html
@@ -215,6 +219,7 @@ python3 skills/product-charts/scripts/build_html.py spec.json dashboard.html
 
 ```json
 {
+  "specVersion": "1.0",
   "title": "Weekly product review",
   "charts": [
     {"chart": "kpi-card", "span": 3, "title": "Daily active users",
@@ -272,14 +277,17 @@ skills/
 │   ├── SKILL.md
 │   ├── assets/                product-charts.js (EN), product-charts.vi.js (VI), product-charts.css, product-charts.d.ts, react/ProductChart.tsx
 │   ├── references/            chart-catalog.md, style-guide.md, html and react notes, samples/<chart>.json
-│   └── scripts/build_html.py  spec.json → one HTML file (Python standard library only)
+│   ├── references/spec.schema.json   the spec schema, shipped with the skill
+│   └── scripts/               build_html.py (spec.json → one HTML file), validate_spec.py (checks a spec); Python standard library only
 ├── metric-insights/                finds unusual days and big changes, explains them through the metric tree
 │   └── scripts/analyze.py     spec.json → findings (insights chart data), Python standard library only
 └── analytics-dashboard/ … advanced-analysis/   10 topic skills, each lists its charts and points to product-charts
+spec/                          Product chart spec 1.0: README, v1/product-chart-spec.schema.json, v1/charts.md
 demo/                          gallery of every chart (index.html EN, index.vi.html VI)
 examples/                      weekly-review and metric-insights (spec + built HTML), react (App.tsx)
-tests/                         smoke and interaction tests in a headless browser, insight tests on planted data
-tools/                         build scripts: runtime, catalog, docs, translations
+tests/                         smoke and interaction tests in a headless browser, spec tests, insight tests on planted data
+tools/                         build scripts: runtime, catalog, docs, translations, schema (tools/schema/)
+.github/workflows/ci.yml       runs every check on each push and pull request
 ```
 
 ## Development
@@ -287,7 +295,7 @@ tools/                         build scripts: runtime, catalog, docs, translatio
 ```bash
 npm install     # puppeteer, for the tests
 npm run build   # runtime (EN + VI), samples, catalog, topic skills, examples
-npm test        # renders all 54 charts at 375px and 1280px, hovers and clicks everything, then checks the insights on planted data
+npm test        # checks the spec schema, renders all 54 charts at 375px and 1280px, hovers and clicks everything, then checks the insights on planted data
 ```
 
 The Vietnamese gallery `demo/index.vi.html` is the source of every renderer. `tools/build_runtime.py`
@@ -304,9 +312,10 @@ makes the English gallery with `tools/i18n/en.json` and builds both runtimes fro
 
 ## Roadmap
 
-- [x] 53 charts, HTML and React outputs, English and Vietnamese labels
+- [x] 54 charts, HTML and React outputs, English and Vietnamese labels
 - [x] `metric-insights`: unusual days, big changes and their driver in the metric tree (`insights` chart)
-- [ ] Versioned spec with a JSON Schema checked in CI
+- [x] [Product chart spec 1.0](spec/README.md): versioned JSON Schema, checked in CI
+- [ ] A tool outside this repo that reads or writes the spec
 - [ ] Self-hosted dashboards that refresh on a schedule (GitHub Actions or Cloudflare, on your own account)
 - [ ] Community dashboard templates by industry, with shared tests
 - [ ] Shared query bar (event, filters, breakdown, date range) as a runtime component

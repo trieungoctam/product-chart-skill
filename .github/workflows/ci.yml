@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  spec:
+    name: Spec schema and analyzer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install jsonschema (cross-checks our validator)
+        run: python -m pip install jsonschema
+      - name: Generated schema files are up to date
+        run: python3 tools/schema/gen_schema.py --check
+      - name: Spec tests
+        run: python3 tests/test_spec.py
+      - name: Insight tests
+        run: python3 tests/test_insights.py
+      - name: Example specs are valid
+        run: |
+          python3 skills/product-charts/scripts/validate_spec.py examples/weekly-review/spec.json
+          python3 skills/product-charts/scripts/validate_spec.py examples/metric-insights/spec.json
+          python3 skills/product-charts/scripts/validate_spec.py examples/metric-insights/spec.insights.json
+
+  render:
+    name: Render every chart
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install puppeteer
+        run: npm install --no-audit --no-fund
+      - name: Render and click tests
+        run: |
+          node tests/smoke.mjs
+          node tests/interact.mjs

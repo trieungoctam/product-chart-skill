@@ -1,0 +1,26 @@
+{
+ "x-expect": [
+  "charts[0].data.variants[1]: missing \"lift\""
+ ],
+ "charts": [
+  {
+   "chart": "experiment",
+   "data": {
+    "confidence": 95,
+    "variants": [
+     {
+      "name": "Control",
+      "users": 100,
+      "rate": 5,
+      "control": true
+     },
+     {
+      "name": "A",
+      "users": 100,
+      "rate": 6
+     }
+    ]
+   }
+  }
+ ]
+}
