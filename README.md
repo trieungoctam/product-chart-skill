@@ -1,4 +1,4 @@
-# pm-chart-skills
+# product-chart-skill
 
 Agent skills that let any AI coding agent draw clean product-analytics charts and dashboards for PMs:
 KPI cards, trends, funnels, MECE funnels, cohort retention, flows, KPI and metric trees, distributions,
@@ -38,9 +38,9 @@ Open `demo/index.html` in a browser to see every chart. No build step, no networ
 **Claude Code** (personal skills, available in every project):
 
 ```bash
-git clone https://github.com/trieungoctam/pm-chart-skills.git
+git clone https://github.com/trieungoctam/product-chart-skill.git
 mkdir -p ~/.claude/skills
-cp -r pm-chart-skills/skills/* ~/.claude/skills/
+cp -r product-chart-skill/skills/* ~/.claude/skills/
 ```
 
 For one project only, copy into `.claude/skills/` inside that project instead. Keep the folders side
@@ -153,7 +153,7 @@ MIT, see [LICENSE](LICENSE).
 
 ## Tiếng Việt
 
-**pm-chart-skills** là bộ Agent Skill giúp agent AI (Claude Code, Codex, Cursor...) vẽ chart phân tích
+**product-chart-skill** là bộ Agent Skill giúp agent AI (Claude Code, Codex, Cursor...) vẽ chart phân tích
 sản phẩm đẹp và nhất quán cho PM: thẻ KPI, xu hướng, funnel, funnel MECE, retention theo cohort, luồng
 người dùng, cây KPI và cây chỉ số, phân bố, mục tiêu, thử nghiệm A/B, ngày bất thường, dự báo... Tổng
 cộng 53 chart, xuất ra một file HTML chạy độc lập hoặc component React.
@@ -167,9 +167,9 @@ tối và bảng màu dễ phân biệt cho người mù màu.
 **Cài cho Claude Code**
 
 ```bash
-git clone https://github.com/trieungoctam/pm-chart-skills.git
+git clone https://github.com/trieungoctam/product-chart-skill.git
 mkdir -p ~/.claude/skills
-cp -r pm-chart-skills/skills/* ~/.claude/skills/
+cp -r product-chart-skill/skills/* ~/.claude/skills/
 ```
 
 **Agent khác**: chép thư mục `skills/` vào repo và thêm vào `AGENTS.md` một dòng

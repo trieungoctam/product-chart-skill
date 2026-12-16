@@ -1,5 +1,5 @@
 {
-  "name": "pm-chart-skills",
+  "name": "product-chart-skill",
   "version": "0.1.0",
   "description": "Agent skills for drawing product-analytics charts and dashboards as single HTML files or React components.",
   "license": "MIT",
