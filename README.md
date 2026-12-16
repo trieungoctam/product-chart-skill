@@ -26,7 +26,8 @@
   <a href="#supported-agents">Supported agents</a> ·
   <a href="#usage">Usage</a> ·
   <a href="#development">Development</a> ·
-  <a href="#roadmap">Roadmap</a>
+  <a href="#roadmap">Roadmap</a> ·
+  <a href="https://trieungoctam.github.io/product-chart-skill/">Live dashboard demo</a>
 </p>
 
 ## Why
@@ -284,7 +285,8 @@ python3 skills/scheduled-dashboard/scripts/init.py --target path/to/your-repo --
 
 The page shows when it was updated, puts "What changed and why" on top, and the run fails instead of
 publishing old numbers when the data stops coming. The guide, with a prompt for your agent:
-[docs/scheduled-dashboard.md](docs/scheduled-dashboard.md). Example: [`examples/scheduled-dashboard`](examples/scheduled-dashboard/spec.json).
+[docs/scheduled-dashboard.md](docs/scheduled-dashboard.md). Example: [`examples/scheduled-dashboard`](examples/scheduled-dashboard/spec.json),
+rebuilt every day as a [live demo](https://trieungoctam.github.io/product-chart-skill/).
 
 ## Repository layout
 

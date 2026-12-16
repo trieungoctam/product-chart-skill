@@ -26,7 +26,8 @@
   <a href="#agent-hỗ-trợ">Agent hỗ trợ</a> ·
   <a href="#cách-dùng">Cách dùng</a> ·
   <a href="#phát-triển">Phát triển</a> ·
-  <a href="#lộ-trình">Lộ trình</a>
+  <a href="#lộ-trình">Lộ trình</a> ·
+  <a href="https://trieungoctam.github.io/product-chart-skill/">Demo dashboard chạy thật</a>
 </p>
 
 ## Vì sao cần bộ skill này
@@ -288,7 +289,7 @@ python3 skills/scheduled-dashboard/scripts/init.py --target duong/dan/toi/repo -
 
 Trang ghi rõ giờ cập nhật, đặt thẻ "Điều gì thay đổi và vì sao" lên đầu, và lần chạy báo lỗi thay vì
 đăng số cũ khi dữ liệu ngừng về. Hướng dẫn kèm prompt cho agent: [docs/scheduled-dashboard.vi.md](docs/scheduled-dashboard.vi.md).
-Ví dụ: [`examples/scheduled-dashboard`](examples/scheduled-dashboard/spec.json).
+Ví dụ: [`examples/scheduled-dashboard`](examples/scheduled-dashboard/spec.json), dựng lại mỗi ngày thành [demo chạy thật](https://trieungoctam.github.io/product-chart-skill/).
 
 ## Cấu trúc repo
 

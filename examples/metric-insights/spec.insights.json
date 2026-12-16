@@ -24,7 +24,7 @@
       "days": 1,
       "value": 2398.96,
       "expected": 1741.51,
-      "change": 0.3775,
+      "change": 0.377517,
       "z": 18.2,
       "title": "Study hours up 38% on Nov 21",
       "detail": "Expected about 1,742, actual 2,399. The normal range comes from the same weekday in the 4 weeks before. Most of it comes from Minutes per lesson (+35%), which explains 98% of the move.",
@@ -32,12 +32,12 @@
        {
         "id": "hrs",
         "name": "Study hours",
-        "change": 0.3775
+        "change": 0.377517
        },
        {
         "id": "mins",
         "name": "Minutes per lesson",
-        "change": 0.3529,
+        "change": 0.352915,
         "share": 0.98
        }
       ],
@@ -50,7 +50,7 @@
       "metric": "Sign up to purchase",
       "source": "Sign up to purchase",
       "step": "Start Checkout",
-      "change": -0.3054,
+      "change": -0.305382,
       "value": 0.2501,
       "previous": 0.36,
       "title": "Conversion from Complete Lesson to Start Checkout down 31%",
@@ -62,7 +62,7 @@
        },
        {
         "name": "Start Checkout",
-        "change": -0.3054
+        "change": -0.305382
        }
       ]
      },
@@ -76,7 +76,7 @@
       "days": 7,
       "value": 1704.2871,
       "expected": 2099.5679,
-      "change": -0.1883,
+      "change": -0.188268,
       "z": -6.5,
       "title": "Study hours down 19% from Dec 7 to Dec 13",
       "detail": "Expected about 2,100, actual 1,704. The normal range comes from the same weekday in the 4 weeks before. Most of it comes from Returning learners (−23%), which explains 99% of the move.",
@@ -84,18 +84,18 @@
        {
         "id": "hrs",
         "name": "Study hours",
-        "change": -0.1883
+        "change": -0.188268
        },
        {
         "id": "dau",
         "name": "Active learners",
-        "change": -0.1832,
+        "change": -0.183214,
         "share": 0.993
        },
        {
         "id": "ret",
         "name": "Returning learners",
-        "change": -0.2328,
+        "change": -0.232754,
         "share": 1.003
        }
       ],
@@ -112,7 +112,7 @@
       "days": 7,
       "value": 26.3214,
       "expected": 31.0,
-      "change": -0.1509,
+      "change": -0.150922,
       "z": -20.6,
       "title": "30-day retention down 15% in the last 7 days",
       "detail": "Expected about 31, actual 26.3. The normal range comes from the same weekday in the 4 weeks before.",
@@ -129,7 +129,7 @@
       "days": 4,
       "value": 3.0461,
       "expected": 3.3094,
-      "change": -0.0796,
+      "change": -0.079576,
       "z": -9.5,
       "title": "Increase engagement down 8% 3 to 6 days ago",
       "detail": "Expected about 3.31, actual 3.05. The normal range comes from the same weekday in the 4 weeks before. The most likely driver in the KPI tree is 30-day retention (−15%, medium link). Links are not formulas, so check it.",
@@ -137,7 +137,7 @@
        {
         "id": "eng",
         "name": "Increase engagement",
-        "change": -0.0796
+        "change": -0.079576
        },
        {
         "id": "ret30",
@@ -159,7 +159,7 @@
       "days": 1,
       "value": 1586.53,
       "expected": 1790.87,
-      "change": -0.1141,
+      "change": -0.114101,
       "z": -5.7,
       "title": "Study hours down 11% on Nov 28",
       "detail": "Expected about 1,791, actual 1,587. The normal range comes from the same weekday in the 4 weeks before. Most of it comes from Activation rate (−55%), which explains 63% of the move. Lessons per learner adds 26%.",
@@ -167,24 +167,24 @@
        {
         "id": "hrs",
         "name": "Study hours",
-        "change": -0.1141
+        "change": -0.114101
        },
        {
         "id": "dau",
         "name": "Active learners",
-        "change": -0.0835,
+        "change": -0.083513,
         "share": 0.724
        },
        {
         "id": "newu",
         "name": "New active learners",
-        "change": -0.5501,
+        "change": -0.550143,
         "share": 0.874
        },
        {
         "id": "actr",
         "name": "Activation rate",
-        "change": -0.553,
+        "change": -0.553036,
         "share": 1.003
        }
       ],
@@ -197,7 +197,7 @@
       "metric": "Plan purchases",
       "source": "Plan purchases by platform",
       "segment": "Android",
-      "change": -0.0907,
+      "change": -0.090741,
       "value": 9820,
       "previous": 10800,
       "share": 1.122,
@@ -206,11 +206,11 @@
       "path": [
        {
         "name": "Plan purchases",
-        "change": -0.0907
+        "change": -0.090741
        },
        {
         "name": "Android",
-        "change": -0.2683,
+        "change": -0.268293,
         "share": 1.122
        }
       ]

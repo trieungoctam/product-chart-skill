@@ -16,6 +16,9 @@ What you get:
 - A weekly summary of those findings on the run's page, which you can also have posted as a GitHub issue.
 - A run that fails instead of publishing old numbers when your data stops arriving.
 
+Live demo: [trieungoctam.github.io/product-chart-skill](https://trieungoctam.github.io/product-chart-skill/), built every day
+from [`examples/scheduled-dashboard`](../examples/scheduled-dashboard/spec.json) with sample data.
+
 ## Set it up with your agent
 
 Paste this into Claude Code, Codex, Cursor or another agent, in your repository, and fill in the brackets:

@@ -17,6 +17,9 @@ Bạn có:
   thành issue trên GitHub.
 - Lần chạy báo lỗi thay vì đăng số cũ khi dữ liệu ngừng về.
 
+Demo chạy thật: [trieungoctam.github.io/product-chart-skill](https://trieungoctam.github.io/product-chart-skill/), dựng mỗi ngày
+từ [`examples/scheduled-dashboard`](../examples/scheduled-dashboard/spec.json) với dữ liệu mẫu (nhãn tiếng Anh).
+
 ## Cài bằng agent
 
 Dán đoạn dưới vào Claude Code, Codex, Cursor hoặc agent khác, mở trong repository của bạn, rồi điền

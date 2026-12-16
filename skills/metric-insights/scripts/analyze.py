@@ -207,7 +207,7 @@ def anomaly_finding(ctx, metric, unit, run, dates, n, source, metric_id=None):
         title = ctx.t["anom_title_run"].format(metric=metric, dir=ctx.dir(pct), pct=ctx.pct(abs(pct), signed=False), start=s, end=e)
     f = {"kind": "anomaly", "severity": severity_anom(pct, z), "metric": metric, "source": source,
          "start": dates[a] if dates else a, "end": dates[b] if dates else b, "days": b - a + 1, "to_end": b == n - 1,
-         "value": round(val, 4), "expected": round(exp, 4), "change": round(pct, 4), "z": round(z, 1),
+         "value": round(val, 4), "expected": round(exp, 4), "change": round(pct, 6), "z": round(z, 1),
          "title": title, "detail": ctx.t["anom_detail"].format(expected=ctx.num(exp, unit), value=ctx.num(val, unit)), "path": []}
     if metric_id:
         f["metricId"] = metric_id
@@ -221,7 +221,7 @@ def change_finding(ctx, metric, unit, value, previous, source, metric_id=None):
     if abs(pct) < ctx.min_change:
         return None
     f = {"kind": "change", "severity": severity_change(pct), "metric": metric, "source": source,
-         "value": round(value, 4), "previous": round(previous, 4), "change": round(pct, 4),
+         "value": round(value, 4), "previous": round(previous, 4), "change": round(pct, 6),
          "title": ctx.t["change_title"].format(metric=metric, dir=ctx.dir(pct), pct=ctx.pct(abs(pct), signed=False)),
          "detail": ctx.t["change_detail"].format(value=ctx.num(value, unit), previous=ctx.num(previous, unit)), "path": []}
     if metric_id:
@@ -276,7 +276,7 @@ def driver_path(ctx, root, actual, expected):
         top = max(same, key=lambda r: abs(r[1]))
         k, c, share = top
         ka, ke = actual[k["id"]], expected[k["id"]]
-        step = {"id": k["id"], "name": k.get("name", k["id"]), "change": round(ka / ke - 1, 4) if ke else 0, "share": round(share, 3)}
+        step = {"id": k["id"], "name": k.get("name", k["id"]), "change": round(ka / ke - 1, 6) if ke else 0, "share": round(share, 3)}
         path.append(step)
         if not notes:
             for r in sorted(same, key=lambda r: -abs(r[1])):
@@ -376,7 +376,7 @@ def analyze_kpi_tree(ctx, data, source):
         if not best:
             return []
         d = metrics[best[1]]
-        step = {"id": d["id"], "name": d.get("name", d["id"]), "change": round(change[d["id"]], 4), "strength": best[2]}
+        step = {"id": d["id"], "name": d.get("name", d["id"]), "change": round(change[d["id"]], 6), "strength": best[2]}
         return [step] + drivers(d["id"], sign, seen | {d["id"]})
 
     def add_driver(f, mid):
@@ -402,7 +402,7 @@ def analyze_kpi_tree(ctx, data, source):
         if mid in change and abs(change[mid]) >= ctx.min_change:
             pct = change[mid]
             f = {"kind": "change", "severity": severity_change(pct), "metric": name, "metricId": mid, "source": source,
-                 "change": round(pct, 4), "title": ctx.t["change_title"].format(metric=name, dir=ctx.dir(pct), pct=ctx.pct(abs(pct), signed=False)),
+                 "change": round(pct, 6), "title": ctx.t["change_title"].format(metric=name, dir=ctx.dir(pct), pct=ctx.pct(abs(pct), signed=False)),
                  "detail": "", "path": []}
             if m.get("value") is not None and m.get("previous") is not None:
                 f["value"], f["previous"] = m["value"], m["previous"]
@@ -470,10 +470,10 @@ def analyze_funnel(ctx, data, source):
             return []
         overall = (cnt[-1] / cnt[0]) / (prev[-1] / prev[0]) - 1 if cnt[0] else 0
         return [{"kind": "funnel", "severity": severity_change(rel), "metric": source, "source": source, "step": names[i],
-                 "change": round(rel, 4), "value": round(now, 4), "previous": round(before, 4),
+                 "change": round(rel, 6), "value": round(now, 4), "previous": round(before, 4),
                  "title": ctx.t["funnel_title"].format(a=names[i - 1], b=names[i], dir=ctx.dir(rel), pct=ctx.pct(abs(rel), signed=False)),
                  "detail": ctx.t["funnel_detail"].format(now=ctx.pct(now, signed=False), before=ctx.pct(before, signed=False), odir=ctx.dir(overall), opct=ctx.pct(abs(overall), signed=False)),
-                 "path": [{"name": names[i - 1], "change": None}, {"name": names[i], "change": round(rel, 4)}]}]
+                 "path": [{"name": names[i - 1], "change": None}, {"name": names[i], "change": round(rel, 6)}]}]
     worst = None
     for i in range(1, len(steps)):
         if not cnt[i - 1]:
@@ -484,7 +484,7 @@ def analyze_funnel(ctx, data, source):
     if not worst:
         return []
     lost, i = worst
-    return [{"kind": "funnel", "severity": "low", "metric": source, "source": source, "step": names[i], "change": round(-lost, 4),
+    return [{"kind": "funnel", "severity": "low", "metric": source, "source": source, "step": names[i], "change": round(-lost, 6),
              "title": ctx.t["funnel_drop_title"].format(a=names[i - 1], b=names[i]),
              "detail": ctx.t["funnel_drop_detail"].format(lost=ctx.pct(lost, signed=False), a=names[i - 1], b=names[i]), "path": []}]
 
@@ -521,10 +521,10 @@ def analyze_rows(ctx, data, source):
     metric = data.get("event") or source
     segpct = top["value"] / top["previous"] - 1 if top["previous"] else 0
     return [{"kind": "segment", "severity": severity_change(pct), "metric": metric, "source": source, "segment": top[key],
-             "change": round(pct, 4), "value": round(cur, 4), "previous": round(prev, 4), "share": round(share, 3),
+             "change": round(pct, 6), "value": round(cur, 4), "previous": round(prev, 4), "share": round(share, 3),
              "title": ctx.t["seg_title"].format(metric=metric, dir=ctx.dir(pct), pct=ctx.pct(abs(pct), signed=False), seg=top[key]),
              "detail": ctx.t["seg_detail"].format(seg=top[key], segdir=ctx.dir(segpct), segpct=ctx.pct(abs(segpct), signed=False), share=ctx.pct(min(max(share, 0), 1), signed=False)),
-             "path": [{"name": metric, "change": round(pct, 4)}, {"name": str(top[key]), "change": round(segpct, 4), "share": round(share, 3)}]}]
+             "path": [{"name": metric, "change": round(pct, 6)}, {"name": str(top[key]), "change": round(segpct, 6), "share": round(share, 3)}]}]
 
 
 def analyze_value(ctx, data, source, named=False):
