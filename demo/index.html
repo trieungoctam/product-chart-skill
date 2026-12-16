@@ -391,7 +391,7 @@ function segSeries(ev,dim,seg){const k=ev+'|'+dim+'|'+seg;if(memo.has(k))return 
 
 // ---------- state ----------
 const st={event:'App Open',filters:[],bd:'Platform',range:{preset:30,a:N-30,b:N-1},gran:'day',cmp:true};
-const PRESETS=[{k:7,l:'Last 7 days'},{k:30,l:'Last 30 days'},{k:90,l:'Last 90 days'},{k:'m',l:'This month'},{k:'pm',l:'Last month'}];
+const PRESETS=[{k:7,l:'Last 7 days'},{k:30,l:'Last 30 days'},{k:90,l:'Last 90 days'},{k:'m',l:'This month'},{k:'lm',l:'Last month'}];
 function idxOf(d){return DAYS.findIndex(x=>x.toDateString()===d.toDateString())}
 function setPreset(k){let a,b=N-1;if(typeof k==='number')a=N-k;else if(k==='m')a=idxOf(new Date(2026,11,1));else{a=idxOf(new Date(2026,10,1));b=idxOf(new Date(2026,10,30))}st.range={preset:k,a,b}}
 function factorExcept(dim){let f=1;for(const fl of st.filters){if(fl.dim===dim)continue;f*=fl.values.reduce((s,v)=>s+DIMS[fl.dim][v],0)}return f}

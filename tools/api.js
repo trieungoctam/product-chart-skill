@@ -11,11 +11,11 @@ function __revive(v){if(typeof v==='string'&&ISO.test(v)){const d=new Date(v.len
 function __plain(v){return JSON.parse(JSON.stringify(v,function(k,x){const r=this[k];return r instanceof Date?r.getFullYear()+'-'+String(r.getMonth()+1).padStart(2,'0')+'-'+String(r.getDate()).padStart(2,'0'):x}))}
 function __note(c,note){if(note===undefined)return;const ps=[...c.plot.querySelectorAll('p.q')];if(note===false){ps.forEach(p=>p.remove());return}
  if(ps.length)ps[ps.length-1].textContent=note;else{const p=document.createElement('p');p.className='q';p.style.marginTop='8px';p.textContent=note;c.plot.appendChild(p)}}
-function mount(target,opts){opts=opts||{};const host=typeof target==='string'?document.querySelector(target):target;if(!host)throw new Error('PMCharts.mount: target not found');
- const spec=__spec(opts.chart);if(!spec)throw new Error('PMCharts.mount: unknown chart "'+opts.chart+'". Known: '+__names().join(', '));
+function mount(target,opts){opts=opts||{};const host=typeof target==='string'?document.querySelector(target):target;if(!host)throw new Error('ProductCharts.mount: target not found');
+ const spec=__spec(opts.chart);if(!spec)throw new Error('ProductCharts.mount: unknown chart "'+opts.chart+'". Known: '+__names().join(', '));
  let custom=opts.data!==undefined;let data=custom?__revive(opts.data):null;
  const title=opts.title!==undefined?opts.title:(custom?'':spec.title);const q=opts.question!==undefined?opts.question:(custom?'':spec.q);
- host.classList.add('pmc');const card=document.createElement('article');card.className='card pmc-card'+(opts.frame===false?' pmc-bare':'');card.dataset.chart=opts.chart;
+ host.classList.add('pchart');const card=document.createElement('article');card.className='card pchart-card'+(opts.frame===false?' pchart-bare':'');card.dataset.chart=opts.chart;
  card.innerHTML=`${title?`<div class="hd"><h3>${esc(title)}</h3></div>`:''}${q?`<p class="q">${esc(q)}</p>`:''}<div class="legend" hidden></div><div class="plot"></div>`;
  if(opts.append!==true)host.innerHTML='';host.appendChild(card);
  const c={...spec,el:card,plot:card.querySelector('.plot'),leg:card.querySelector('.legend'),pre:null,h:opts.height||spec.h,title:title||spec.title};
@@ -23,12 +23,12 @@ function mount(target,opts){opts=opts||{};const host=typeof target==='string'?do
  const run=()=>{const keep=st.cmp;st.cmp=opts.compare!==undefined?!!opts.compare:(custom?__hasPrev(data,0):true);try{draw(c)}finally{st.cmp=keep}__note(c,note);if(opts.onRender)opts.onRender(card)};
  let raf=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(run)});ro.observe(c.plot);run();
  const h={el:card,update(d){data=__revive(d);custom=true;run()},redraw:run,destroy(){ro.disconnect();__mounts.delete(h);card.remove()}};__mounts.add(h);return h}
-function mountAll(root){root=root||document;const out=[];root.querySelectorAll('[data-pm-chart]').forEach(el=>{if(el.__pmc)return;let data;const s=el.querySelector('script[type="application/json"]');
- if(s)data=JSON.parse(s.textContent);else if(el.dataset.pmData)data=JSON.parse(el.dataset.pmData);
- const o={chart:el.dataset.pmChart,data};if(el.dataset.pmTitle!==undefined)o.title=el.dataset.pmTitle;if(el.dataset.pmQuestion!==undefined)o.question=el.dataset.pmQuestion;if(el.dataset.pmNote!==undefined)o.note=el.dataset.pmNote;if(el.dataset.pmHeight)o.height=+el.dataset.pmHeight;if(el.dataset.pmCompare!==undefined)o.compare=el.dataset.pmCompare!=='false';
- el.__pmc=mount(el,o);out.push(el.__pmc)});return out}
+function mountAll(root){root=root||document;const out=[];root.querySelectorAll('[data-pchart]').forEach(el=>{if(el.__pchart)return;let data;const s=el.querySelector('script[type="application/json"]');
+ if(s)data=JSON.parse(s.textContent);else if(el.dataset.pchartData)data=JSON.parse(el.dataset.pchartData);
+ const o={chart:el.dataset.pchart,data};if(el.dataset.pchartTitle!==undefined)o.title=el.dataset.pchartTitle;if(el.dataset.pchartQuestion!==undefined)o.question=el.dataset.pchartQuestion;if(el.dataset.pchartNote!==undefined)o.note=el.dataset.pchartNote;if(el.dataset.pchartHeight)o.height=+el.dataset.pchartHeight;if(el.dataset.pchartCompare!==undefined)o.compare=el.dataset.pchartCompare!=='false';
+ el.__pchart=mount(el,o);out.push(el.__pchart)});return out}
 function list(){return __names().map(n=>{const s=__spec(n);return {name:n,title:s&&s.title,question:s&&s.q,shape:s&&s.shape,kind:s&&KIND[s.id]||(n==='metric-tree'?'Cây chỉ số':undefined)}})}
-function sample(name){const s=__spec(name);if(!s)throw new Error('PMCharts.sample: unknown chart "'+name+'"');return __plain(s.data())}
+function sample(name){const s=__spec(name);if(!s)throw new Error('ProductCharts.sample: unknown chart "'+name+'"');return __plain(s.data())}
 function setTheme(t){const r=document.documentElement;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;__mounts.forEach(m=>m.redraw())}
-global.PMCharts={version:'0.1.0',mount,mountAll,list,sample,setTheme,names:__names};
+global.ProductCharts={version:'0.1.0',mount,mountAll,list,sample,setTheme,names:__names};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>mountAll());else setTimeout(()=>mountAll(),0);

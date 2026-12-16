@@ -1,7 +1,7 @@
 // Example: a small dashboard with the React wrapper. Works in any React 18+ app (Vite, Next.js client component, CRA).
-// Copy skills/pm-charts/assets/ into your project (for example src/pm-charts/) and fix the import path.
+// Copy skills/product-charts/assets/ into your project (for example src/product-charts/) and fix the import path.
 import { useState } from 'react';
-import { PmChart, PmGrid } from '../../skills/pm-charts/assets/react/PmChart';
+import { ProductChart, ProductChartGrid } from '../../skills/product-charts/assets/react/ProductChart';
 
 const dates = Array.from({ length: 14 }, (_, i) => `2026-12-${String(i + 1).padStart(2, '0')}`);
 const wave = (base: number, k: number) => dates.map((_, i) => Math.round(base * (1 + 0.08 * Math.sin(i / 2 + k))));
@@ -26,13 +26,13 @@ export default function App() {
   return (
     <main style={{ maxWidth: 1200, margin: '0 auto', padding: 24 }}>
       <button onClick={() => setWeek(w => w + 1)}>Next week</button>
-      <PmGrid>
-        <PmChart chart="kpi-card" span={4} title="New signups" data={signups} />
-        <PmChart chart="donut" span={8} title="Share by platform"
+      <ProductChartGrid>
+        <ProductChart chart="kpi-card" span={4} title="New signups" data={signups} />
+        <ProductChart chart="donut" span={8} title="Share by platform"
           data={[{ name: 'iOS', value: 128000 }, { name: 'Android', value: 109000 }, { name: 'Web', value: 45000 }]} />
-        <PmChart chart="line" span={12} title="Daily active users by platform" question="Is growth coming from every platform?" data={trend} />
-        <PmChart chart="funnel" span={12} title="Signup to paid" data={funnel} />
-      </PmGrid>
+        <ProductChart chart="line" span={12} title="Daily active users by platform" question="Is growth coming from every platform?" data={trend} />
+        <ProductChart chart="funnel" span={12} title="Signup to paid" data={funnel} />
+      </ProductChartGrid>
     </main>
   );
 }

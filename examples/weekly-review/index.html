@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Weekly product review</title>
-<style>/*! pm-charts styles | MIT License | built by tools/build_runtime.py */
+<style>/*! product-charts styles | MIT License | built by tools/build_runtime.py */
 :root{color-scheme:light;--bg:#e7e4df;--panel:#ffffff;--panel2:#f4f2ee;--ink:#191919;--ink2:#5e5e5e;--line:#dcd8d1;--grid:#e9e7e3;--axis:#c2c2c2;--acc:#c8371e;--accbg:#f7e3dd;--up:#006c10;--down:#b3261e;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;--drop:#b9b4ac;--neutral:#9a958d;--b1:#f3f1ed;--b2:#e6e3de;--b3:#d6d2cb}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171513;--panel:#211e1b;--panel2:#2a2622;--ink:#efefef;--ink2:#a3a09b;--line:#35312c;--grid:#302c28;--axis:#4a4641;--acc:#e8603f;--accbg:#3a221c;--up:#53c556;--down:#f07b7b;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--drop:#57524b;--neutral:#6f6a63;--b1:#2b2723;--b2:#36322d;--b3:#433e38}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#171513;--panel:#211e1b;--panel2:#2a2622;--ink:#efefef;--ink2:#a3a09b;--line:#35312c;--grid:#302c28;--axis:#4a4641;--acc:#e8603f;--accbg:#3a221c;--up:#53c556;--down:#f07b7b;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--drop:#57524b;--neutral:#6f6a63;--b1:#2b2723;--b2:#36322d;--b3:#433e38}
-.pmc *{box-sizing:border-box;min-width:0}
-.pmc pre,.scroll{overflow-x:auto}
-.pmc code{overflow-wrap:anywhere}
+.pchart *{box-sizing:border-box;min-width:0}
+.pchart pre,.scroll{overflow-x:auto}
+.pchart code{overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.pmc button,.pmc input{font:inherit;color:inherit}
-.pmc :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pchart button,.pchart input{font:inherit;color:inherit}
+.pchart :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;background:var(--bg);z-index:20;border-bottom:1px solid var(--line)}
 .ctl{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:15px}
 .ctl:hover{border-color:var(--ink2)}
@@ -54,18 +54,18 @@
 .plot{position:relative;width:100%}
 .plot svg{display:block;width:100%;overflow:visible}
 .plot text{font-size:12px;fill:var(--ink2);font-variant-numeric:tabular-nums}
-.pmc details{font-size:13px;color:var(--ink2);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
-.pmc details summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
-.pmc details pre{margin:6px 0 4px;background:var(--panel2);padding:10px;border-radius:8px;font-size:12px;line-height:1.45;max-height:240px;color:var(--ink)}
+.pchart details{font-size:13px;color:var(--ink2);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.pchart details summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.pchart details pre{margin:6px 0 4px;background:var(--panel2);padding:10px;border-radius:8px;font-size:12px;line-height:1.45;max-height:240px;color:var(--ink)}
 .kpi .v{font-size:34px;font-weight:700;line-height:1.05;margin-top:2px}
 .kpi .d{font-size:14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .up{color:var(--up)}
 .down{color:var(--down)}
 .big{font-size:clamp(48px,7vw,72px);font-weight:700;line-height:1;margin:18px 0 6px}
-.pmc table{border-collapse:collapse;width:100%;font-size:14px}
-.pmc th{font-weight:500;color:var(--ink2);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
-.pmc td{padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.pmc td.n,.pmc th.n{text-align:right}
+.pchart table{border-collapse:collapse;width:100%;font-size:14px}
+.pchart th{font-weight:500;color:var(--ink2);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.pchart td{padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pchart td.n,.pchart th.n{text-align:right}
 .inbar{position:relative;height:8px;border-radius:4px;background:var(--panel2);min-width:60px}
 .inbar span{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--s1)}
 .ret td{padding:0;border:2px solid var(--panel);text-align:center;font-size:13px;height:34px;min-width:52px}
@@ -278,41 +278,41 @@ body.lock{overflow:hidden}
 .mc-bar i[style*="--neutral"] b,.mc-bar i[style*="--s4"] b{color:#0b0b0b}
 .mc-sum{font-size:13px;text-align:right;font-weight:600}
 @media (max-width:599px){.mc-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.mc-bar{grid-column:1/-1;grid-row:2}.mc-sum{grid-row:1;grid-column:2}}
-/* ---- pm-charts additions (tools/extra.css) ---- */
-.pmc,.tip,.pop{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
-.pmc,.pmc *,.tip,.pop,.pop *{box-sizing:border-box;min-width:0}
-.pmc button,.pmc input,.pop button,.pop input{font:inherit;color:inherit}
-.pmc-card{height:100%}
-.pmc-card.pmc-bare{background:none;border:0;padding:0;box-shadow:none}
-.pmc-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.pmc-grid>.pmc{grid-column:span 6}.pmc-grid>.pmc.span-3{grid-column:span 3}.pmc-grid>.pmc.span-4{grid-column:span 4}.pmc-grid>.pmc.span-5{grid-column:span 5}.pmc-grid>.pmc.span-7{grid-column:span 7}.pmc-grid>.pmc.span-8{grid-column:span 8}.pmc-grid>.pmc.span-12{grid-column:span 12}
-@media (max-width:1023px){.pmc-grid>.pmc,.pmc-grid>.pmc.span-3,.pmc-grid>.pmc.span-4,.pmc-grid>.pmc.span-5,.pmc-grid>.pmc.span-7{grid-column:span 6}.pmc-grid>.pmc.span-8,.pmc-grid>.pmc.span-12{grid-column:span 12}}
-@media (max-width:599px){.pmc-grid{gap:12px}.pmc-grid>.pmc,.pmc-grid>.pmc[class*=span-]{grid-column:span 12}.pmc .card{padding:16px 16px 10px}}
+/* ---- product-charts additions (tools/extra.css) ---- */
+.pchart,.tip,.pop{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+.pchart,.pchart *,.tip,.pop,.pop *{box-sizing:border-box;min-width:0}
+.pchart button,.pchart input,.pop button,.pop input{font:inherit;color:inherit}
+.pchart-card{height:100%}
+.pchart-card.pchart-bare{background:none;border:0;padding:0;box-shadow:none}
+.pchart-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.pchart-grid>.pchart{grid-column:span 6}.pchart-grid>.pchart.span-3{grid-column:span 3}.pchart-grid>.pchart.span-4{grid-column:span 4}.pchart-grid>.pchart.span-5{grid-column:span 5}.pchart-grid>.pchart.span-7{grid-column:span 7}.pchart-grid>.pchart.span-8{grid-column:span 8}.pchart-grid>.pchart.span-12{grid-column:span 12}
+@media (max-width:1023px){.pchart-grid>.pchart,.pchart-grid>.pchart.span-3,.pchart-grid>.pchart.span-4,.pchart-grid>.pchart.span-5,.pchart-grid>.pchart.span-7{grid-column:span 6}.pchart-grid>.pchart.span-8,.pchart-grid>.pchart.span-12{grid-column:span 12}}
+@media (max-width:599px){.pchart-grid{gap:12px}.pchart-grid>.pchart,.pchart-grid>.pchart[class*=span-]{grid-column:span 12}.pchart .card{padding:16px 16px 10px}}
 
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.pmc-page{max-width:1240px;margin:0 auto;padding:28px 20px 48px}
-.pmc-head h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px}.pmc-head p{margin:0 0 20px;color:var(--ink2)}
-@media (max-width:599px){.pmc-page{padding:18px 12px 32px}}
+.pchart-page{max-width:1240px;margin:0 auto;padding:28px 20px 48px}
+.pchart-head h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px}.pchart-head p{margin:0 0 20px;color:var(--ink2)}
+@media (max-width:599px){.pchart-page{padding:18px 12px 32px}}
 </style>
 </head>
 <body>
-<main class="pmc-page">
-<header class="pmc-head"><h1>Weekly product review</h1><p>Learning app, 16 Nov to 13 Dec 2026 (example data)</p></header>
-<div class="pmc-grid">
-<div class="pmc span-3" data-pm-chart="kpi-card" data-pm-title="Daily active users"><script type="application/json">{"label": "Avg per day", "display": "9.4K", "cur": 263000, "prev": 241000, "spark": [9202, 9932, 10403, 9579, 8842, 10582, 10408, 9473, 10571, 10423, 10021, 8992, 10528, 10262, 9441, 10536, 10641, 10123, 9253, 10518, 10386, 9802, 10604, 10981, 10257, 9037, 11080, 10653]}</script></div>
-<div class="pmc span-3" data-pm-chart="kpi-card" data-pm-title="New signups"><script type="application/json">{"label": "Last 28 days", "display": "6,120", "cur": 6120, "prev": 5890, "spark": [218, 253, 253, 242, 206, 247, 247, 218, 247, 266, 237, 206, 250, 247, 237, 252, 258, 238, 231, 263, 253, 228, 252, 261, 255, 220, 260, 264]}</script></div>
-<div class="pmc span-3" data-pm-chart="kpi-card" data-pm-title="Lessons completed"><script type="application/json">{"label": "Last 28 days", "display": "48.2K", "cur": 48200, "prev": 44900, "spark": [1663, 1949, 1866, 1811, 1659, 1919, 1965, 1722, 1863, 1934, 1764, 1633, 1921, 1976, 1800, 1926, 1904, 1821, 1632, 1941, 1905, 1831, 1900, 1932, 1946, 1705, 2081, 1956]}</script></div>
-<div class="pmc span-3" data-pm-chart="kpi-card" data-pm-title="Paid conversions"><script type="application/json">{"label": "Last 28 days", "display": "402", "cur": 402, "prev": 431, "spark": [16, 18, 18, 17, 14, 17, 17, 16, 18, 19, 16, 14, 18, 17, 15, 17, 18, 16, 13, 18, 18, 14, 18, 18, 16, 12, 18, 16]}</script></div>
-<div class="pmc span-8" data-pm-chart="line" data-pm-title="Daily active users by platform" data-pm-question="Is growth coming from every platform?"><script type="application/json">{"dates": ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"], "series": [{"name": "iOS", "values": [4112, 4471, 4677, 4338, 3887, 4715, 4802, 4384, 4775, 4703, 4549, 4041, 4722, 4616, 4273, 4913, 4989, 4723, 4299, 4813, 4768, 4494, 4932, 5082, 4832, 4145, 5035, 4972]}, {"name": "Android", "values": [3602, 3845, 4015, 3687, 3565, 4144, 3980, 3589, 4094, 4088, 3954, 3586, 4089, 3988, 3718, 4005, 4017, 3837, 3621, 4004, 3930, 3770, 4008, 4167, 3928, 3534, 4316, 4017]}, {"name": "Web", "values": [1488, 1616, 1711, 1554, 1390, 1723, 1626, 1500, 1702, 1632, 1518, 1365, 1717, 1658, 1450, 1618, 1635, 1563, 1333, 1701, 1688, 1538, 1664, 1732, 1497, 1358, 1729, 1664]}]}</script></div>
-<div class="pmc span-4" data-pm-chart="donut" data-pm-title="Share by platform"><script type="application/json">[{"name": "iOS", "value": 129062}, {"name": "Android", "value": 109098}, {"name": "Web", "value": 44370}]</script></div>
-<div class="pmc span-12" data-pm-chart="funnel" data-pm-title="Signup to paid" data-pm-question="Where do new users drop?"><script type="application/json">{"steps": [{"name": "Sign up", "count": 6120, "time": ""}, {"name": "First lesson", "count": 4290, "time": "6 min"}, {"name": "Lesson done", "count": 2710, "time": "1.4 h"}, {"name": "Checkout", "count": 930, "time": "2.1 days"}, {"name": "Paid", "count": 402, "time": "15 min"}]}</script></div>
-<div class="pmc span-12" data-pm-chart="mece-funnel" data-pm-title="Where each step&#x27;s users went" data-pm-note="Every user lands in exactly one group, so each bar adds up to 100%."><script type="application/json">{"window": "7 days", "steps": [{"name": "Sign up", "next": "First lesson", "entered": 6120, "buckets": [{"key": "next", "name": "Went on", "count": 4290}, {"key": "wait", "name": "Still within 7 days", "count": 210}, {"key": "idle", "name": "Active, not this step", "count": 690}, {"key": "gone", "name": "Did not come back", "count": 930}]}, {"name": "First lesson", "next": "Lesson done", "entered": 4290, "buckets": [{"key": "next", "name": "Went on", "count": 2710}, {"key": "wait", "name": "Still within 7 days", "count": 160}, {"key": "idle", "name": "Active, not this step", "count": 820}, {"key": "gone", "name": "Did not come back", "count": 600}]}, {"name": "Lesson done", "next": "Checkout", "entered": 2710, "buckets": [{"key": "next", "name": "Went on", "count": 930}, {"key": "wait", "name": "Still within 7 days", "count": 380}, {"key": "idle", "name": "Active, not this step", "count": 910}, {"key": "gone", "name": "Did not come back", "count": 490}]}, {"name": "Checkout", "next": "Paid", "entered": 930, "buckets": [{"key": "next", "name": "Went on", "count": 402}, {"key": "wait", "name": "Still within 7 days", "count": 61}, {"key": "idle", "name": "Active, not this step", "count": 190}, {"key": "gone", "name": "Did not come back", "count": 277}]}, {"name": "Paid", "entered": 402, "buckets": [{"key": "done", "name": "Finished", "count": 402}]}]}</script></div>
-<div class="pmc span-12" data-pm-chart="retention-grid" data-pm-title="Weekly retention by signup cohort" data-pm-note="Sample data: replace with your cohorts."></div>
-<div class="pmc span-6" data-pm-chart="pareto" data-pm-title="Why people cancel" data-pm-note="3 reasons cover about 80% of cancellations."><script type="application/json">{"question": "Cancellation survey", "rows": [{"name": "No time to study", "count": 118, "cumulative": 36.9}, {"name": "Too expensive", "count": 84, "cumulative": 63.1}, {"name": "Course not a fit", "count": 52, "cumulative": 79.4}, {"name": "App bugs", "count": 31, "cumulative": 89.1}, {"name": "Switched app", "count": 22, "cumulative": 95.9}, {"name": "Other", "count": 13, "cumulative": 100.0}]}</script></div>
-<div class="pmc span-6" data-pm-chart="experiment" data-pm-title="Pricing page test"><script type="application/json">{"name": "Pricing page", "metric": "Paid conversion", "confidence": 95, "variants": [{"name": "Control", "users": 4100, "rate": 5.2, "control": true}, {"name": "Annual plan first", "users": 4080, "rate": 6.1, "lift": 17.3, "lo": 4.1, "hi": 30.5}, {"name": "Free trial badge", "users": 4120, "rate": 5.4, "lift": 3.8, "lo": -7.9, "hi": 15.5}]}</script></div>
+<main class="pchart-page">
+<header class="pchart-head"><h1>Weekly product review</h1><p>Learning app, 16 Nov to 13 Dec 2026 (example data)</p></header>
+<div class="pchart-grid">
+<div class="pchart span-3" data-pchart="kpi-card" data-pchart-title="Daily active users"><script type="application/json">{"label": "Avg per day", "display": "9.4K", "cur": 263000, "prev": 241000, "spark": [9202, 9932, 10403, 9579, 8842, 10582, 10408, 9473, 10571, 10423, 10021, 8992, 10528, 10262, 9441, 10536, 10641, 10123, 9253, 10518, 10386, 9802, 10604, 10981, 10257, 9037, 11080, 10653]}</script></div>
+<div class="pchart span-3" data-pchart="kpi-card" data-pchart-title="New signups"><script type="application/json">{"label": "Last 28 days", "display": "6,120", "cur": 6120, "prev": 5890, "spark": [218, 253, 253, 242, 206, 247, 247, 218, 247, 266, 237, 206, 250, 247, 237, 252, 258, 238, 231, 263, 253, 228, 252, 261, 255, 220, 260, 264]}</script></div>
+<div class="pchart span-3" data-pchart="kpi-card" data-pchart-title="Lessons completed"><script type="application/json">{"label": "Last 28 days", "display": "48.2K", "cur": 48200, "prev": 44900, "spark": [1663, 1949, 1866, 1811, 1659, 1919, 1965, 1722, 1863, 1934, 1764, 1633, 1921, 1976, 1800, 1926, 1904, 1821, 1632, 1941, 1905, 1831, 1900, 1932, 1946, 1705, 2081, 1956]}</script></div>
+<div class="pchart span-3" data-pchart="kpi-card" data-pchart-title="Paid conversions"><script type="application/json">{"label": "Last 28 days", "display": "402", "cur": 402, "prev": 431, "spark": [16, 18, 18, 17, 14, 17, 17, 16, 18, 19, 16, 14, 18, 17, 15, 17, 18, 16, 13, 18, 18, 14, 18, 18, 16, 12, 18, 16]}</script></div>
+<div class="pchart span-8" data-pchart="line" data-pchart-title="Daily active users by platform" data-pchart-question="Is growth coming from every platform?"><script type="application/json">{"dates": ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"], "series": [{"name": "iOS", "values": [4112, 4471, 4677, 4338, 3887, 4715, 4802, 4384, 4775, 4703, 4549, 4041, 4722, 4616, 4273, 4913, 4989, 4723, 4299, 4813, 4768, 4494, 4932, 5082, 4832, 4145, 5035, 4972]}, {"name": "Android", "values": [3602, 3845, 4015, 3687, 3565, 4144, 3980, 3589, 4094, 4088, 3954, 3586, 4089, 3988, 3718, 4005, 4017, 3837, 3621, 4004, 3930, 3770, 4008, 4167, 3928, 3534, 4316, 4017]}, {"name": "Web", "values": [1488, 1616, 1711, 1554, 1390, 1723, 1626, 1500, 1702, 1632, 1518, 1365, 1717, 1658, 1450, 1618, 1635, 1563, 1333, 1701, 1688, 1538, 1664, 1732, 1497, 1358, 1729, 1664]}]}</script></div>
+<div class="pchart span-4" data-pchart="donut" data-pchart-title="Share by platform"><script type="application/json">[{"name": "iOS", "value": 129062}, {"name": "Android", "value": 109098}, {"name": "Web", "value": 44370}]</script></div>
+<div class="pchart span-12" data-pchart="funnel" data-pchart-title="Signup to paid" data-pchart-question="Where do new users drop?"><script type="application/json">{"steps": [{"name": "Sign up", "count": 6120, "time": ""}, {"name": "First lesson", "count": 4290, "time": "6 min"}, {"name": "Lesson done", "count": 2710, "time": "1.4 h"}, {"name": "Checkout", "count": 930, "time": "2.1 days"}, {"name": "Paid", "count": 402, "time": "15 min"}]}</script></div>
+<div class="pchart span-12" data-pchart="mece-funnel" data-pchart-title="Where each step&#x27;s users went" data-pchart-note="Every user lands in exactly one group, so each bar adds up to 100%."><script type="application/json">{"window": "7 days", "steps": [{"name": "Sign up", "next": "First lesson", "entered": 6120, "buckets": [{"key": "next", "name": "Went on", "count": 4290}, {"key": "wait", "name": "Still within 7 days", "count": 210}, {"key": "idle", "name": "Active, not this step", "count": 690}, {"key": "gone", "name": "Did not come back", "count": 930}]}, {"name": "First lesson", "next": "Lesson done", "entered": 4290, "buckets": [{"key": "next", "name": "Went on", "count": 2710}, {"key": "wait", "name": "Still within 7 days", "count": 160}, {"key": "idle", "name": "Active, not this step", "count": 820}, {"key": "gone", "name": "Did not come back", "count": 600}]}, {"name": "Lesson done", "next": "Checkout", "entered": 2710, "buckets": [{"key": "next", "name": "Went on", "count": 930}, {"key": "wait", "name": "Still within 7 days", "count": 380}, {"key": "idle", "name": "Active, not this step", "count": 910}, {"key": "gone", "name": "Did not come back", "count": 490}]}, {"name": "Checkout", "next": "Paid", "entered": 930, "buckets": [{"key": "next", "name": "Went on", "count": 402}, {"key": "wait", "name": "Still within 7 days", "count": 61}, {"key": "idle", "name": "Active, not this step", "count": 190}, {"key": "gone", "name": "Did not come back", "count": 277}]}, {"name": "Paid", "entered": 402, "buckets": [{"key": "done", "name": "Finished", "count": 402}]}]}</script></div>
+<div class="pchart span-12" data-pchart="retention-grid" data-pchart-title="Weekly retention by signup cohort" data-pchart-note="Sample data: replace with your cohorts."></div>
+<div class="pchart span-6" data-pchart="pareto" data-pchart-title="Why people cancel" data-pchart-note="3 reasons cover about 80% of cancellations."><script type="application/json">{"question": "Cancellation survey", "rows": [{"name": "No time to study", "count": 118, "cumulative": 36.9}, {"name": "Too expensive", "count": 84, "cumulative": 63.1}, {"name": "Course not a fit", "count": 52, "cumulative": 79.4}, {"name": "App bugs", "count": 31, "cumulative": 89.1}, {"name": "Switched app", "count": 22, "cumulative": 95.9}, {"name": "Other", "count": 13, "cumulative": 100.0}]}</script></div>
+<div class="pchart span-6" data-pchart="experiment" data-pchart-title="Pricing page test"><script type="application/json">{"name": "Pricing page", "metric": "Paid conversion", "confidence": 95, "variants": [{"name": "Control", "users": 4100, "rate": 5.2, "control": true}, {"name": "Annual plan first", "users": 4080, "rate": 6.1, "lift": 17.3, "lo": 4.1, "hi": 30.5}, {"name": "Free trial badge", "users": 4120, "rate": 5.4, "lift": 3.8, "lo": -7.9, "hi": 15.5}]}</script></div>
 </div>
 </main>
-<script>/*! pm-charts runtime (en) | MIT License | built by tools/build_runtime.py */
+<script>/*! product-charts runtime (en) | MIT License | built by tools/build_runtime.py */
 (function(global){'use strict';
 if(typeof document==='undefined'){return}
 function __el(id,cls){let e=document.getElementById(id);if(!e){e=document.createElement('div');e.id=id;e.className=cls;e.style.display='none';(document.body||document.documentElement).appendChild(e)}return e}
@@ -356,7 +356,7 @@ function segSeries(ev,dim,seg){const k=ev+'|'+dim+'|'+seg;if(memo.has(k))return 
 
 // ---------- state ----------
 const st={event:'App Open',filters:[],bd:'Platform',range:{preset:30,a:N-30,b:N-1},gran:'day',cmp:true};
-const PRESETS=[{k:7,l:'Last 7 days'},{k:30,l:'Last 30 days'},{k:90,l:'Last 90 days'},{k:'m',l:'This month'},{k:'pm',l:'Last month'}];
+const PRESETS=[{k:7,l:'Last 7 days'},{k:30,l:'Last 30 days'},{k:90,l:'Last 90 days'},{k:'m',l:'This month'},{k:'lm',l:'Last month'}];
 function idxOf(d){return DAYS.findIndex(x=>x.toDateString()===d.toDateString())}
 function setPreset(k){let a,b=N-1;if(typeof k==='number')a=N-k;else if(k==='m')a=idxOf(new Date(2026,11,1));else{a=idxOf(new Date(2026,10,1));b=idxOf(new Date(2026,10,30))}st.range={preset:k,a,b}}
 function factorExcept(dim){let f=1;for(const fl of st.filters){if(fl.dim===dim)continue;f*=fl.values.reduce((s,v)=>s+DIMS[fl.dim][v],0)}return f}
@@ -1061,11 +1061,11 @@ function __revive(v){if(typeof v==='string'&&ISO.test(v)){const d=new Date(v.len
 function __plain(v){return JSON.parse(JSON.stringify(v,function(k,x){const r=this[k];return r instanceof Date?r.getFullYear()+'-'+String(r.getMonth()+1).padStart(2,'0')+'-'+String(r.getDate()).padStart(2,'0'):x}))}
 function __note(c,note){if(note===undefined)return;const ps=[...c.plot.querySelectorAll('p.q')];if(note===false){ps.forEach(p=>p.remove());return}
  if(ps.length)ps[ps.length-1].textContent=note;else{const p=document.createElement('p');p.className='q';p.style.marginTop='8px';p.textContent=note;c.plot.appendChild(p)}}
-function mount(target,opts){opts=opts||{};const host=typeof target==='string'?document.querySelector(target):target;if(!host)throw new Error('PMCharts.mount: target not found');
- const spec=__spec(opts.chart);if(!spec)throw new Error('PMCharts.mount: unknown chart "'+opts.chart+'". Known: '+__names().join(', '));
+function mount(target,opts){opts=opts||{};const host=typeof target==='string'?document.querySelector(target):target;if(!host)throw new Error('ProductCharts.mount: target not found');
+ const spec=__spec(opts.chart);if(!spec)throw new Error('ProductCharts.mount: unknown chart "'+opts.chart+'". Known: '+__names().join(', '));
  let custom=opts.data!==undefined;let data=custom?__revive(opts.data):null;
  const title=opts.title!==undefined?opts.title:(custom?'':spec.title);const q=opts.question!==undefined?opts.question:(custom?'':spec.q);
- host.classList.add('pmc');const card=document.createElement('article');card.className='card pmc-card'+(opts.frame===false?' pmc-bare':'');card.dataset.chart=opts.chart;
+ host.classList.add('pchart');const card=document.createElement('article');card.className='card pchart-card'+(opts.frame===false?' pchart-bare':'');card.dataset.chart=opts.chart;
  card.innerHTML=`${title?`<div class="hd"><h3>${esc(title)}</h3></div>`:''}${q?`<p class="q">${esc(q)}</p>`:''}<div class="legend" hidden></div><div class="plot"></div>`;
  if(opts.append!==true)host.innerHTML='';host.appendChild(card);
  const c={...spec,el:card,plot:card.querySelector('.plot'),leg:card.querySelector('.legend'),pre:null,h:opts.height||spec.h,title:title||spec.title};
@@ -1073,14 +1073,14 @@ function mount(target,opts){opts=opts||{};const host=typeof target==='string'?do
  const run=()=>{const keep=st.cmp;st.cmp=opts.compare!==undefined?!!opts.compare:(custom?__hasPrev(data,0):true);try{draw(c)}finally{st.cmp=keep}__note(c,note);if(opts.onRender)opts.onRender(card)};
  let raf=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(run)});ro.observe(c.plot);run();
  const h={el:card,update(d){data=__revive(d);custom=true;run()},redraw:run,destroy(){ro.disconnect();__mounts.delete(h);card.remove()}};__mounts.add(h);return h}
-function mountAll(root){root=root||document;const out=[];root.querySelectorAll('[data-pm-chart]').forEach(el=>{if(el.__pmc)return;let data;const s=el.querySelector('script[type="application/json"]');
- if(s)data=JSON.parse(s.textContent);else if(el.dataset.pmData)data=JSON.parse(el.dataset.pmData);
- const o={chart:el.dataset.pmChart,data};if(el.dataset.pmTitle!==undefined)o.title=el.dataset.pmTitle;if(el.dataset.pmQuestion!==undefined)o.question=el.dataset.pmQuestion;if(el.dataset.pmNote!==undefined)o.note=el.dataset.pmNote;if(el.dataset.pmHeight)o.height=+el.dataset.pmHeight;if(el.dataset.pmCompare!==undefined)o.compare=el.dataset.pmCompare!=='false';
- el.__pmc=mount(el,o);out.push(el.__pmc)});return out}
+function mountAll(root){root=root||document;const out=[];root.querySelectorAll('[data-pchart]').forEach(el=>{if(el.__pchart)return;let data;const s=el.querySelector('script[type="application/json"]');
+ if(s)data=JSON.parse(s.textContent);else if(el.dataset.pchartData)data=JSON.parse(el.dataset.pchartData);
+ const o={chart:el.dataset.pchart,data};if(el.dataset.pchartTitle!==undefined)o.title=el.dataset.pchartTitle;if(el.dataset.pchartQuestion!==undefined)o.question=el.dataset.pchartQuestion;if(el.dataset.pchartNote!==undefined)o.note=el.dataset.pchartNote;if(el.dataset.pchartHeight)o.height=+el.dataset.pchartHeight;if(el.dataset.pchartCompare!==undefined)o.compare=el.dataset.pchartCompare!=='false';
+ el.__pchart=mount(el,o);out.push(el.__pchart)});return out}
 function list(){return __names().map(n=>{const s=__spec(n);return {name:n,title:s&&s.title,question:s&&s.q,shape:s&&s.shape,kind:s&&KIND[s.id]||(n==='metric-tree'?'Metric tree':undefined)}})}
-function sample(name){const s=__spec(name);if(!s)throw new Error('PMCharts.sample: unknown chart "'+name+'"');return __plain(s.data())}
+function sample(name){const s=__spec(name);if(!s)throw new Error('ProductCharts.sample: unknown chart "'+name+'"');return __plain(s.data())}
 function setTheme(t){const r=document.documentElement;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;__mounts.forEach(m=>m.redraw())}
-global.PMCharts={version:'0.1.0',mount,mountAll,list,sample,setTheme,names:__names};
+global.ProductCharts={version:'0.1.0',mount,mountAll,list,sample,setTheme,names:__names};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>mountAll());else setTimeout(()=>mountAll(),0);
 
 })(typeof window!=='undefined'?window:this);

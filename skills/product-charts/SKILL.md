@@ -1,9 +1,9 @@
 ---
-name: pm-charts
+name: product-charts
 description: Draw clean, product-analytics charts and dashboards (KPI cards, trends, funnels, MECE funnels, cohort retention, flows, KPI and metric trees, distributions, goals, A/B tests, anomalies, forecasts and more) as a single self-contained HTML file or as React components. Use whenever a PM or analyst asks to chart, visualize or build a dashboard from product metrics, event data, a CSV, a SQL result or numbers in the conversation.
 ---
 
-# pm-charts
+# product-charts
 
 53 ready-made product-analytics charts. You never write chart code: you pick a chart,
 shape the data like its sample, and mount it. The runtime draws SVG with no dependencies,
@@ -18,8 +18,8 @@ Files in this skill:
 - `references/style-guide.md`: how to choose a chart and lay out a dashboard. Follow it.
 - `references/html-target.md` and `references/react-target.md`: output details.
 - `scripts/build_html.py`: spec JSON to one HTML file (Python 3 standard library only).
-- `assets/pm-charts.js`, `assets/pm-charts.vi.js` (Vietnamese labels), `assets/pm-charts.css`: the runtime.
-- `assets/react/PmChart.tsx`: React wrapper. `assets/pm-charts.d.ts`: TypeScript types.
+- `assets/product-charts.js`, `assets/product-charts.vi.js` (Vietnamese labels), `assets/product-charts.css`: the runtime.
+- `assets/react/ProductChart.tsx`: React wrapper. `assets/product-charts.d.ts`: TypeScript types.
 
 ## Workflow
 
@@ -38,7 +38,7 @@ Files in this skill:
 4. **Build the output.**
    - Single HTML (default when the user did not ask for React): write a spec and run
      `python3 scripts/build_html.py spec.json dashboard.html`. See `references/html-target.md`.
-   - React: copy `assets/` into the app and use `<PmGrid>` and `<PmChart>`. See `references/react-target.md`.
+   - React: copy `assets/` into the app and use `<ProductChartGrid>` and `<ProductChart>`. See `references/react-target.md`.
 5. **Check before you hand it over.** Open the HTML (or the app) in a browser if you can, at a phone
    width (375px) and a desktop width (1280px). Look for empty cards, "Could not draw this chart"
    messages and text that overlaps. Fix the data, not the runtime.
@@ -77,4 +77,4 @@ Files in this skill:
 - `kpi-tree` lays out the 7-node, 3-level tree of its sample. For other trees use `metric-tree`.
 - The gallery's interactive query bar (event, filter, breakdown, date picker) is not part of the
   runtime yet; charts take finished numbers.
-- Labels ship in English (`pm-charts.js`) and Vietnamese (`pm-charts.vi.js`).
+- Labels ship in English (`product-charts.js`) and Vietnamese (`product-charts.vi.js`).

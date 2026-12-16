@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build skills/pm-charts/assets/pm-charts.{js,css} from the demo gallery.
+"""Build skills/product-charts/assets/product-charts.{js,css} from the demo gallery.
 
 The gallery is the source of truth for every renderer. This script cuts the
 gallery-only parts (page controls, navigation, responsive page glue), keeps the
 renderers, their helpers and the sample-data generators, and adds the public
-`PMCharts` API.
+`ProductCharts` API.
 
 The Vietnamese gallery (demo/index.vi.html) is the source. The English gallery
 (demo/index.html) is made from it with tools/i18n/en.json, then both are built:
-pm-charts.js (English) and pm-charts.vi.js (Vietnamese). Run it after you
+product-charts.js (English) and product-charts.vi.js (Vietnamese). Run it after you
 change demo/index.vi.html or tools/i18n/en.json:
 
     python3 tools/build_runtime.py
@@ -20,7 +20,7 @@ SRC_VI = ROOT / "demo" / "index.vi.html"
 SRC_EN = ROOT / "demo" / "index.html"
 sys.path.insert(0, str(ROOT / "tools" / "i18n"))
 from translate import to_english, leftovers  # noqa: E402
-OUT = ROOT / "skills" / "pm-charts" / "assets"
+OUT = ROOT / "skills" / "product-charts" / "assets"
 
 # Friendly chart names -> gallery card ids.
 ALIASES = {
@@ -47,11 +47,11 @@ GLOBAL_EL = re.compile(r"^(\*|button|input|table|th|td|tr|thead|tbody|details|su
 
 
 def scope(sel):
-    """Keep element-level rules inside .pmc so the host page is not restyled."""
+    """Keep element-level rules inside .pchart so the host page is not restyled."""
     if sel in ("*", "button,input"):
-        return ".pmc " + sel
+        return ".pchart " + sel
     if GLOBAL_EL.match(sel):
-        return ".pmc " + sel
+        return ".pchart " + sel
     return sel
 
 
@@ -85,7 +85,7 @@ def build(html, lang):
     if lang == "en":
         api = to_english(api)
     out_js = (
-        "/*! pm-charts runtime (" + lang + ") | MIT License | built by tools/build_runtime.py */\n"
+        "/*! product-charts runtime (" + lang + ") | MIT License | built by tools/build_runtime.py */\n"
         "(function(global){'use strict';\n"
         "if(typeof document==='undefined'){return}\n"
         "function __el(id,cls){let e=document.getElementById(id);if(!e){e=document.createElement('div');e.id=id;e.className=cls;e.style.display='none';(document.body||document.documentElement).appendChild(e)}return e}\n"
@@ -107,7 +107,7 @@ def build(html, lang):
                 kept.append(",".join(sels) + "{" + m.group(2) + "}")
         else:
             kept.append(m.group(3) + "{" + m.group(4) + "}")
-    out_css = "/*! pm-charts styles | MIT License | built by tools/build_runtime.py */\n" + "\n".join(kept) + "\n" + (ROOT / "tools" / "extra.css").read_text(encoding="utf-8")
+    out_css = "/*! product-charts styles | MIT License | built by tools/build_runtime.py */\n" + "\n".join(kept) + "\n" + (ROOT / "tools" / "extra.css").read_text(encoding="utf-8")
     return out_js, out_css
 
 
@@ -124,11 +124,11 @@ def main():
     js_en, css = build(en, "en")
     js_vi, _ = build(vi, "vi")
     if leftovers(js_en):
-        sys.exit("build_runtime: pm-charts.js still holds Vietnamese text: " + str(leftovers(js_en)[:3]))
-    (OUT / "pm-charts.js").write_text(js_en, encoding="utf-8")
-    (OUT / "pm-charts.vi.js").write_text(js_vi, encoding="utf-8")
-    (OUT / "pm-charts.css").write_text(css, encoding="utf-8")
-    print(f"wrote pm-charts.js ({len(js_en)//1024} KB), pm-charts.vi.js ({len(js_vi)//1024} KB) and pm-charts.css ({len(css)//1024} KB), {len(ALIASES)} chart names")
+        sys.exit("build_runtime: product-charts.js still holds Vietnamese text: " + str(leftovers(js_en)[:3]))
+    (OUT / "product-charts.js").write_text(js_en, encoding="utf-8")
+    (OUT / "product-charts.vi.js").write_text(js_vi, encoding="utf-8")
+    (OUT / "product-charts.css").write_text(css, encoding="utf-8")
+    print(f"wrote product-charts.js ({len(js_en)//1024} KB), product-charts.vi.js ({len(js_vi)//1024} KB) and product-charts.css ({len(css)//1024} KB), {len(ALIASES)} chart names")
 
 
 if __name__ == "__main__":

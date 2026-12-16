@@ -1,4 +1,4 @@
-// Types for the pm-charts runtime (pm-charts.js sets window.PMCharts).
+// Types for the product-charts runtime (product-charts.js sets window.ProductCharts).
 export type ChartName = string; // see references/chart-index.json for the 53 names
 
 export interface MountOptions {
@@ -32,7 +32,7 @@ export interface ChartHandle {
 
 export interface ChartInfo { name: string; title?: string; question?: string; shape?: string; kind?: string }
 
-export interface PMChartsApi {
+export interface ProductChartsApi {
   version: string;
   mount(target: string | HTMLElement, options: MountOptions): ChartHandle;
   mountAll(root?: ParentNode): ChartHandle[];
@@ -43,5 +43,5 @@ export interface PMChartsApi {
 }
 
 declare global {
-  interface Window { PMCharts: PMChartsApi }
+  interface Window { ProductCharts: ProductChartsApi }
 }

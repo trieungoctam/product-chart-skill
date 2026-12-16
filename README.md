@@ -53,11 +53,11 @@ Install the product-chart-skill agent skills for me from https://github.com/trie
 2. Install the skills for the agent you are:
    - Claude Code: copy every folder inside `skills/` into `~/.claude/skills/` so the skills work in all my projects. If I said I only want them in this project, use `.claude/skills/` in this project instead.
    - Any other agent (Codex, Cursor, Gemini CLI, Copilot and others): copy the `skills/` folder into the root of this project, then add this line to `AGENTS.md` (or your own rules file), creating it if needed:
-     For charts and dashboards, follow skills/pm-charts/SKILL.md.
-   Keep all skill folders side by side, because the topic skills link to `../pm-charts`. If a folder with the same name already exists and didn't come from this repo, ask me before you replace it.
-3. Check the install: list the installed skill folders (there should be 11, including `pm-charts`). Then build one test chart: write a `spec.json` containing `{"title": "Install check", "charts": [{"chart": "funnel", "span": 12, "data": <the contents of pm-charts/references/samples/funnel.json>}]}` and run `python3 <skills folder>/pm-charts/scripts/build_html.py spec.json install-check.html`. It needs only Python 3.
+     For charts and dashboards, follow skills/product-charts/SKILL.md.
+   Keep all skill folders side by side, because the topic skills link to `../product-charts`. If a folder with the same name already exists and didn't come from this repo, ask me before you replace it.
+3. Check the install: list the installed skill folders (there should be 11, including `product-charts`). Then build one test chart: write a `spec.json` containing `{"title": "Install check", "charts": [{"chart": "funnel", "span": 12, "data": <the contents of product-charts/references/samples/funnel.json>}]}` and run `python3 <skills folder>/product-charts/scripts/build_html.py spec.json install-check.html`. It needs only Python 3.
 4. Delete the temporary clone and `spec.json`. Then tell me where you installed the skills, list them, and give me the path to `install-check.html` so I can open it.
-5. Read `pm-charts/SKILL.md` so you know how to draw charts with these skills from now on.
+5. Read `product-charts/SKILL.md` so you know how to draw charts with these skills from now on.
 ```
 
 <details>
@@ -74,12 +74,12 @@ cp -r product-chart-skill/skills/* ~/.claude/skills/
 ```
 
 For one project only, copy into `.claude/skills/` inside that project instead. Keep the folders side by
-side: the topic skills point to `../pm-charts`.
+side: the topic skills point to `../product-charts`.
 
 **Other agents**: copy `skills/` into your repo and add one line to `AGENTS.md` or your rules file:
 
 ```text
-For charts and dashboards, follow skills/pm-charts/SKILL.md.
+For charts and dashboards, follow skills/product-charts/SKILL.md.
 ```
 
 </details>
@@ -93,8 +93,8 @@ For charts and dashboards, follow skills/pm-charts/SKILL.md.
 | | |
 |---|---|
 | **53 charts in 10 groups** | KPI cards, trends, tables, funnels, MECE funnels, retention, flows, KPI and metric trees, distributions, goals, A/B tests, anomalies, forecasts |
-| **11 skills** | One core skill (`pm-charts`) and 10 topic skills that tell the agent which chart answers which question |
-| **Two outputs, one runtime** | A single HTML file with no build step and no network, or `PmChart` / `PmGrid` React components with TypeScript types |
+| **11 skills** | One core skill (`product-charts`) and 10 topic skills that tell the agent which chart answers which question |
+| **Two outputs, one runtime** | A single HTML file with no build step and no network, or `ProductChart` / `ProductChartGrid` React components with TypeScript types |
 | **JSON spec in, page out** | Every chart has a JSON sample; the agent copies its shape, so data and charts stay in sync |
 | **Responsive** | 12-column grid that reflows for phone, tablet and desktop; wide charts scroll inside their card |
 | **Light and dark mode** | CSS variables for theme and brand colors |
@@ -171,7 +171,7 @@ For charts and dashboards, follow skills/pm-charts/SKILL.md.
   </tr>
 </table>
 
-Every chart, its data shape and when to use it: [chart-catalog.md](skills/pm-charts/references/chart-catalog.md).
+Every chart, its data shape and when to use it: [chart-catalog.md](skills/product-charts/references/chart-catalog.md).
 To see them all, open [`demo/index.html`](demo/index.html) in a browser.
 
 <details>
@@ -195,14 +195,14 @@ To see them all, open [`demo/index.html`](demo/index.html) in a browser.
 |---|---|---|
 | Claude Code | `~/.claude/skills/` (all projects) or `.claude/skills/` (one project) | Loads each `SKILL.md` by its name and description |
 | Claude apps with custom skills | Upload each skill folder as a zip | Same as above |
-| Codex, Cursor, Gemini CLI, GitHub Copilot and others | `skills/` in your repo | One line in `AGENTS.md` or your rules file points to `skills/pm-charts/SKILL.md` |
+| Codex, Cursor, Gemini CLI, GitHub Copilot and others | `skills/` in your repo | One line in `AGENTS.md` or your rules file points to `skills/product-charts/SKILL.md` |
 
 ## Usage
 
 A spec is a list of charts with their data. Build it into one HTML file:
 
 ```bash
-python3 skills/pm-charts/scripts/build_html.py spec.json dashboard.html
+python3 skills/product-charts/scripts/build_html.py spec.json dashboard.html
 ```
 
 ```json
@@ -217,10 +217,10 @@ python3 skills/pm-charts/scripts/build_html.py spec.json dashboard.html
 }
 ```
 
-In plain HTML, any element with `data-pm-chart` is drawn on load:
+In plain HTML, any element with `data-pchart` is drawn on load:
 
 ```html
-<div class="pmc span-6" data-pm-chart="donut" data-pm-title="Share by platform">
+<div class="pchart span-6" data-pchart="donut" data-pchart-title="Share by platform">
   <script type="application/json">[{"name":"iOS","value":128000},{"name":"Web","value":45000}]</script>
 </div>
 ```
@@ -228,12 +228,12 @@ In plain HTML, any element with `data-pm-chart` is drawn on load:
 In React:
 
 ```tsx
-import { PmChart, PmGrid } from './pm-charts/react/PmChart';
+import { ProductChart, ProductChartGrid } from './product-charts/react/ProductChart';
 
-<PmGrid>
-  <PmChart chart="line" span={8} title="DAU by platform" data={trend} />
-  <PmChart chart="donut" span={4} title="Share by platform" data={share} />
-</PmGrid>
+<ProductChartGrid>
+  <ProductChart chart="line" span={8} title="DAU by platform" data={trend} />
+  <ProductChart chart="donut" span={4} title="Share by platform" data={share} />
+</ProductChartGrid>
 ```
 
 A full example: [`examples/weekly-review`](examples/weekly-review/spec.json) (spec) and [`examples/react`](examples/react/App.tsx).
@@ -242,12 +242,12 @@ A full example: [`examples/weekly-review`](examples/weekly-review/spec.json) (sp
 
 ```text
 skills/
-├── pm-charts/                 core skill: workflow, runtime, catalog, samples, HTML builder, React wrapper
+├── product-charts/                 core skill: workflow, runtime, catalog, samples, HTML builder, React wrapper
 │   ├── SKILL.md
-│   ├── assets/                pm-charts.js (EN), pm-charts.vi.js (VI), pm-charts.css, pm-charts.d.ts, react/PmChart.tsx
+│   ├── assets/                product-charts.js (EN), product-charts.vi.js (VI), product-charts.css, product-charts.d.ts, react/ProductChart.tsx
 │   ├── references/            chart-catalog.md, style-guide.md, html and react notes, samples/<chart>.json
 │   └── scripts/build_html.py  spec.json → one HTML file (Python standard library only)
-└── analytics-dashboard/ … advanced-analysis/   10 topic skills, each lists its charts and points to pm-charts
+└── analytics-dashboard/ … advanced-analysis/   10 topic skills, each lists its charts and points to product-charts
 demo/                          gallery of every chart (index.html EN, index.vi.html VI)
 examples/                      weekly-review (spec + built HTML), react (App.tsx)
 tests/                         smoke and interaction tests in a headless browser

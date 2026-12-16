@@ -10,8 +10,8 @@ Thanks for helping. The pack stays small and dependency-free, so a few rules:
   run is missing and prints the line; add it to `en.json`. Keep apostrophes as `’` so they do not
   break JavaScript strings.
 - `tools/build_runtime.py` writes `demo/index.html` (English) and the runtimes in
-  `skills/pm-charts/assets/`. Do not edit those outputs by hand.
-- `tools/api.js` is the public `PMCharts` API. `tools/extra.css` holds the grid and card styles that
+  `skills/product-charts/assets/`. Do not edit those outputs by hand.
+- `tools/api.js` is the public `ProductCharts` API. `tools/extra.css` holds the grid and card styles that
   are not in the gallery.
 - `tools/catalog_meta.json` holds the English "use it to show" line and topic skill for each chart.
 

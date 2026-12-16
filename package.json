@@ -6,7 +6,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "python3 tools/build_runtime.py && node tools/gen_catalog.mjs && python3 tools/gen_docs.py && python3 tools/gen_skills.py && python3 skills/pm-charts/scripts/build_html.py examples/weekly-review/spec.json examples/weekly-review/index.html",
+    "build": "python3 tools/build_runtime.py && node tools/gen_catalog.mjs && python3 tools/gen_docs.py && python3 tools/gen_skills.py && python3 skills/product-charts/scripts/build_html.py examples/weekly-review/spec.json examples/weekly-review/index.html",
     "test": "node tests/smoke.mjs && node tests/interact.mjs",
     "test:smoke": "node tests/smoke.mjs",
     "test:interact": "node tests/interact.mjs"

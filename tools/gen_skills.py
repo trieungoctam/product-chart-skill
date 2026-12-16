@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the small topic skills (skills/<topic>/SKILL.md) from tools/catalog_meta.json.
 
-Each topic skill names its charts and points to the shared runtime in skills/pm-charts.
+Each topic skill names its charts and points to the shared runtime in skills/product-charts.
 """
 import json, pathlib
 
@@ -51,7 +51,7 @@ def main():
         rows = []
         for group, charts in parts:
             for name, what in charts.items():
-                rows.append(f"| `{name}` | {what} | [sample](../pm-charts/references/samples/{name}.json) |")
+                rows.append(f"| `{name}` | {what} | [sample](../product-charts/references/samples/{name}.json) |")
         pics = "".join(f"![{alt}]({RAW}{img})\n\n" for alt, img in IMAGES.get(skill, []))
         body = f"""---
 name: {skill}
@@ -60,7 +60,7 @@ description: {json.dumps(desc)}
 
 # {skill}
 
-This topic skill uses the shared chart runtime in `../pm-charts`. Read `../pm-charts/SKILL.md`
+This topic skill uses the shared chart runtime in `../product-charts`. Read `../product-charts/SKILL.md`
 for the workflow (pick, shape data, build HTML or React, check) and follow it.
 
 {pics}| Chart | Use it to show | Data shape |
@@ -69,8 +69,8 @@ for the workflow (pick, shape data, build HTML or React, check) and follow it.
 
 {tip}
 
-Build a single HTML file with `python3 ../pm-charts/scripts/build_html.py spec.json out.html`,
-or use `../pm-charts/assets/react/PmChart.tsx` in a React app.
+Build a single HTML file with `python3 ../product-charts/scripts/build_html.py spec.json out.html`,
+or use `../product-charts/assets/react/ProductChart.tsx` in a React app.
 """
         d = ROOT / "skills" / skill
         d.mkdir(parents=True, exist_ok=True)

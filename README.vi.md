@@ -52,11 +52,11 @@ Cài giúp tôi bộ agent skill product-chart-skill từ https://github.com/tri
 2. Cài skill theo đúng loại agent của bạn:
    - Claude Code: chép mọi thư mục bên trong `skills/` vào `~/.claude/skills/` để dùng được ở mọi dự án. Nếu tôi đã nói chỉ cài cho dự án này, chép vào `.claude/skills/` của dự án này.
    - Agent khác (Codex, Cursor, Gemini CLI, Copilot...): chép thư mục `skills/` vào thư mục gốc của dự án này, rồi thêm dòng sau vào `AGENTS.md` (hoặc file rules của bạn), tạo file nếu chưa có:
-     For charts and dashboards, follow skills/pm-charts/SKILL.md.
-   Để các thư mục skill nằm cạnh nhau, vì các skill theo chủ đề trỏ tới `../pm-charts`. Nếu đã có thư mục trùng tên mà không phải từ repo này, hỏi tôi trước khi thay.
-3. Kiểm tra: liệt kê các thư mục skill đã cài (phải có 11, trong đó có `pm-charts`). Sau đó dựng thử một chart: tạo `spec.json` với nội dung `{"title": "Install check", "lang": "vi", "charts": [{"chart": "funnel", "span": 12, "data": <nội dung file pm-charts/references/samples/funnel.json>}]}` rồi chạy `python3 <thư mục skills>/pm-charts/scripts/build_html.py spec.json install-check.html`. Chỉ cần Python 3.
+     For charts and dashboards, follow skills/product-charts/SKILL.md.
+   Để các thư mục skill nằm cạnh nhau, vì các skill theo chủ đề trỏ tới `../product-charts`. Nếu đã có thư mục trùng tên mà không phải từ repo này, hỏi tôi trước khi thay.
+3. Kiểm tra: liệt kê các thư mục skill đã cài (phải có 11, trong đó có `product-charts`). Sau đó dựng thử một chart: tạo `spec.json` với nội dung `{"title": "Install check", "lang": "vi", "charts": [{"chart": "funnel", "span": 12, "data": <nội dung file product-charts/references/samples/funnel.json>}]}` rồi chạy `python3 <thư mục skills>/product-charts/scripts/build_html.py spec.json install-check.html`. Chỉ cần Python 3.
 4. Xoá thư mục clone tạm và `spec.json`. Báo lại cho tôi đã cài skill vào đâu, danh sách skill, và đường dẫn tới `install-check.html` để tôi mở xem.
-5. Đọc `pm-charts/SKILL.md` để từ giờ biết cách vẽ chart bằng bộ skill này.
+5. Đọc `product-charts/SKILL.md` để từ giờ biết cách vẽ chart bằng bộ skill này.
 ```
 
 <details>
@@ -73,12 +73,12 @@ cp -r product-chart-skill/skills/* ~/.claude/skills/
 ```
 
 Chỉ cài cho một dự án: chép vào `.claude/skills/` của dự án đó. Để các thư mục nằm cạnh nhau, vì các
-skill theo chủ đề trỏ tới `../pm-charts`.
+skill theo chủ đề trỏ tới `../product-charts`.
 
 **Agent khác**: chép thư mục `skills/` vào repo và thêm một dòng vào `AGENTS.md` hoặc file rules:
 
 ```text
-For charts and dashboards, follow skills/pm-charts/SKILL.md.
+For charts and dashboards, follow skills/product-charts/SKILL.md.
 ```
 
 </details>
@@ -92,8 +92,8 @@ For charts and dashboards, follow skills/pm-charts/SKILL.md.
 | | |
 |---|---|
 | **53 chart trong 10 nhóm** | Thẻ KPI, xu hướng, bảng, funnel, funnel MECE, retention, luồng người dùng, cây KPI và cây chỉ số, phân bố, mục tiêu, A/B test, ngày bất thường, dự báo |
-| **11 skill** | Một skill lõi (`pm-charts`) và 10 skill theo chủ đề, chỉ cho agent chart nào trả lời câu hỏi nào |
-| **Hai đầu ra, một bộ vẽ** | Một file HTML không cần build, không cần mạng, hoặc component React `PmChart` / `PmGrid` kèm kiểu TypeScript |
+| **11 skill** | Một skill lõi (`product-charts`) và 10 skill theo chủ đề, chỉ cho agent chart nào trả lời câu hỏi nào |
+| **Hai đầu ra, một bộ vẽ** | Một file HTML không cần build, không cần mạng, hoặc component React `ProductChart` / `ProductChartGrid` kèm kiểu TypeScript |
 | **Spec JSON vào, trang ra** | Mỗi chart có một file mẫu JSON; agent làm theo đúng dạng đó nên dữ liệu và chart luôn khớp |
 | **Co giãn theo màn hình** | Lưới 12 cột tự xếp lại cho điện thoại, máy tính bảng và máy tính; chart rộng cuộn trong thẻ |
 | **Chế độ sáng và tối** | Đổi theme và màu thương hiệu bằng CSS variables |
@@ -170,7 +170,7 @@ For charts and dashboards, follow skills/pm-charts/SKILL.md.
   </tr>
 </table>
 
-Danh sách đầy đủ, dạng dữ liệu và khi nào dùng từng chart: [chart-catalog.md](skills/pm-charts/references/chart-catalog.md).
+Danh sách đầy đủ, dạng dữ liệu và khi nào dùng từng chart: [chart-catalog.md](skills/product-charts/references/chart-catalog.md).
 Xem tất cả: mở [`demo/index.vi.html`](demo/index.vi.html) trong trình duyệt.
 
 <details>
@@ -196,14 +196,14 @@ Xem tất cả: mở [`demo/index.vi.html`](demo/index.vi.html) trong trình duy
 |---|---|---|
 | Claude Code | `~/.claude/skills/` (mọi dự án) hoặc `.claude/skills/` (một dự án) | Tự nạp từng `SKILL.md` theo tên và mô tả |
 | Ứng dụng Claude có skill tuỳ chỉnh | Tải lên từng thư mục skill dạng zip | Như trên |
-| Codex, Cursor, Gemini CLI, GitHub Copilot và các agent khác | `skills/` trong repo | Một dòng trong `AGENTS.md` hoặc file rules trỏ tới `skills/pm-charts/SKILL.md` |
+| Codex, Cursor, Gemini CLI, GitHub Copilot và các agent khác | `skills/` trong repo | Một dòng trong `AGENTS.md` hoặc file rules trỏ tới `skills/product-charts/SKILL.md` |
 
 ## Cách dùng
 
 Spec là danh sách chart kèm dữ liệu. Dựng thành một file HTML:
 
 ```bash
-python3 skills/pm-charts/scripts/build_html.py spec.json dashboard.html
+python3 skills/product-charts/scripts/build_html.py spec.json dashboard.html
 ```
 
 ```json
@@ -218,12 +218,12 @@ python3 skills/pm-charts/scripts/build_html.py spec.json dashboard.html
 }
 ```
 
-Thêm `"lang": "vi"` vào spec để có nhãn, số và ngày kiểu Việt Nam, hoặc dùng `assets/pm-charts.vi.js` thay cho `pm-charts.js`.
+Thêm `"lang": "vi"` vào spec để có nhãn, số và ngày kiểu Việt Nam, hoặc dùng `assets/product-charts.vi.js` thay cho `product-charts.js`.
 
-Trong HTML thường, phần tử nào có `data-pm-chart` sẽ được vẽ khi tải trang:
+Trong HTML thường, phần tử nào có `data-pchart` sẽ được vẽ khi tải trang:
 
 ```html
-<div class="pmc span-6" data-pm-chart="donut" data-pm-title="Share by platform">
+<div class="pchart span-6" data-pchart="donut" data-pchart-title="Share by platform">
   <script type="application/json">[{"name":"iOS","value":128000},{"name":"Web","value":45000}]</script>
 </div>
 ```
@@ -231,12 +231,12 @@ Trong HTML thường, phần tử nào có `data-pm-chart` sẽ được vẽ kh
 Trong React:
 
 ```tsx
-import { PmChart, PmGrid } from './pm-charts/react/PmChart';
+import { ProductChart, ProductChartGrid } from './product-charts/react/ProductChart';
 
-<PmGrid>
-  <PmChart chart="line" span={8} title="DAU by platform" data={trend} />
-  <PmChart chart="donut" span={4} title="Share by platform" data={share} />
-</PmGrid>
+<ProductChartGrid>
+  <ProductChart chart="line" span={8} title="DAU by platform" data={trend} />
+  <ProductChart chart="donut" span={4} title="Share by platform" data={share} />
+</ProductChartGrid>
 ```
 
 Ví dụ đầy đủ: [`examples/weekly-review`](examples/weekly-review/spec.json) (spec) và [`examples/react`](examples/react/App.tsx).
@@ -245,12 +245,12 @@ Ví dụ đầy đủ: [`examples/weekly-review`](examples/weekly-review/spec.js
 
 ```text
 skills/
-├── pm-charts/                 skill lõi: quy trình, bộ vẽ, danh mục, dữ liệu mẫu, script dựng HTML, component React
+├── product-charts/                 skill lõi: quy trình, bộ vẽ, danh mục, dữ liệu mẫu, script dựng HTML, component React
 │   ├── SKILL.md
-│   ├── assets/                pm-charts.js (EN), pm-charts.vi.js (VI), pm-charts.css, pm-charts.d.ts, react/PmChart.tsx
+│   ├── assets/                product-charts.js (EN), product-charts.vi.js (VI), product-charts.css, product-charts.d.ts, react/ProductChart.tsx
 │   ├── references/            chart-catalog.md, style-guide.md, ghi chú HTML và React, samples/<chart>.json
 │   └── scripts/build_html.py  spec.json → một file HTML (chỉ cần Python 3)
-└── analytics-dashboard/ … advanced-analysis/   10 skill theo chủ đề, mỗi skill liệt kê chart và trỏ về pm-charts
+└── analytics-dashboard/ … advanced-analysis/   10 skill theo chủ đề, mỗi skill liệt kê chart và trỏ về product-charts
 demo/                          gallery mọi chart (index.html tiếng Anh, index.vi.html tiếng Việt)
 examples/                      weekly-review (spec và HTML đã dựng), react (App.tsx)
 tests/                         kiểm thử vẽ và tương tác trên trình duyệt chạy ẩn
