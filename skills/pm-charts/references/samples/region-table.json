@@ -1,0 +1,35 @@
+{
+ "event": "App Open",
+ "rows": [
+  {
+   "region": "Vietnam",
+   "value": 257654.13,
+   "previous": 225076.52,
+   "conversion": 14.62
+  },
+  {
+   "region": "Japan",
+   "value": 77947.97,
+   "previous": 73251.21,
+   "conversion": 21.07
+  },
+  {
+   "region": "Thailand",
+   "value": 59386.37,
+   "previous": 50492.53,
+   "conversion": 12.98
+  },
+  {
+   "region": "Singapore",
+   "value": 53669.71,
+   "previous": 45726.5,
+   "conversion": 23.36
+  },
+  {
+   "region": "Indonesia",
+   "value": 35976.95,
+   "previous": 36496.88,
+   "conversion": 8.91
+  }
+ ]
+}

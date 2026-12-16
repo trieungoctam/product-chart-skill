@@ -1,0 +1,21 @@
+{
+ "quarter": "Q4 2026",
+ "elapsed": 0.83,
+ "goals": [
+  {
+   "name": "New sign ups",
+   "current": 58580.22,
+   "target": 68116.54
+  },
+  {
+   "name": "Plan purchases",
+   "current": 19246.15,
+   "target": 26008.31
+  },
+  {
+   "name": "Lessons completed",
+   "current": 404041.11,
+   "target": 448934.57
+  }
+ ]
+}

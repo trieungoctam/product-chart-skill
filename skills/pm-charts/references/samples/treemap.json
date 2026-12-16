@@ -1,0 +1,67 @@
+{
+ "unit": "million VND, 30 days",
+ "groups": [
+  {
+   "name": "Pro",
+   "ci": 0,
+   "children": [
+    {
+     "name": "Vietnam",
+     "value": 2298.82,
+     "growth": 14.58
+    },
+    {
+     "name": "Japan",
+     "value": 778.32,
+     "growth": -9.03
+    },
+    {
+     "name": "Thailand",
+     "value": 468.1,
+     "growth": -0.13
+    },
+    {
+     "name": "Singapore",
+     "value": 352.64,
+     "growth": 17.45
+    },
+    {
+     "name": "Indonesia",
+     "value": 376.49,
+     "growth": 9.41
+    }
+   ]
+  },
+  {
+   "name": "Team",
+   "ci": 2,
+   "children": [
+    {
+     "name": "Vietnam",
+     "value": 676.88,
+     "growth": 11.41
+    },
+    {
+     "name": "Japan",
+     "value": 251.95,
+     "growth": 2.16
+    },
+    {
+     "name": "Thailand",
+     "value": 190.42,
+     "growth": -9.07
+    },
+    {
+     "name": "Singapore",
+     "value": 174.14,
+     "growth": 12.31
+    },
+    {
+     "name": "Indonesia",
+     "value": 134.12,
+     "growth": -1.99
+    }
+   ]
+  }
+ ]
+}

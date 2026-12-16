@@ -1,0 +1,55 @@
+{
+ "metric": "Lessons completed per learner per week",
+ "before": "Nov 1 to Nov 30, 2026",
+ "after": "Dec 1 to Dec 15, 2026",
+ "rows": [
+  {
+   "segment": "iOS",
+   "dimension": "Platform",
+   "before": 2.61,
+   "after": 3.03
+  },
+  {
+   "segment": "Android",
+   "dimension": "Platform",
+   "before": 2.48,
+   "after": 2.89
+  },
+  {
+   "segment": "Web",
+   "dimension": "Platform",
+   "before": 2.61,
+   "after": 2.51
+  },
+  {
+   "segment": "Free",
+   "dimension": "Plan",
+   "before": 1.6,
+   "after": 1.96
+  },
+  {
+   "segment": "Pro",
+   "dimension": "Plan",
+   "before": 3.37,
+   "after": 3.67
+  },
+  {
+   "segment": "Team",
+   "dimension": "Plan",
+   "before": 4.03,
+   "after": 4.15
+  },
+  {
+   "segment": "Vietnam",
+   "dimension": "Country",
+   "before": 2.6,
+   "after": 2.94
+  },
+  {
+   "segment": "Japan",
+   "dimension": "Country",
+   "before": 2.3,
+   "after": 2.84
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "outcome": "Still learning in week 4",
+ "rows": [
+  {
+   "behavior": "Finish 3 lessons in the first 7 days",
+   "corr": 0.42,
+   "ratio": 2.6
+  },
+  {
+   "behavior": "Turn on daily study reminders",
+   "corr": 0.35,
+   "ratio": 2.1
+  },
+  {
+   "behavior": "Join a study group",
+   "corr": 0.28,
+   "ratio": 1.8
+  },
+  {
+   "behavior": "Take the placement test",
+   "corr": 0.16,
+   "ratio": 1.4
+  },
+  {
+   "behavior": "Change avatar",
+   "corr": 0.04,
+   "ratio": 1.1
+  },
+  {
+   "behavior": "Skip the first lesson",
+   "corr": -0.19,
+   "ratio": 0.6
+  },
+  {
+   "behavior": "Turn off notifications",
+   "corr": -0.31,
+   "ratio": 0.45
+  }
+ ]
+}

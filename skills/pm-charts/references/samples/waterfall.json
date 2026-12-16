@@ -1,0 +1,30 @@
+{
+ "metric": "Weekly active learners",
+ "steps": [
+  {
+   "name": "Previous period",
+   "value": 13817.5,
+   "type": "total"
+  },
+  {
+   "name": "New users",
+   "value": 3506.09,
+   "type": "delta"
+  },
+  {
+   "name": "Back after a break",
+   "value": 1340,
+   "type": "delta"
+  },
+  {
+   "name": "Gone",
+   "value": -4017.5,
+   "type": "delta"
+  },
+  {
+   "name": "This period",
+   "value": 14646.09,
+   "type": "total"
+  }
+ ]
+}

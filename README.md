@@ -1,0 +1,188 @@
+# pm-chart-skills
+
+Agent skills that let any AI coding agent draw clean product-analytics charts and dashboards for PMs:
+KPI cards, trends, funnels, MECE funnels, cohort retention, flows, KPI and metric trees, distributions,
+goals, A/B tests, anomalies, forecasts and more. **53 charts, one dependency-free runtime, two outputs**:
+a single self-contained HTML file, or React components.
+
+The agent never writes chart code. It picks a chart from the catalog, shapes the data like the
+chart's JSON sample, and builds the page. Charts come out consistent, responsive (phone, tablet,
+desktop), with light and dark mode and a color-blind-safe palette.
+
+![Weekly product review built from a JSON spec](docs/images/weekly-review.jpg)
+
+## What's inside
+
+```
+skills/
+  pm-charts/              core skill: workflow, runtime, catalog, samples, HTML builder, React wrapper
+    SKILL.md
+    assets/pm-charts.js   runtime with English labels (pm-charts.vi.js: Vietnamese)
+    assets/pm-charts.css
+    assets/react/PmChart.tsx
+    references/           chart-catalog.md, style-guide.md, samples/<chart>.json, html/react notes
+    scripts/build_html.py spec.json -> one HTML file (Python standard library only)
+  analytics-dashboard/    topic skills: each lists its charts and points to pm-charts
+  trend-insights/  breakdown-table/  funnel/  retention/  flows/
+  metric-tree/  distribution/  goals-experiments/  advanced-analysis/
+demo/index.html           gallery of every chart with sample data (demo/index.vi.html: Vietnamese)
+examples/                 weekly-review (spec + built HTML), react (App.tsx)
+tests/                    smoke and interaction tests in a headless browser
+tools/                    build scripts (runtime, catalog, docs, translations)
+```
+
+Open `demo/index.html` in a browser to see every chart. No build step, no network.
+
+## Install
+
+**Claude Code** (personal skills, available in every project):
+
+```bash
+git clone https://github.com/trieungoctam/pm-chart-skills.git
+mkdir -p ~/.claude/skills
+cp -r pm-chart-skills/skills/* ~/.claude/skills/
+```
+
+For one project only, copy into `.claude/skills/` inside that project instead. Keep the folders side
+by side: the topic skills point to `../pm-charts`.
+
+**Claude apps with custom skills**: zip `skills/pm-charts` (and any topic skills you want) and upload
+each folder as a skill.
+
+**Other agents** (Codex, Cursor, Gemini CLI, Copilot and others): copy `skills/` into your repo and add
+one line to your `AGENTS.md` or rules file:
+
+```
+For charts and dashboards, follow skills/pm-charts/SKILL.md.
+```
+
+## Quick start
+
+Ask your agent, for example:
+
+> Build a weekly review dashboard from `events.csv`: DAU, signups, signup to paid funnel and weekly retention.
+
+Or do it yourself:
+
+```bash
+python3 skills/pm-charts/scripts/build_html.py examples/weekly-review/spec.json dashboard.html
+```
+
+A spec is a list of charts with their data:
+
+```json
+{
+  "title": "Weekly product review",
+  "charts": [
+    {"chart": "kpi-card", "span": 3, "title": "Daily active users",
+     "data": {"label": "Avg per day", "display": "9.4K", "cur": 263000, "prev": 241000, "spark": [9202, 9932, 10403]}},
+    {"chart": "funnel", "span": 12, "title": "Signup to paid",
+     "data": {"steps": [{"name": "Sign up", "count": 6120, "time": ""}, {"name": "Paid", "count": 402, "time": "2.1 days"}]}}
+  ]
+}
+```
+
+In plain HTML, any element with `data-pm-chart` is drawn on load:
+
+```html
+<div class="pmc span-6" data-pm-chart="donut" data-pm-title="Share by platform">
+  <script type="application/json">[{"name":"iOS","value":128000},{"name":"Web","value":45000}]</script>
+</div>
+```
+
+In React:
+
+```tsx
+import { PmChart, PmGrid } from './pm-charts/react/PmChart';
+
+<PmGrid>
+  <PmChart chart="line" span={8} title="DAU by platform" data={trend} />
+  <PmChart chart="donut" span={4} title="Share by platform" data={share} />
+</PmGrid>
+```
+
+## Charts
+
+| Group | Charts |
+|---|---|
+| Dashboard | kpi-card, trend-line, funnel-compact, donut, retention-compact |
+| Trends | line, stacked-area, column, stacked-column, bar, pie, big-number, percent-stacked, cumulative-vs-target, frequency, lifecycle |
+| Tables | breakdown-table, region-table, metric-list |
+| Funnels | funnel, mece-funnel, mece-funnel-tree, conversion-trend, time-to-convert |
+| Retention | retention-grid, retention-curve, retention-compare |
+| Flows | sankey, user-timeline |
+| Trees | kpi-tree, metric-tree |
+| Distribution | heatmap, histogram, bubble, box-plot, signals |
+| Goals and experiments | goal-progress, bullet, gauge, waterfall, before-after, experiment |
+| Advanced | anomaly, forecast, calendar-heatmap, small-multiples, pareto, treemap, engagement-matrix, behavior-threshold, ltv-curves, attribution, dumbbell |
+
+Details and data shapes: [skills/pm-charts/references/chart-catalog.md](skills/pm-charts/references/chart-catalog.md).
+
+![Advanced analysis charts](docs/images/advanced.jpg)
+
+## Development
+
+```bash
+npm install            # puppeteer, for the tests
+npm run build          # runtime (en + vi), samples, catalog, topic skills, example
+npm test               # renders all 53 charts at 375px and 1280px, then hovers and clicks everything
+```
+
+The Vietnamese gallery `demo/index.vi.html` is the source of every renderer. `tools/build_runtime.py`
+makes the English gallery with `tools/i18n/en.json` and builds both runtimes from them. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Design and data notes
+
+- Original look. The pack covers the same kinds of charts PMs know from analytics tools, drawn in its
+  own style. It does not copy any vendor's branding, icons, colors or screens.
+- Sample data is generated for a fictional learning app. Replace it with yours; never ship sample numbers.
+- No telemetry, no network requests, no external fonts.
+
+## Roadmap
+
+- Shared query bar (event, filters, breakdown, date range) as a runtime component
+- `kpi-tree` with automatic layout for any tree
+- More locales; contributions welcome through `tools/i18n/`
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+---
+
+## Tiếng Việt
+
+**pm-chart-skills** là bộ Agent Skill giúp agent AI (Claude Code, Codex, Cursor...) vẽ chart phân tích
+sản phẩm đẹp và nhất quán cho PM: thẻ KPI, xu hướng, funnel, funnel MECE, retention theo cohort, luồng
+người dùng, cây KPI và cây chỉ số, phân bố, mục tiêu, thử nghiệm A/B, ngày bất thường, dự báo... Tổng
+cộng 53 chart, xuất ra một file HTML chạy độc lập hoặc component React.
+
+Agent không phải tự viết code vẽ chart: chọn chart trong danh mục, đưa dữ liệu theo đúng dạng file mẫu
+JSON của chart đó, rồi dựng trang. Chart tự co giãn theo điện thoại, máy tính bảng, máy tính, có chế độ
+tối và bảng màu dễ phân biệt cho người mù màu.
+
+![Bản điện thoại, chế độ tối](docs/images/weekly-review-phone.jpg)
+
+**Cài cho Claude Code**
+
+```bash
+git clone https://github.com/trieungoctam/pm-chart-skills.git
+mkdir -p ~/.claude/skills
+cp -r pm-chart-skills/skills/* ~/.claude/skills/
+```
+
+**Agent khác**: chép thư mục `skills/` vào repo và thêm vào `AGENTS.md` một dòng
+`For charts and dashboards, follow skills/pm-charts/SKILL.md.`
+
+**Nhãn tiếng Việt**: đặt `"lang": "vi"` trong spec của `build_html.py`, hoặc dùng `assets/pm-charts.vi.js`
+thay cho `pm-charts.js`. Số và ngày sẽ theo kiểu Việt Nam.
+
+**Xem toàn bộ chart**: mở `demo/index.vi.html` (tiếng Việt) hoặc `demo/index.html` (tiếng Anh).
+
+**Ví dụ câu lệnh cho agent**
+
+> Dựng dashboard review tuần từ file `events.csv`: DAU, số đăng ký, funnel đăng ký đến trả phí và retention theo tuần, nhãn tiếng Việt.
+
+Nguyên tắc: không bịa số, chỉ thêm `previous` khi thật sự có số kỳ trước, mỗi chart trả lời một câu hỏi.
+Giấy phép MIT.

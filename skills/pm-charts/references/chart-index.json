@@ -1,0 +1,370 @@
+[
+  {
+    "name": "kpi-card",
+    "title": "Daily active users",
+    "shape": "KpiData",
+    "kind": "KPI card"
+  },
+  {
+    "name": "trend-line",
+    "title": "Trend over time",
+    "question": "The selected event, split by the selected property, dashed lines are the previous period.",
+    "shape": "InsightsData",
+    "kind": "Line"
+  },
+  {
+    "name": "funnel-compact",
+    "title": "Funnel from sign up to purchase",
+    "question": "Three main steps.",
+    "shape": "FunnelData",
+    "kind": "Funnel"
+  },
+  {
+    "name": "donut",
+    "title": "Share by group",
+    "shape": "BreakdownRow[]",
+    "kind": "Pie"
+  },
+  {
+    "name": "retention-compact",
+    "title": "Weekly cohort retention",
+    "shape": "RetentionData",
+    "kind": "Cohort"
+  },
+  {
+    "name": "line",
+    "title": "Line chart",
+    "question": "How does the metric change over time?",
+    "shape": "InsightsData",
+    "kind": "Line"
+  },
+  {
+    "name": "stacked-area",
+    "title": "Stacked area chart",
+    "question": "How much does each group add to the total over time?",
+    "shape": "InsightsData",
+    "kind": "Stacked area"
+  },
+  {
+    "name": "column",
+    "title": "Column chart",
+    "question": "What is the total for each day or week?",
+    "shape": "InsightsData",
+    "kind": "Column"
+  },
+  {
+    "name": "stacked-column",
+    "title": "Stacked column chart",
+    "question": "Total per period split by group.",
+    "shape": "InsightsData",
+    "kind": "Stacked column"
+  },
+  {
+    "name": "bar",
+    "title": "Horizontal bar chart",
+    "question": "Which group is largest in the selected range?",
+    "shape": "BreakdownRow[]",
+    "kind": "Thanh ngang"
+  },
+  {
+    "name": "pie",
+    "title": "Pie chart",
+    "question": "What percentage is each group?",
+    "shape": "BreakdownRow[]",
+    "kind": "Pie"
+  },
+  {
+    "name": "big-number",
+    "title": "Big number",
+    "question": "One single number, with its change.",
+    "shape": "MetricData",
+    "kind": "Number"
+  },
+  {
+    "name": "breakdown-table",
+    "title": "Breakdown table",
+    "question": "Compare groups with figures and change.",
+    "shape": "BreakdownTableData",
+    "kind": "Table"
+  },
+  {
+    "name": "percent-stacked",
+    "title": "Share over time",
+    "question": "How does each group’s share of the total change?",
+    "shape": "InsightsData",
+    "kind": "100% stacked"
+  },
+  {
+    "name": "cumulative-vs-target",
+    "title": "Cumulative total vs goal",
+    "question": "How much has been reached so far, and will the period goal be met?",
+    "shape": "InsightsData",
+    "kind": "Cumulative"
+  },
+  {
+    "name": "region-table",
+    "title": "Table by country",
+    "question": "Which market is largest, and where people buy most?",
+    "shape": "RegionTableData",
+    "kind": "Region table"
+  },
+  {
+    "name": "metric-list",
+    "title": "Metric tracking table",
+    "question": "All key events in one table, with trends.",
+    "shape": "MetricListData",
+    "kind": "Sparkline table"
+  },
+  {
+    "name": "funnel",
+    "title": "Step funnel",
+    "question": "Where do users drop off? The striped part is people who left since the previous step.",
+    "shape": "FunnelData",
+    "kind": "Funnel"
+  },
+  {
+    "name": "mece-funnel",
+    "title": "MECE funnel: every step adds up to 100%",
+    "question": "Where do people at each step go? Each person is in exactly one group: moved on, still within the waiting window, still using the app but not this step yet, or did not come back.",
+    "shape": "MeceFunnelData",
+    "kind": "Funnel MECE"
+  },
+  {
+    "name": "mece-funnel-tree",
+    "title": "MECE funnel tree",
+    "question": "From sign up to purchase, how are all users split into branches? Children always add up to the parent.",
+    "shape": "MeceFunnelData",
+    "kind": "Branch tree"
+  },
+  {
+    "name": "conversion-trend",
+    "title": "Weekly conversion rate",
+    "question": "Is the funnel improving over time?",
+    "shape": "InsightsData",
+    "kind": "Line"
+  },
+  {
+    "name": "time-to-convert",
+    "title": "Time to convert",
+    "question": "How long from sign up to purchase?",
+    "shape": "HistogramData",
+    "kind": "Histogram"
+  },
+  {
+    "name": "retention-grid",
+    "title": "Cohort retention table",
+    "question": "In each group that signed up in the same week, how many came back to learn in later weeks?",
+    "shape": "RetentionData",
+    "kind": "Cohort"
+  },
+  {
+    "name": "retention-curve",
+    "title": "Retention curves by plan",
+    "question": "Has each plan’s retention curve flattened yet?",
+    "shape": "InsightsData",
+    "kind": "Line"
+  },
+  {
+    "name": "retention-compare",
+    "title": "Retention of two groups compared",
+    "question": "Do learning path users stay longer?",
+    "shape": "InsightsData",
+    "kind": "Line"
+  },
+  {
+    "name": "sankey",
+    "title": "Flow after sign up",
+    "question": "Hover a branch to see the number of people, the gray part is people who left.",
+    "shape": "FlowData",
+    "kind": "Sankey"
+  },
+  {
+    "name": "user-timeline",
+    "title": "One user’s journey",
+    "question": "What one specific person did, session by session.",
+    "shape": "UserTimelineData",
+    "kind": "Timeline"
+  },
+  {
+    "name": "frequency",
+    "title": "Weekly study frequency",
+    "question": "How many of the last 7 days were learners active?",
+    "shape": "HistogramData",
+    "kind": "Histogram"
+  },
+  {
+    "name": "lifecycle",
+    "title": "User lifecycle by week",
+    "question": "New, returning, back after a break, and dormant (negative).",
+    "shape": "LifecycleData",
+    "kind": "Positive and negative columns"
+  },
+  {
+    "name": "kpi-tree",
+    "title": "Company KPI tree",
+    "question": "Which goal is behind, because of which driver, and what the team is trying to lift it?",
+    "shape": "KpiTreeData",
+    "kind": "KPI tree"
+  },
+  {
+    "name": "metric-tree",
+    "title": "Metric tree",
+    "question": "A main metric split into child metrics by formula.",
+    "shape": "MetricTreeData",
+    "kind": "Metric tree"
+  },
+  {
+    "name": "heatmap",
+    "title": "Activity by day and hour",
+    "question": "When in the week are learners most active?",
+    "shape": "HeatmapData",
+    "kind": "Heatmap"
+  },
+  {
+    "name": "histogram",
+    "title": "Study session length distribution",
+    "question": "How long do study sessions usually last? Median about 11 minutes.",
+    "shape": "HistogramData",
+    "kind": "Histogram"
+  },
+  {
+    "name": "bubble",
+    "title": "Courses: size and completion",
+    "question": "Which courses have many learners and are also finished?",
+    "shape": "ScatterData",
+    "kind": "Bubble"
+  },
+  {
+    "name": "box-plot",
+    "title": "Session length by group",
+    "question": "Which group learns longer, and how spread out it is?",
+    "shape": "BoxPlotData",
+    "kind": "Box plot"
+  },
+  {
+    "name": "signals",
+    "title": "Signals tied to staying",
+    "question": "Which first-week behaviors go together with users still learning in week 4?",
+    "shape": "SignalData",
+    "kind": "Diverging bars"
+  },
+  {
+    "name": "goal-progress",
+    "title": "Quarterly goal progress",
+    "question": "How far from the goal, and will it be met in time?",
+    "shape": "GoalData",
+    "kind": "Progress"
+  },
+  {
+    "name": "bullet",
+    "title": "Metrics vs goal",
+    "question": "Is each metric poor, on target or good?",
+    "shape": "BulletData",
+    "kind": "Bullet"
+  },
+  {
+    "name": "gauge",
+    "title": "Learner satisfaction",
+    "question": "Average satisfaction score from the post-lesson survey.",
+    "shape": "GaugeData",
+    "kind": "Gauge"
+  },
+  {
+    "name": "waterfall",
+    "title": "What changed active learners",
+    "question": "From last period to this one: how many new users, how many came back, and how many were lost.",
+    "shape": "WaterfallData",
+    "kind": "Waterfall"
+  },
+  {
+    "name": "before-after",
+    "title": "Impact of a new feature",
+    "question": "How did the metrics change after the learning path launch?",
+    "shape": "ImpactData",
+    "kind": "Before and after"
+  },
+  {
+    "name": "experiment",
+    "title": "A/B test results",
+    "question": "Which variant raises the purchase rate, and is it reliable yet?",
+    "shape": "ExperimentData",
+    "kind": "Experiments"
+  },
+  {
+    "name": "anomaly",
+    "title": "Unusual day detection",
+    "question": "Which days are far off the normal level, high or low?",
+    "shape": "AnomalyData",
+    "kind": "Anomalies"
+  },
+  {
+    "name": "forecast",
+    "title": "Weekly forecast",
+    "question": "At the current pace, when will the goal be reached?",
+    "shape": "ForecastData",
+    "kind": "Forecast"
+  },
+  {
+    "name": "calendar-heatmap",
+    "title": "6-month activity calendar",
+    "question": "How many events on each day of the last six months, by week and weekday.",
+    "shape": "CalendarData",
+    "kind": "Heatmap"
+  },
+  {
+    "name": "small-multiples",
+    "title": "Trend by country",
+    "question": "One small chart per country, same axis, to compare the shape of each trend.",
+    "shape": "SmallMultiplesData",
+    "kind": "Small multiples"
+  },
+  {
+    "name": "pareto",
+    "title": "Plan cancellation reasons",
+    "question": "Which few reasons cause most cancellations?",
+    "shape": "ParetoData",
+    "kind": "Pareto"
+  },
+  {
+    "name": "treemap",
+    "title": "Revenue by plan and country",
+    "question": "Where is most of the revenue?",
+    "shape": "TreemapData",
+    "kind": "Treemap"
+  },
+  {
+    "name": "engagement-matrix",
+    "title": "Feature matrix",
+    "question": "Which features are used by many people and often, and which ones are tried and dropped?",
+    "shape": "EngagementMatrixData",
+    "kind": "Matrix"
+  },
+  {
+    "name": "behavior-threshold",
+    "title": "Retention behavior threshold",
+    "question": "How many lessons in the first week makes new users stay noticeably more?",
+    "shape": "ThresholdData",
+    "kind": "Behavior threshold"
+  },
+  {
+    "name": "ltv-curves",
+    "title": "Lifetime revenue by cohort",
+    "question": "How much money each user brings over time, and how long until break even?",
+    "shape": "LtvData",
+    "kind": "LTV"
+  },
+  {
+    "name": "attribution",
+    "title": "Purchases by channel",
+    "question": "Which channel gets credit, depending on the method?",
+    "shape": "AttributionData",
+    "kind": "Channel split"
+  },
+  {
+    "name": "dumbbell",
+    "title": "Before and after by group",
+    "question": "After the learning path launch, which groups grew and which stayed flat?",
+    "shape": "DumbbellData",
+    "kind": "Dumbbell"
+  }
+]

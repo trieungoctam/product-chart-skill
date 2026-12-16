@@ -1,0 +1,93 @@
+{
+ "id": "hrs",
+ "name": "Study hours per week (North Star)",
+ "unit": "h",
+ "op": "×",
+ "formula": "Active learners × Lessons completed per learner × Minutes per lesson ÷ 60",
+ "value": 7273.93,
+ "previous": 6613.99,
+ "children": [
+  {
+   "id": "wau",
+   "name": "Weekly active learners",
+   "unit": "n",
+   "op": "+",
+   "formula": "New active users + Retained from last week + Returned after a break",
+   "value": 14646.09,
+   "previous": 13817.5,
+   "children": [
+    {
+     "id": "newu",
+     "name": "New active users",
+     "unit": "n",
+     "op": "×",
+     "formula": "New sign ups × Activation rate",
+     "value": 3506.09,
+     "previous": 3047.5,
+     "children": [
+      {
+       "id": "signup",
+       "name": "New sign ups",
+       "unit": "n",
+       "value": 5654.99,
+       "previous": 5254.31
+      },
+      {
+       "id": "act",
+       "name": "Activation rate",
+       "unit": "%",
+       "value": 0.62,
+       "previous": 0.58
+      }
+     ]
+    },
+    {
+     "id": "ret",
+     "name": "Retained from last week",
+     "unit": "n",
+     "value": 9800,
+     "previous": 9520
+    },
+    {
+     "id": "res",
+     "name": "Back after a break",
+     "unit": "n",
+     "value": 1340,
+     "previous": 1250
+    }
+   ]
+  },
+  {
+   "id": "lpu",
+   "name": "Lessons completed per learner",
+   "unit": "x",
+   "op": "×",
+   "formula": "Lessons started per learner × Lesson completion rate",
+   "value": 2.59,
+   "previous": 2.41,
+   "children": [
+    {
+     "id": "lstart",
+     "name": "Lessons started per learner",
+     "unit": "x",
+     "value": 4.1,
+     "previous": 3.95
+    },
+    {
+     "id": "lrate",
+     "name": "Lesson completion rate",
+     "unit": "%",
+     "value": 0.63,
+     "previous": 0.61
+    }
+   ]
+  },
+  {
+   "id": "mins",
+   "name": "Study minutes per lesson",
+   "unit": "m",
+   "value": 11.5,
+   "previous": 11.9
+  }
+ ]
+}

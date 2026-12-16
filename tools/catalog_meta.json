@@ -1,0 +1,66 @@
+{
+"Dashboard": {"skill":"analytics-dashboard","charts":{
+ "kpi-card":"One headline number with change vs previous period and a sparkline.",
+ "trend-line":"A metric over time, split by a property, with the previous period dashed.",
+ "funnel-compact":"A 3-step funnel small enough for a dashboard tile.",
+ "donut":"Share of a total across a few segments (5 or fewer).",
+ "retention-compact":"A small cohort retention table for a dashboard tile."}},
+"Insights": {"skill":"trend-insights","charts":{
+ "line":"Trends over time for one or more series.",
+ "stacked-area":"How the total over time is made up of segments.",
+ "column":"Compare a value across periods or categories.",
+ "stacked-column":"Totals per period with the segment mix inside each bar.",
+ "bar":"Rank categories with long names (horizontal bars).",
+ "pie":"Share of a total when there are very few parts.",
+ "big-number":"One number that matters, with its change.",
+ "percent-stacked":"How the mix between segments shifts over time (each period = 100%).",
+ "cumulative-vs-target":"Running total against a target line: are we on pace?"}},
+"Tables": {"skill":"breakdown-table","charts":{
+ "breakdown-table":"Segments with value, previous value and change, sortable.",
+ "region-table":"Countries or regions with inline bars.",
+ "metric-list":"A watch list of metrics with sparklines and change."}},
+"Funnels": {"skill":"funnel","charts":{
+ "funnel":"Where users drop between steps, with time between steps.",
+ "mece-funnel":"Each step's entrants split into exclusive groups that add to 100%: went on, still within the wait window, still active but stuck, gone.",
+ "mece-funnel-tree":"Everyone from the first to the last step as a partition tree; each child adds up to its parent.",
+ "conversion-trend":"Funnel conversion rate week by week.",
+ "time-to-convert":"How long conversion takes (histogram of durations)."}},
+"Retention": {"skill":"retention","charts":{
+ "retention-grid":"Cohort table: of each signup cohort, how many came back each week.",
+ "retention-curve":"Retention curves by segment.",
+ "retention-compare":"Two groups' retention side by side."}},
+"Flows": {"skill":"flows","charts":{
+ "sankey":"What users do after an event, with drop-offs (Sankey flow).",
+ "user-timeline":"One user's event history in order."}},
+"Frequency and lifecycle": {"skill":"trend-insights","charts":{
+ "frequency":"How many days per week people are active (stickiness).",
+ "lifecycle":"New, returning, resurrected and dormant users per week (dormant drawn negative)."}},
+"KPI and metric trees": {"skill":"metric-tree","charts":{
+ "kpi-tree":"Company goals, their drivers and the strategies behind them, as a pannable canvas. The layout is tuned to the sample tree (7 metrics, 3 levels).",
+ "metric-tree":"A North Star metric broken into child metrics by + or × formulas, with each child's share of the change."}},
+"Distribution and correlation": {"skill":"distribution","charts":{
+ "heatmap":"Activity by weekday and hour.",
+ "histogram":"How a value is spread (for example session length).",
+ "bubble":"Two measures per item with size as a third (scatter/bubble).",
+ "box-plot":"Spread and median of a value per group.",
+ "signals":"Behaviours that go with users staying or leaving (diverging bars, correlation)."}},
+"Goals and experiments": {"skill":"goals-experiments","charts":{
+ "goal-progress":"Progress toward quarterly goals against where you should be today.",
+ "bullet":"Metric against poor / ok / good bands and a target.",
+ "gauge":"One score against a target on a dial.",
+ "waterfall":"What added and removed value between two periods.",
+ "before-after":"Metrics before and after a launch.",
+ "experiment":"A/B test variants with lift and confidence interval."}},
+"Advanced analysis": {"skill":"advanced-analysis","charts":{
+ "anomaly":"Days that fall outside the expected range.",
+ "forecast":"Where a weekly metric is heading, with 80%/95% bands and the week it reaches a target.",
+ "calendar-heatmap":"Daily activity over months, laid out like a calendar.",
+ "small-multiples":"The same trend per segment in small panels, shared or own axis.",
+ "pareto":"The few causes behind most of the effect, with the 80% line.",
+ "treemap":"Where a total sits, nested two levels (for example plan > country).",
+ "engagement-matrix":"Features by reach vs frequency, in four quadrants.",
+ "behavior-threshold":"Which early-behaviour threshold best predicts retention.",
+ "ltv-curves":"Cumulative revenue per user by cohort vs acquisition cost.",
+ "attribution":"Credit per channel under first-touch, last-touch and linear models.",
+ "dumbbell":"Before vs after per segment."}}
+}

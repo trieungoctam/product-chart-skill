@@ -1,0 +1,124 @@
+{
+ "window": "7 days",
+ "steps": [
+  {
+   "name": "Sign Up",
+   "next": "Start Lesson",
+   "entered": 24236,
+   "buckets": [
+    {
+     "key": "next",
+     "name": "Moved on",
+     "count": 16480
+    },
+    {
+     "key": "wait",
+     "name": "Still within the waiting window",
+     "count": 776
+    },
+    {
+     "key": "idle",
+     "name": "Still using the app, not this step yet",
+     "count": 2947
+    },
+    {
+     "key": "gone",
+     "name": "Did not return to the app",
+     "count": 4033
+    }
+   ]
+  },
+  {
+   "name": "Start Lesson",
+   "next": "Complete Lesson",
+   "entered": 16480,
+   "buckets": [
+    {
+     "key": "next",
+     "name": "Moved on",
+     "count": 10053
+    },
+    {
+     "key": "wait",
+     "name": "Still within the waiting window",
+     "count": 514
+    },
+    {
+     "key": "idle",
+     "name": "Still using the app, not this step yet",
+     "count": 2956
+    },
+    {
+     "key": "gone",
+     "name": "Did not return to the app",
+     "count": 2957
+    }
+   ]
+  },
+  {
+   "name": "Complete Lesson",
+   "next": "Start Checkout",
+   "entered": 10053,
+   "buckets": [
+    {
+     "key": "next",
+     "name": "Moved on",
+     "count": 3619
+    },
+    {
+     "key": "wait",
+     "name": "Still within the waiting window",
+     "count": 1415
+    },
+    {
+     "key": "idle",
+     "name": "Still using the app, not this step yet",
+     "count": 2638
+    },
+    {
+     "key": "gone",
+     "name": "Did not return to the app",
+     "count": 2381
+    }
+   ]
+  },
+  {
+   "name": "Start Checkout",
+   "next": "Purchase",
+   "entered": 3619,
+   "buckets": [
+    {
+     "key": "next",
+     "name": "Moved on",
+     "count": 1556
+    },
+    {
+     "key": "wait",
+     "name": "Still within the waiting window",
+     "count": 248
+    },
+    {
+     "key": "idle",
+     "name": "Still using the app, not this step yet",
+     "count": 619
+    },
+    {
+     "key": "gone",
+     "name": "Did not return to the app",
+     "count": 1196
+    }
+   ]
+  },
+  {
+   "name": "Purchase",
+   "entered": 1556,
+   "buckets": [
+    {
+     "key": "done",
+     "name": "Funnel completed",
+     "count": 1556
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "purchases": 7972,
+ "models": [
+  {
+   "name": "First touch",
+   "ci": 0,
+   "values": [
+    2471,
+    2312,
+    957,
+    478,
+    1754
+   ]
+  },
+  {
+   "name": "Last touch",
+   "ci": 1,
+   "values": [
+    2152,
+    1116,
+    1515,
+    2312,
+    877
+   ]
+  },
+  {
+   "name": "Even split",
+   "ci": 3,
+   "values": [
+    2312,
+    1754,
+    1276,
+    1355,
+    1276
+   ]
+  }
+ ],
+ "channels": [
+  "Search",
+  "Social media",
+  "Friend referral",
+  "Email",
+  "Video ads"
+ ]
+}

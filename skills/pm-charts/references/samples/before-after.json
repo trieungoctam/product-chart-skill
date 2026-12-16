@@ -1,0 +1,27 @@
+{
+ "change": "Learning path launch",
+ "date": "Dec 1, 2026",
+ "window": "14 days before and after",
+ "rows": [
+  {
+   "metric": "Start Lesson",
+   "before": 8498.68,
+   "after": 9660.71
+  },
+  {
+   "metric": "Complete Lesson",
+   "before": 5294.24,
+   "after": 6224.45
+  },
+  {
+   "metric": "App Open",
+   "before": 15367.22,
+   "after": 15985.68
+  },
+  {
+   "metric": "Purchase",
+   "before": 259.98,
+   "after": 268.35
+  }
+ ]
+}

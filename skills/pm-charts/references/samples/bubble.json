@@ -1,0 +1,116 @@
+{
+ "groups": [
+  {
+   "name": "Languages",
+   "ci": 0
+  },
+  {
+   "name": "Programming",
+   "ci": 1
+  },
+  {
+   "name": "Soft skills",
+   "ci": 2
+  }
+ ],
+ "points": [
+  {
+   "name": "English conversation",
+   "g": 0,
+   "x": 2613.54,
+   "y": 54.62,
+   "revenue": 172.83
+  },
+  {
+   "name": "IELTS 6.5",
+   "g": 0,
+   "x": 2431.89,
+   "y": 55.39,
+   "revenue": 255.56
+  },
+  {
+   "name": "Japanese N3",
+   "g": 0,
+   "x": 4207.11,
+   "y": 51.99,
+   "revenue": 321.18
+  },
+  {
+   "name": "Chinese HSK3",
+   "g": 0,
+   "x": 3865.82,
+   "y": 47.91,
+   "revenue": 269.73
+  },
+  {
+   "name": "Korean for beginners",
+   "g": 0,
+   "x": 3272.24,
+   "y": 51.84,
+   "revenue": 177.37
+  },
+  {
+   "name": "Python basics",
+   "g": 1,
+   "x": 2523.72,
+   "y": 36.37,
+   "revenue": 289.68
+  },
+  {
+   "name": "SQL for analytics",
+   "g": 1,
+   "x": 2328.97,
+   "y": 32.34,
+   "revenue": 253.87
+  },
+  {
+   "name": "React in practice",
+   "g": 1,
+   "x": 1085.07,
+   "y": 45.29,
+   "revenue": 116.08
+  },
+  {
+   "name": "Data analysis",
+   "g": 1,
+   "x": 805.43,
+   "y": 48.39,
+   "revenue": 110.18
+  },
+  {
+   "name": "Git and GitHub",
+   "g": 1,
+   "x": 2486.52,
+   "y": 47.87,
+   "revenue": 293.01
+  },
+  {
+   "name": "Presenting",
+   "g": 2,
+   "x": 591.23,
+   "y": 63.65,
+   "revenue": 21.41
+  },
+  {
+   "name": "Time management",
+   "g": 2,
+   "x": 752.48,
+   "y": 71.53,
+   "revenue": 28.3
+  },
+  {
+   "name": "Business email writing",
+   "g": 2,
+   "x": 849.67,
+   "y": 79.11,
+   "revenue": 36.21
+  },
+  {
+   "name": "Critical thinking",
+   "g": 2,
+   "x": 1309.22,
+   "y": 63.17,
+   "revenue": 67.65
+  }
+ ]
+}

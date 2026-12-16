@@ -1,0 +1,71 @@
+{
+ "behavior": "Lessons completed in the first 7 days",
+ "outcome": "Day 30 retention",
+ "rows": [
+  {
+   "lessons": 1,
+   "reachPct": 88,
+   "retainedIfReached": 34.96,
+   "retainedIfNot": 15.13,
+   "gap": 19.82,
+   "score": 185.97
+  },
+  {
+   "lessons": 2,
+   "reachPct": 63.74,
+   "retainedIfReached": 41.91,
+   "retainedIfNot": 15.95,
+   "gap": 25.97,
+   "score": 207.31
+  },
+  {
+   "lessons": 3,
+   "reachPct": 46.16,
+   "retainedIfReached": 46.33,
+   "retainedIfNot": 16.53,
+   "gap": 29.8,
+   "score": 202.47
+  },
+  {
+   "lessons": 4,
+   "reachPct": 33.43,
+   "retainedIfReached": 49.13,
+   "retainedIfNot": 16.95,
+   "gap": 32.18,
+   "score": 186.1
+  },
+  {
+   "lessons": 5,
+   "reachPct": 24.22,
+   "retainedIfReached": 50.91,
+   "retainedIfNot": 17.24,
+   "gap": 33.66,
+   "score": 165.66
+  },
+  {
+   "lessons": 6,
+   "reachPct": 17.54,
+   "retainedIfReached": 52.04,
+   "retainedIfNot": 17.46,
+   "gap": 34.58,
+   "score": 144.82
+  },
+  {
+   "lessons": 7,
+   "reachPct": 12.7,
+   "retainedIfReached": 52.75,
+   "retainedIfNot": 17.61,
+   "gap": 35.14,
+   "score": 125.25
+  },
+  {
+   "lessons": 8,
+   "reachPct": 9.2,
+   "retainedIfReached": 53.21,
+   "retainedIfNot": 17.72,
+   "gap": 35.49,
+   "score": 107.64
+  }
+ ],
+ "best": 2
+}

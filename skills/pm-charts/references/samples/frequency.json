@@ -1,0 +1,26 @@
+{
+ "labels": [
+  "1 day",
+  "2 days",
+  "3 days",
+  "4 days",
+  "5 days",
+  "6 days",
+  "7 days"
+ ],
+ "series": [
+  {
+   "name": "Learner share",
+   "values": [
+    34,
+    21,
+    14,
+    10,
+    8,
+    6,
+    7
+   ],
+   "ci": 0
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "user": "Sample user #48213",
+ "plan": "Pro",
+ "platform": "iOS",
+ "sessions": [
+  {
+   "start": "Dec 13, 07:42",
+   "duration": "14 min",
+   "events": [
+    [
+     "07:42",
+     "App Open",
+     ""
+    ],
+    [
+     "07:43",
+     "Start Lesson",
+     "Japanese N3, lesson 12"
+    ],
+    [
+     "07:55",
+     "Complete Lesson",
+     "Score 9/10"
+    ],
+    [
+     "07:56",
+     "Left the app",
+     ""
+    ]
+   ]
+  },
+  {
+   "start": "Dec 14, 20:05",
+   "duration": "26 min",
+   "events": [
+    [
+     "20:05",
+     "App Open",
+     "From a study reminder"
+    ],
+    [
+     "20:06",
+     "Browse Courses",
+     "Language courses category"
+    ],
+    [
+     "20:14",
+     "Start Checkout",
+     "Annual plan"
+    ],
+    [
+     "20:17",
+     "Purchase",
+     "Annual Pro plan"
+    ],
+    [
+     "20:18",
+     "Start Lesson",
+     "Japanese N3, lesson 13"
+    ]
+   ]
+  },
+  {
+   "start": "Dec 15, 12:20",
+   "duration": "9 min",
+   "events": [
+    [
+     "12:20",
+     "App Open",
+     ""
+    ],
+    [
+     "12:21",
+     "Start Lesson",
+     "Japanese N3, lesson 13"
+    ],
+    [
+     "12:28",
+     "Complete Lesson",
+     "Score 10/10"
+    ],
+    [
+     "12:29",
+     "Share certificate",
+     ""
+    ]
+   ]
+  }
+ ]
+}

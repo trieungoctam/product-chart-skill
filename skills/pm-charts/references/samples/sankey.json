@@ -1,0 +1,179 @@
+{
+ "nodes": [
+  {
+   "id": "a",
+   "name": "Sign Up",
+   "col": 0,
+   "drop": false
+  },
+  {
+   "id": "b1",
+   "name": "Start Lesson",
+   "col": 1,
+   "drop": false
+  },
+  {
+   "id": "b2",
+   "name": "Browse Courses",
+   "col": 1,
+   "drop": false
+  },
+  {
+   "id": "b3",
+   "name": "App Open",
+   "col": 1,
+   "drop": false
+  },
+  {
+   "id": "bx",
+   "name": "Gone",
+   "col": 1,
+   "drop": true
+  },
+  {
+   "id": "c1",
+   "name": "Complete Lesson",
+   "col": 2,
+   "drop": false
+  },
+  {
+   "id": "c2",
+   "name": "Start Lesson",
+   "col": 2,
+   "drop": false
+  },
+  {
+   "id": "c3",
+   "name": "Start Checkout",
+   "col": 2,
+   "drop": false
+  },
+  {
+   "id": "cx",
+   "name": "Gone",
+   "col": 2,
+   "drop": true
+  },
+  {
+   "id": "d1",
+   "name": "Purchase",
+   "col": 3,
+   "drop": false
+  },
+  {
+   "id": "d2",
+   "name": "Start Lesson",
+   "col": 3,
+   "drop": false
+  },
+  {
+   "id": "d3",
+   "name": "Complete Lesson",
+   "col": 3,
+   "drop": false
+  },
+  {
+   "id": "dx",
+   "name": "Gone",
+   "col": 3,
+   "drop": true
+  }
+ ],
+ "links": [
+  {
+   "source": "a",
+   "target": "b1",
+   "value": 13572
+  },
+  {
+   "source": "a",
+   "target": "b2",
+   "value": 5574
+  },
+  {
+   "source": "a",
+   "target": "b3",
+   "value": 2181
+  },
+  {
+   "source": "a",
+   "target": "bx",
+   "value": 2908
+  },
+  {
+   "source": "b1",
+   "target": "c1",
+   "value": 7998
+  },
+  {
+   "source": "b1",
+   "target": "c3",
+   "value": 1454
+  },
+  {
+   "source": "b1",
+   "target": "cx",
+   "value": 4120
+  },
+  {
+   "source": "b2",
+   "target": "c2",
+   "value": 3635
+  },
+  {
+   "source": "b2",
+   "target": "c3",
+   "value": 969
+  },
+  {
+   "source": "b2",
+   "target": "cx",
+   "value": 969
+  },
+  {
+   "source": "b3",
+   "target": "c2",
+   "value": 969
+  },
+  {
+   "source": "b3",
+   "target": "cx",
+   "value": 1212
+  },
+  {
+   "source": "c1",
+   "target": "d1",
+   "value": 1696
+  },
+  {
+   "source": "c1",
+   "target": "d2",
+   "value": 4362
+  },
+  {
+   "source": "c1",
+   "target": "dx",
+   "value": 1939
+  },
+  {
+   "source": "c2",
+   "target": "d3",
+   "value": 2908
+  },
+  {
+   "source": "c2",
+   "target": "dx",
+   "value": 1696
+  },
+  {
+   "source": "c3",
+   "target": "d1",
+   "value": 1333
+  },
+  {
+   "source": "c3",
+   "target": "dx",
+   "value": 1091
+  }
+ ]
+}

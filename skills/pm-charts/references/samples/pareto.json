@@ -1,0 +1,40 @@
+{
+ "question": "Plan cancellation reasons (cancellation survey)",
+ "rows": [
+  {
+   "name": "No time to study",
+   "count": 312,
+   "cumulative": 32.23
+  },
+  {
+   "name": "Price too high for my needs",
+   "count": 241,
+   "cumulative": 57.13
+  },
+  {
+   "name": "No suitable course",
+   "count": 158,
+   "cumulative": 73.45
+  },
+  {
+   "name": "App keeps crashing",
+   "count": 96,
+   "cumulative": 83.37
+  },
+  {
+   "name": "Switch to another app",
+   "count": 71,
+   "cumulative": 90.7
+  },
+  {
+   "name": "Reached study goal",
+   "count": 52,
+   "cumulative": 96.07
+  },
+  {
+   "name": "Other reasons",
+   "count": 38,
+   "cumulative": 100
+  }
+ ]
+}

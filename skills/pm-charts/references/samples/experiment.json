@@ -1,0 +1,29 @@
+{
+ "name": "Pricing page experiment",
+ "metric": "Plan purchase rate",
+ "confidence": 95,
+ "variants": [
+  {
+   "name": "Control: current pricing page",
+   "users": 8240,
+   "rate": 5.1,
+   "control": true
+  },
+  {
+   "name": "A: annual plan highlighted",
+   "users": 8190,
+   "rate": 5.9,
+   "lift": 15.69,
+   "lo": 2.02,
+   "hi": 29.36
+  },
+  {
+   "name": "B: 14-day free trial",
+   "users": 8215,
+   "rate": 5.32,
+   "lift": 4.31,
+   "lo": -9,
+   "hi": 17.63
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "pm-chart-skills",
+  "version": "0.1.0",
+  "description": "Agent skills for drawing product-analytics charts and dashboards as single HTML files or React components.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 tools/build_runtime.py && node tools/gen_catalog.mjs && python3 tools/gen_docs.py && python3 tools/gen_skills.py && python3 skills/pm-charts/scripts/build_html.py examples/weekly-review/spec.json examples/weekly-review/index.html",
+    "test": "node tests/smoke.mjs && node tests/interact.mjs",
+    "test:smoke": "node tests/smoke.mjs",
+    "test:interact": "node tests/interact.mjs"
+  },
+  "devDependencies": {
+    "puppeteer": "^24.0.0"
+  },
+  "keywords": ["agent-skills", "claude-code", "charts", "dashboard", "product-analytics", "funnel", "retention", "svg"]
+}

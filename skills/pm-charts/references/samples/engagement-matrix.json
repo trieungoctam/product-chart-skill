@@ -1,0 +1,54 @@
+{
+ "features": [
+  {
+   "name": "Video lessons",
+   "adoption": 86.92,
+   "daysPerWeek": 3.9
+  },
+  {
+   "name": "Speaking practice with AI",
+   "adoption": 36.04,
+   "daysPerWeek": 4.6
+  },
+  {
+   "name": "Flashcard",
+   "adoption": 61.48,
+   "daysPerWeek": 4.1
+  },
+  {
+   "name": "Quiz",
+   "adoption": 64.66,
+   "daysPerWeek": 1.6
+  },
+  {
+   "name": "Learning path",
+   "adoption": 49.82,
+   "daysPerWeek": 3.2
+  },
+  {
+   "name": "Forum",
+   "adoption": 23.32,
+   "daysPerWeek": 1.3
+  },
+  {
+   "name": "Download lessons offline",
+   "adoption": 19.08,
+   "daysPerWeek": 3.8
+  },
+  {
+   "name": "Ranking table",
+   "adoption": 41.34,
+   "daysPerWeek": 1.9
+  },
+  {
+   "name": "Notes",
+   "adoption": 28.62,
+   "daysPerWeek": 2.4
+  },
+  {
+   "name": "Certificates",
+   "adoption": 12.72,
+   "daysPerWeek": 1.1
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "steps": [
+  {
+   "name": "Sign Up",
+   "count": 24236,
+   "time": ""
+  },
+  {
+   "name": "Start Lesson",
+   "count": 16480,
+   "time": "4 min"
+  },
+  {
+   "name": "Complete Lesson",
+   "count": 10053,
+   "time": "1.2 hours"
+  },
+  {
+   "name": "Start Checkout",
+   "count": 3619,
+   "time": "2.3 days"
+  },
+  {
+   "name": "Purchase",
+   "count": 1556,
+   "time": "18 min"
+  }
+ ]
+}

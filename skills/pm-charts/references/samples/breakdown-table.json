@@ -1,0 +1,24 @@
+{
+ "event": "App Open",
+ "dim": "Platform",
+ "rows": [
+  {
+   "segment": "iOS",
+   "value": 223047.06,
+   "previous": 192149,
+   "ci": 0
+  },
+  {
+   "segment": "Android",
+   "value": 184828.61,
+   "previous": 158312.58,
+   "ci": 1
+  },
+  {
+   "segment": "Web",
+   "value": 72926.49,
+   "previous": 73534.58,
+   "ci": 2
+  }
+ ]
+}

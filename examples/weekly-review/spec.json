@@ -1,0 +1,575 @@
+{
+ "title": "Weekly product review",
+ "subtitle": "Learning app, 16 Nov to 13 Dec 2026 (example data)",
+ "lang": "en",
+ "charts": [
+  {
+   "chart": "kpi-card",
+   "span": 3,
+   "title": "Daily active users",
+   "data": {
+    "label": "Avg per day",
+    "display": "9.4K",
+    "cur": 263000,
+    "prev": 241000,
+    "spark": [
+     9202,
+     9932,
+     10403,
+     9579,
+     8842,
+     10582,
+     10408,
+     9473,
+     10571,
+     10423,
+     10021,
+     8992,
+     10528,
+     10262,
+     9441,
+     10536,
+     10641,
+     10123,
+     9253,
+     10518,
+     10386,
+     9802,
+     10604,
+     10981,
+     10257,
+     9037,
+     11080,
+     10653
+    ]
+   }
+  },
+  {
+   "chart": "kpi-card",
+   "span": 3,
+   "title": "New signups",
+   "data": {
+    "label": "Last 28 days",
+    "display": "6,120",
+    "cur": 6120,
+    "prev": 5890,
+    "spark": [
+     218,
+     253,
+     253,
+     242,
+     206,
+     247,
+     247,
+     218,
+     247,
+     266,
+     237,
+     206,
+     250,
+     247,
+     237,
+     252,
+     258,
+     238,
+     231,
+     263,
+     253,
+     228,
+     252,
+     261,
+     255,
+     220,
+     260,
+     264
+    ]
+   }
+  },
+  {
+   "chart": "kpi-card",
+   "span": 3,
+   "title": "Lessons completed",
+   "data": {
+    "label": "Last 28 days",
+    "display": "48.2K",
+    "cur": 48200,
+    "prev": 44900,
+    "spark": [
+     1663,
+     1949,
+     1866,
+     1811,
+     1659,
+     1919,
+     1965,
+     1722,
+     1863,
+     1934,
+     1764,
+     1633,
+     1921,
+     1976,
+     1800,
+     1926,
+     1904,
+     1821,
+     1632,
+     1941,
+     1905,
+     1831,
+     1900,
+     1932,
+     1946,
+     1705,
+     2081,
+     1956
+    ]
+   }
+  },
+  {
+   "chart": "kpi-card",
+   "span": 3,
+   "title": "Paid conversions",
+   "data": {
+    "label": "Last 28 days",
+    "display": "402",
+    "cur": 402,
+    "prev": 431,
+    "spark": [
+     16,
+     18,
+     18,
+     17,
+     14,
+     17,
+     17,
+     16,
+     18,
+     19,
+     16,
+     14,
+     18,
+     17,
+     15,
+     17,
+     18,
+     16,
+     13,
+     18,
+     18,
+     14,
+     18,
+     18,
+     16,
+     12,
+     18,
+     16
+    ]
+   }
+  },
+  {
+   "chart": "line",
+   "span": 8,
+   "title": "Daily active users by platform",
+   "question": "Is growth coming from every platform?",
+   "data": {
+    "dates": [
+     "2026-11-16",
+     "2026-11-17",
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-23",
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-26",
+     "2026-11-27",
+     "2026-11-28",
+     "2026-11-29",
+     "2026-11-30",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-04",
+     "2026-12-05",
+     "2026-12-06",
+     "2026-12-07",
+     "2026-12-08",
+     "2026-12-09",
+     "2026-12-10",
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13"
+    ],
+    "series": [
+     {
+      "name": "iOS",
+      "values": [
+       4112,
+       4471,
+       4677,
+       4338,
+       3887,
+       4715,
+       4802,
+       4384,
+       4775,
+       4703,
+       4549,
+       4041,
+       4722,
+       4616,
+       4273,
+       4913,
+       4989,
+       4723,
+       4299,
+       4813,
+       4768,
+       4494,
+       4932,
+       5082,
+       4832,
+       4145,
+       5035,
+       4972
+      ]
+     },
+     {
+      "name": "Android",
+      "values": [
+       3602,
+       3845,
+       4015,
+       3687,
+       3565,
+       4144,
+       3980,
+       3589,
+       4094,
+       4088,
+       3954,
+       3586,
+       4089,
+       3988,
+       3718,
+       4005,
+       4017,
+       3837,
+       3621,
+       4004,
+       3930,
+       3770,
+       4008,
+       4167,
+       3928,
+       3534,
+       4316,
+       4017
+      ]
+     },
+     {
+      "name": "Web",
+      "values": [
+       1488,
+       1616,
+       1711,
+       1554,
+       1390,
+       1723,
+       1626,
+       1500,
+       1702,
+       1632,
+       1518,
+       1365,
+       1717,
+       1658,
+       1450,
+       1618,
+       1635,
+       1563,
+       1333,
+       1701,
+       1688,
+       1538,
+       1664,
+       1732,
+       1497,
+       1358,
+       1729,
+       1664
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "chart": "donut",
+   "span": 4,
+   "title": "Share by platform",
+   "data": [
+    {
+     "name": "iOS",
+     "value": 129062
+    },
+    {
+     "name": "Android",
+     "value": 109098
+    },
+    {
+     "name": "Web",
+     "value": 44370
+    }
+   ]
+  },
+  {
+   "chart": "funnel",
+   "span": 12,
+   "title": "Signup to paid",
+   "question": "Where do new users drop?",
+   "data": {
+    "steps": [
+     {
+      "name": "Sign up",
+      "count": 6120,
+      "time": ""
+     },
+     {
+      "name": "First lesson",
+      "count": 4290,
+      "time": "6 min"
+     },
+     {
+      "name": "Lesson done",
+      "count": 2710,
+      "time": "1.4 h"
+     },
+     {
+      "name": "Checkout",
+      "count": 930,
+      "time": "2.1 days"
+     },
+     {
+      "name": "Paid",
+      "count": 402,
+      "time": "15 min"
+     }
+    ]
+   }
+  },
+  {
+   "chart": "mece-funnel",
+   "span": 12,
+   "title": "Where each step's users went",
+   "note": "Every user lands in exactly one group, so each bar adds up to 100%.",
+   "data": {
+    "window": "7 days",
+    "steps": [
+     {
+      "name": "Sign up",
+      "next": "First lesson",
+      "entered": 6120,
+      "buckets": [
+       {
+        "key": "next",
+        "name": "Went on",
+        "count": 4290
+       },
+       {
+        "key": "wait",
+        "name": "Still within 7 days",
+        "count": 210
+       },
+       {
+        "key": "idle",
+        "name": "Active, not this step",
+        "count": 690
+       },
+       {
+        "key": "gone",
+        "name": "Did not come back",
+        "count": 930
+       }
+      ]
+     },
+     {
+      "name": "First lesson",
+      "next": "Lesson done",
+      "entered": 4290,
+      "buckets": [
+       {
+        "key": "next",
+        "name": "Went on",
+        "count": 2710
+       },
+       {
+        "key": "wait",
+        "name": "Still within 7 days",
+        "count": 160
+       },
+       {
+        "key": "idle",
+        "name": "Active, not this step",
+        "count": 820
+       },
+       {
+        "key": "gone",
+        "name": "Did not come back",
+        "count": 600
+       }
+      ]
+     },
+     {
+      "name": "Lesson done",
+      "next": "Checkout",
+      "entered": 2710,
+      "buckets": [
+       {
+        "key": "next",
+        "name": "Went on",
+        "count": 930
+       },
+       {
+        "key": "wait",
+        "name": "Still within 7 days",
+        "count": 380
+       },
+       {
+        "key": "idle",
+        "name": "Active, not this step",
+        "count": 910
+       },
+       {
+        "key": "gone",
+        "name": "Did not come back",
+        "count": 490
+       }
+      ]
+     },
+     {
+      "name": "Checkout",
+      "next": "Paid",
+      "entered": 930,
+      "buckets": [
+       {
+        "key": "next",
+        "name": "Went on",
+        "count": 402
+       },
+       {
+        "key": "wait",
+        "name": "Still within 7 days",
+        "count": 61
+       },
+       {
+        "key": "idle",
+        "name": "Active, not this step",
+        "count": 190
+       },
+       {
+        "key": "gone",
+        "name": "Did not come back",
+        "count": 277
+       }
+      ]
+     },
+     {
+      "name": "Paid",
+      "entered": 402,
+      "buckets": [
+       {
+        "key": "done",
+        "name": "Finished",
+        "count": 402
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "chart": "retention-grid",
+   "span": 12,
+   "title": "Weekly retention by signup cohort",
+   "note": "Sample data: replace with your cohorts."
+  },
+  {
+   "chart": "pareto",
+   "span": 6,
+   "title": "Why people cancel",
+   "note": "3 reasons cover about 80% of cancellations.",
+   "data": {
+    "question": "Cancellation survey",
+    "rows": [
+     {
+      "name": "No time to study",
+      "count": 118,
+      "cumulative": 36.9
+     },
+     {
+      "name": "Too expensive",
+      "count": 84,
+      "cumulative": 63.1
+     },
+     {
+      "name": "Course not a fit",
+      "count": 52,
+      "cumulative": 79.4
+     },
+     {
+      "name": "App bugs",
+      "count": 31,
+      "cumulative": 89.1
+     },
+     {
+      "name": "Switched app",
+      "count": 22,
+      "cumulative": 95.9
+     },
+     {
+      "name": "Other",
+      "count": 13,
+      "cumulative": 100.0
+     }
+    ]
+   }
+  },
+  {
+   "chart": "experiment",
+   "span": 6,
+   "title": "Pricing page test",
+   "data": {
+    "name": "Pricing page",
+    "metric": "Paid conversion",
+    "confidence": 95,
+    "variants": [
+     {
+      "name": "Control",
+      "users": 4100,
+      "rate": 5.2,
+      "control": true
+     },
+     {
+      "name": "Annual plan first",
+      "users": 4080,
+      "rate": 6.1,
+      "lift": 17.3,
+      "lo": 4.1,
+      "hi": 30.5
+     },
+     {
+      "name": "Free trial badge",
+      "users": 4120,
+      "rate": 5.4,
+      "lift": 3.8,
+      "lo": -7.9,
+      "hi": 15.5
+     }
+    ]
+   }
+  }
+ ]
+}

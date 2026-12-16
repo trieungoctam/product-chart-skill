@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "name": "Activation rate",
+   "value": 62,
+   "target": 65,
+   "bands": [
+    40,
+    55,
+    80
+   ]
+  },
+  {
+   "name": "Week 4 retention",
+   "value": 26,
+   "target": 30,
+   "bands": [
+    15,
+    25,
+    40
+   ]
+  },
+  {
+   "name": "Lessons done",
+   "value": 63.2,
+   "target": 60,
+   "bands": [
+    40,
+    55,
+    80
+   ]
+  },
+  {
+   "name": "Bought after trial",
+   "value": 18.5,
+   "target": 20,
+   "bands": [
+    10,
+    16,
+    30
+   ]
+  }
+ ]
+}

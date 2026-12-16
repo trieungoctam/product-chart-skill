@@ -1,0 +1,10 @@
+/* ---- pm-charts additions (tools/extra.css) ---- */
+.pmc,.tip,.pop{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+.pmc,.pmc *,.tip,.pop,.pop *{box-sizing:border-box;min-width:0}
+.pmc button,.pmc input,.pop button,.pop input{font:inherit;color:inherit}
+.pmc-card{height:100%}
+.pmc-card.pmc-bare{background:none;border:0;padding:0;box-shadow:none}
+.pmc-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.pmc-grid>.pmc{grid-column:span 6}.pmc-grid>.pmc.span-3{grid-column:span 3}.pmc-grid>.pmc.span-4{grid-column:span 4}.pmc-grid>.pmc.span-5{grid-column:span 5}.pmc-grid>.pmc.span-7{grid-column:span 7}.pmc-grid>.pmc.span-8{grid-column:span 8}.pmc-grid>.pmc.span-12{grid-column:span 12}
+@media (max-width:1023px){.pmc-grid>.pmc,.pmc-grid>.pmc.span-3,.pmc-grid>.pmc.span-4,.pmc-grid>.pmc.span-5,.pmc-grid>.pmc.span-7{grid-column:span 6}.pmc-grid>.pmc.span-8,.pmc-grid>.pmc.span-12{grid-column:span 12}}
+@media (max-width:599px){.pmc-grid{gap:12px}.pmc-grid>.pmc,.pmc-grid>.pmc[class*=span-]{grid-column:span 12}.pmc .card{padding:16px 16px 10px}}
