@@ -521,17 +521,17 @@ function retGrid(c,d){const cols=d.cohorts[0].retained.length;
  c.plot.querySelectorAll('td[data-t]').forEach(td=>{td.onpointermove=e=>{const [co,k,p,n]=td.dataset.t.split('|');showTip(e,`<div class="h">Cohort ${esc(co)}, tuần ${k}</div>`+tRow(S(0),fmtP(+p),'quay lại')+tRow(S(0),fmtN(+n),'người'))};td.onpointerleave=hideTip})}
 
 const NODE_C={'Sign Up':0,'Start Lesson':1,'Complete Lesson':2,'Browse Courses':3,'App Open':4,'Start Checkout':5,'Purchase':6};
-function sankey(c,d){const W=Math.max(c.plot.clientWidth,640),H=c.h||380;const nw=12,lab=132;const cols=Math.max(...d.nodes.map(n=>n.col))+1;
+function sankey(c,d){const W=Math.max(c.plot.clientWidth,640),H=c.h||380;const nw=12;const cols=Math.max(...d.nodes.map(n=>n.col))+1;
  const colX=i=>i*(W-nw-lab)/(cols-1);const byCol=[...Array(cols)].map((_,i)=>d.nodes.filter(n=>n.col===i));
  const val=n=>Math.max(sum(d.links.filter(l=>l.source===n.id).map(l=>l.value)),sum(d.links.filter(l=>l.target===n.id).map(l=>l.value)));
- d.nodes.forEach(n=>n.v=val(n));const pad=14;const maxTot=Math.max(...byCol.map(cn=>sum(cn.map(n=>n.v))));const maxN=Math.max(...byCol.map(cn=>cn.length));const k=(H-20-pad*(maxN-1))/maxTot;
+ d.nodes.forEach(n=>n.v=val(n));const lab=Math.max(132,...d.nodes.filter(n=>n.col===cols-1).map(n=>(n.name.length+fmtC(n.v).length+1)*7.4+16));const pad=14;const maxTot=Math.max(...byCol.map(cn=>sum(cn.map(n=>n.v))));const maxN=Math.max(...byCol.map(cn=>cn.length));const k=(H-20-pad*(maxN-1))/maxTot;
  byCol.forEach(cn=>{let yy=10;cn.forEach(n=>{n.x=colX(n.col);n.y=yy;n.h=Math.max(2,n.v*k);n.so=0;n.to=0;yy+=n.h+pad})});
  const N=Object.fromEntries(d.nodes.map(n=>[n.id,n]));const order=(a,b)=>N[a].y-N[b].y;
  const links=[...d.links].sort((a,b)=>order(a.source,b.source)||order(a.target,b.target));let g='';
  const L=links.map((l,i)=>{const s=N[l.source],t=N[l.target],h=l.value*k;const y0=s.y+s.so,y1=t.y+t.to;s.so+=h;t.to+=h;const x0=s.x+nw,x1=t.x,mx=(x0+x1)/2;
   const p=`M${x0},${y0}C${mx},${y0} ${mx},${y1} ${x1},${y1}L${x1},${y1+h}C${mx},${y1+h} ${mx},${y0+h} ${x0},${y0+h}Z`;
   return `<path class="lk" data-i="${i}" data-s="${esc(l.source)}" data-t="${esc(l.target)}" d="${p}" style="fill:${t.drop?'var(--drop)':S(NODE_C[s.name]??7)}" fill-opacity=".32"/>`}).join('');
- const nodes=d.nodes.map(n=>`<g class="nd" data-id="${esc(n.id)}"><rect x="${n.x}" y="${n.y}" width="${nw}" height="${n.h}" rx="3" style="fill:${n.drop?'var(--drop)':S(NODE_C[n.name]??7)}"/>${n.h>=14||true?`<text x="${n.col===cols-1?n.x-6:n.x+nw+6}" y="${n.y+Math.min(n.h/2,n.h)+4}"${n.col===cols-1?' text-anchor="end"':''} style="fill:var(--ink);font-size:12.5px;paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round">${esc(n.name)} <tspan style="fill:var(--ink2)">${fmtC(n.v)}</tspan></text>`:''}</g>`).join('');
+ const nodes=d.nodes.map(n=>`<g class="nd" data-id="${esc(n.id)}"><rect x="${n.x}" y="${n.y}" width="${nw}" height="${n.h}" rx="3" style="fill:${n.drop?'var(--drop)':S(NODE_C[n.name]??7)}"/>${n.h>=14||true?`<text x="${n.x+nw+6}" y="${n.y+Math.min(n.h/2,n.h)+4}" style="fill:var(--ink);font-size:12.5px;paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round">${esc(n.name)} <tspan style="fill:var(--ink2)">${fmtC(n.v)}</tspan></text>`:''}</g>`).join('');
  const heads=[...Array(cols)].map((_,i)=>`<span style="position:absolute;left:${colX(i)}px">${i===0?'Bắt đầu':'Bước '+i}</span>`).join('');
  c.plot.innerHTML=`<div class="scroll"><div style="position:relative;height:20px;min-width:${W}px;font-size:13px;color:var(--ink2)">${heads}</div><svg viewBox="0 0 ${W} ${H}" style="width:${W}px;max-width:none" height="${H}" role="img" aria-label="${esc(c.title)}">${L}${nodes}</svg></div>`;
  const svg=c.plot.querySelector('svg');const lks=[...svg.querySelectorAll('.lk')];
