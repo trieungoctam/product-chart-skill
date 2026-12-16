@@ -47,7 +47,8 @@ their dashboard folder and one workflow file.
 
    Options: `--host cloudflare --project <name>`, `--lang vi`, `--cron "17 0 * * *"` (UTC),
    `--summary-day mon|...|daily|never`, `--no-insights`, `--ref <commit>` to pin the pack version,
-   `--branch <name>` when the default branch is not `main`. It refuses to overwrite files unless
+   `--branch <name>` when the default branch is not `main`, `--no-schedule` to rebuild only on a push or
+   the Run workflow button (for a demo on sample data). It refuses to overwrite files unless
    `--force`.
 
 3. **Write the data step.** Replace `load_daily()` in `dashboard/fetch.py`, or rewrite the file,

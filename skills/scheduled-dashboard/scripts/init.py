@@ -3,7 +3,7 @@
 
     python3 init.py --target path/to/your-repo [--dir dashboard] [--host github|cloudflare]
                     [--lang en|vi] [--cron "17 0 * * *"] [--tz UTC] [--branch main] [--ref main]
-                    [--project my-dashboard] [--no-insights] [--summary-day mon] [--force]
+                    [--project my-dashboard] [--no-insights] [--summary-day mon] [--no-schedule] [--force]
 
 Writes, inside --target:
   <dir>/spec.json                  the dashboard (product chart spec 1.0, data from data/*.json)
@@ -20,7 +20,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 TEMPLATES = HERE.parent / "templates"
 
 
-def workflow_text(host, dirname, file, cron, tz, branch, ref, project, insights, summary_day):
+def workflow_text(host, dirname, file, cron, tz, branch, ref, project, insights, summary_day, schedule=True):
     args = []
     if insights:
         args += ["--insights", "--summary-day", summary_day]
@@ -29,6 +29,12 @@ def workflow_text(host, dirname, file, cron, tz, branch, ref, project, insights,
     for key, val in {"DIR": dirname, "FILE": file, "CRON": cron, "TZ": tz, "BRANCH": branch, "REF": ref,
                      "PROJECT": project, "REFRESH_ARGS": " ".join(args)}.items():
         text = text.replace(f"@@{key}@@", val)
+    if not schedule:
+        before = text
+        text = re.sub(r"  schedule:\n    - cron: [^\n]*\n", "", text)
+        text = text.replace("# On a schedule this workflow runs", "# When started (Run workflow, or a push) this workflow runs")
+        if text == before:
+            raise SystemExit("could not remove the schedule from the template")
     left = re.findall(r"@@[A-Z_]+@@", text)
     if left:
         raise SystemExit(f"template placeholders left: {left}")
@@ -48,6 +54,7 @@ def main(argv=None):
     ap.add_argument("--project", help="Cloudflare Pages project name (default: <dir>, made safe)")
     ap.add_argument("--no-insights", action="store_true", help="leave out the 'What changed and why' card and the weekly summary")
     ap.add_argument("--summary-day", default="mon", help="weekday for the summary: mon..sun, daily or never (default mon)")
+    ap.add_argument("--no-schedule", action="store_true", help="no daily run: rebuild only on a push or the Run workflow button")
     ap.add_argument("--force", action="store_true", help="overwrite files that already exist")
     a = ap.parse_args(argv)
 
@@ -70,7 +77,7 @@ def main(argv=None):
         dash / "spec.json": (TEMPLATES / ("spec.vi.json" if a.lang == "vi" else "spec.json")).read_text(encoding="utf-8"),
         dash / "fetch.py": (TEMPLATES / "fetch.py").read_text(encoding="utf-8"),
         dash / ".gitignore": "# made by the data step on every run\ndata/\n",
-        wf: workflow_text(a.host, dirname, file, a.cron, a.tz, a.branch, a.ref, project, not a.no_insights, a.summary_day),
+        wf: workflow_text(a.host, dirname, file, a.cron, a.tz, a.branch, a.ref, project, not a.no_insights, a.summary_day, not a.no_schedule),
     }
     exists = [p for p in plan if p.exists()]
     if exists and not a.force:

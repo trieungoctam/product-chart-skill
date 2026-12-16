@@ -286,7 +286,7 @@ python3 skills/scheduled-dashboard/scripts/init.py --target path/to/your-repo --
 The page shows when it was updated, puts "What changed and why" on top, and the run fails instead of
 publishing old numbers when the data stops coming. The guide, with a prompt for your agent:
 [docs/scheduled-dashboard.md](docs/scheduled-dashboard.md). Example: [`examples/scheduled-dashboard`](examples/scheduled-dashboard/spec.json),
-rebuilt every day as a [live demo](https://trieungoctam.github.io/product-chart-skill/).
+built as a [live demo](https://trieungoctam.github.io/product-chart-skill/).
 
 ## Repository layout
 
@@ -309,7 +309,7 @@ examples/                      weekly-review and metric-insights (spec + built H
 tests/                         smoke and interaction tests in a headless browser, spec tests, insight tests on planted data
 tools/                         build scripts: runtime, catalog, docs, translations, schema (tools/schema/)
 .github/workflows/ci.yml       runs every check on each push and pull request
-.github/workflows/examples-scheduled-dashboard.yml   rebuilds examples/scheduled-dashboard every day, like a user's repo
+.github/workflows/examples-scheduled-dashboard.yml   rebuilds examples/scheduled-dashboard on push, like a user's repo
 ```
 
 ## Development

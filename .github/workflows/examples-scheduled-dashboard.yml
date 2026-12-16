@@ -1,7 +1,7 @@
 # Auto-updating dashboard, made with product-chart-skill (MIT):
 # https://github.com/trieungoctam/product-chart-skill/tree/main/skills/scheduled-dashboard
 #
-# On a schedule this workflow runs your data step (examples/scheduled-dashboard/fetch.py), rebuilds examples/scheduled-dashboard/spec.json
+# When started (Run workflow, or a push) this workflow runs your data step (examples/scheduled-dashboard/fetch.py), rebuilds examples/scheduled-dashboard/spec.json
 # into one HTML page and publishes it with GitHub Pages. It needs no server and no account other
 # than GitHub.
 #
@@ -14,8 +14,6 @@
 name: Dashboard
 
 on:
-  schedule:
-    - cron: "17 0 * * *" # UTC. GitHub can start scheduled runs some minutes late.
   workflow_dispatch: # "Run workflow" button on the Actions tab
   push:
     branches: [main]

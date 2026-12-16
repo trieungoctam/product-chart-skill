@@ -289,7 +289,7 @@ python3 skills/scheduled-dashboard/scripts/init.py --target duong/dan/toi/repo -
 
 Trang ghi rõ giờ cập nhật, đặt thẻ "Điều gì thay đổi và vì sao" lên đầu, và lần chạy báo lỗi thay vì
 đăng số cũ khi dữ liệu ngừng về. Hướng dẫn kèm prompt cho agent: [docs/scheduled-dashboard.vi.md](docs/scheduled-dashboard.vi.md).
-Ví dụ: [`examples/scheduled-dashboard`](examples/scheduled-dashboard/spec.json), dựng lại mỗi ngày thành [demo chạy thật](https://trieungoctam.github.io/product-chart-skill/).
+Ví dụ: [`examples/scheduled-dashboard`](examples/scheduled-dashboard/spec.json), dựng thành [demo chạy thật](https://trieungoctam.github.io/product-chart-skill/).
 
 ## Cấu trúc repo
 
@@ -312,7 +312,7 @@ examples/                      weekly-review và metric-insights (spec và HTML 
 tests/                         kiểm thử vẽ và tương tác trên trình duyệt chạy ẩn, kiểm thử spec, kiểm thử phần giải thích trên dữ liệu cài sẵn lỗi
 tools/                         script build: bộ vẽ, danh mục, tài liệu, bản dịch, schema (tools/schema/)
 .github/workflows/ci.yml       chạy mọi kiểm tra ở mỗi lần push và pull request
-.github/workflows/examples-scheduled-dashboard.yml   dựng lại examples/scheduled-dashboard mỗi ngày, như repo của người dùng
+.github/workflows/examples-scheduled-dashboard.yml   dựng lại examples/scheduled-dashboard khi push, như repo của người dùng
 ```
 
 ## Phát triển

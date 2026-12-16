@@ -65,8 +65,8 @@ step and the build step, and checks the stale-data stop, the weekly summary and 
 with PyYAML when it is installed).
 
 GitHub Actions (`.github/workflows/ci.yml`) runs all of this on every push and pull request.
-`.github/workflows/examples-scheduled-dashboard.yml` builds `examples/scheduled-dashboard` every day, the
-same way a user's repository does, and publishes it when GitHub Pages is turned on for this repository.
+`.github/workflows/examples-scheduled-dashboard.yml` builds `examples/scheduled-dashboard` on each push to it and
+on the Run workflow button (made with `--no-schedule`, since its data is sample data), the same way a user's repository does, and publishes it when GitHub Pages is turned on for this repository.
 
 ## Style
 

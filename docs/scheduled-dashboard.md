@@ -16,8 +16,9 @@ What you get:
 - A weekly summary of those findings on the run's page, which you can also have posted as a GitHub issue.
 - A run that fails instead of publishing old numbers when your data stops arriving.
 
-Live demo: [trieungoctam.github.io/product-chart-skill](https://trieungoctam.github.io/product-chart-skill/), built every day
-from [`examples/scheduled-dashboard`](../examples/scheduled-dashboard/spec.json) with sample data.
+Live demo: [trieungoctam.github.io/product-chart-skill](https://trieungoctam.github.io/product-chart-skill/), built
+from [`examples/scheduled-dashboard`](../examples/scheduled-dashboard/spec.json) with sample data. Since its data is sample data,
+it is made with `--no-schedule` and rebuilds only when the example changes.
 
 ## Set it up with your agent
 
@@ -52,7 +53,8 @@ You need Python 3.9 or newer and git.
    ```
 
    Add `--host cloudflare --project my-dashboard` for Cloudflare Pages, `--lang vi` for Vietnamese,
-   `--cron "0 23 * * *"` for another time (cron in UTC; 23:00 UTC is 6:00 in Vietnam).
+   `--cron "0 23 * * *"` for another time (cron in UTC; 23:00 UTC is 6:00 in Vietnam),
+   `--no-schedule` to rebuild only on a push or the Run workflow button.
 
 2. Try it. The starter data step makes sample numbers, so this works before anything is connected:
 

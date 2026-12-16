@@ -29,7 +29,7 @@ for _k in ("GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY"):
     os.environ.pop(_k, None)
 
 # The demo in this repo is exactly what a user gets from init.py with these options.
-EXAMPLE_ARGS = ["--dir", "examples/scheduled-dashboard", "--tz", "UTC"]
+EXAMPLE_ARGS = ["--dir", "examples/scheduled-dashboard", "--tz", "UTC", "--no-schedule"]
 
 
 def run(*args, cwd=None, env=None):
@@ -190,6 +190,16 @@ class Workflows(unittest.TestCase):
                     "examples/scheduled-dashboard/.gitignore", ".github/workflows/examples-scheduled-dashboard.yml"):
             self.assertEqual((ROOT / rel).read_text(encoding="utf-8"), (self.tmp / rel).read_text(encoding="utf-8"),
                              f"{rel} differs from init.py output; run: python3 skills/scheduled-dashboard/scripts/init.py --target . {' '.join(EXAMPLE_ARGS)} --force")
+
+    def test_no_schedule(self):
+        init(self.tmp, "--no-schedule")
+        text = (self.tmp / ".github/workflows/dashboard.yml").read_text(encoding="utf-8")
+        self.assertNotIn("schedule:", text)
+        self.assertNotIn("cron", text)
+        self.assertIn("workflow_dispatch", text)
+        w = self.load(self.tmp / ".github/workflows/dashboard.yml")
+        if w:
+            self.assertEqual(sorted(w[True]), ["push", "workflow_dispatch"])
 
     def test_github_pages_workflow(self):
         init(self.tmp, "--cron", "5 23 * * *", "--ref", "abc123")

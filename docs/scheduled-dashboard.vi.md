@@ -17,8 +17,9 @@ Bạn có:
   thành issue trên GitHub.
 - Lần chạy báo lỗi thay vì đăng số cũ khi dữ liệu ngừng về.
 
-Demo chạy thật: [trieungoctam.github.io/product-chart-skill](https://trieungoctam.github.io/product-chart-skill/), dựng mỗi ngày
-từ [`examples/scheduled-dashboard`](../examples/scheduled-dashboard/spec.json) với dữ liệu mẫu (nhãn tiếng Anh).
+Demo chạy thật: [trieungoctam.github.io/product-chart-skill](https://trieungoctam.github.io/product-chart-skill/), dựng
+từ [`examples/scheduled-dashboard`](../examples/scheduled-dashboard/spec.json) với dữ liệu mẫu (nhãn tiếng Anh). Vì là dữ liệu mẫu nên
+demo được tạo với `--no-schedule` và chỉ dựng lại khi ví dụ thay đổi.
 
 ## Cài bằng agent
 
@@ -54,7 +55,8 @@ Cần Python 3.9 trở lên và git.
    ```
 
    Thêm `--host cloudflare --project ten-dashboard` để dùng Cloudflare Pages, `--cron "0 23 * * *"`
-   để đổi giờ chạy (cron tính theo giờ UTC; 23:00 UTC là 6:00 sáng ở Việt Nam).
+   để đổi giờ chạy (cron tính theo giờ UTC; 23:00 UTC là 6:00 sáng ở Việt Nam),
+   `--no-schedule` để chỉ dựng lại khi push hoặc bấm Run workflow.
 
 2. Chạy thử. Bước lấy dữ liệu mẫu tự sinh số, nên chạy được ngay khi chưa nối gì:
 
